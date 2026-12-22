@@ -2,7 +2,7 @@
 
 Cities close thousands of complaints a day. This map shows which ones come back.
 
-**[Open the live map](https://frankf1747.github.io/is-it-fixed/)**, updated every morning.
+**[Open the live map](https://frankfu.me/works/is-it-fixed/)**, updated every morning.
 
 ![The opening page: one block of Larkin Street in San Francisco, its history of being open and closed, and a map of everything that came back](docs/images/opening.png)
 
