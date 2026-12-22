@@ -1,0 +1,8 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-20,sf-graffiti,0fdf381af5f7,1600 block of 15th St,2026-12-20,model,0.203
+2026-12-20,sf-graffiti,19000677c153,600 block of Laguna St,2026-12-20,model,0.204
+2026-12-20,sf-graffiti,7c6e664c1594,1700 block of Mission St,2026-12-20,rule,0.169
+2026-12-20,sf-graffiti,927ef82b0de9,1400 block of Haight St,2026-12-20,both,0.659
+2026-12-20,sf-graffiti,c9363f9c1cf5,800 block of Bush St,2026-12-20,rule,0.128
+2026-12-20,sf-graffiti,d79e300cd8d1,Laguna St & Mcallister St,2026-12-20,both,0.192
+2026-12-20,sf-graffiti,f51dd034ab4f,600 block of Laguna St,2026-12-20,both,0.282

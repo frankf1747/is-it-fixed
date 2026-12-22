@@ -1,0 +1,63 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-20,nyc-heat,02d735294617,400 block of West 55 Street,2026-12-20,both,0.960
+2026-12-20,nyc-heat,03343e8ea4d6,42-00 block of Kissena Boulevard,2026-12-20,both,0.989
+2026-12-20,nyc-heat,06c2f38b8916,0 block of West 139 Street,2026-12-20,rule,0.911
+2026-12-20,nyc-heat,094007c1bd87,1400 block of Wood Road,2026-12-20,model,0.919
+2026-12-20,nyc-heat,0ad1f06c7797,200 block of West 154 Street,2026-12-20,both,0.936
+2026-12-20,nyc-heat,0b38daf155ce,0 block of Crooke Avenue,2026-12-20,both,0.985
+2026-12-20,nyc-heat,11218a5f213d,100 block of Pinehurst Avenue,2026-12-20,both,0.949
+2026-12-20,nyc-heat,176f5d9594d3,3000 block of Roberts Avenue,2026-12-20,both,0.939
+2026-12-20,nyc-heat,18f575068ab6,2400 block of Nostrand Avenue,2026-12-20,both,0.961
+2026-12-20,nyc-heat,1ec414c5dd1e,100 block of West 138 Street,2026-12-20,model,0.927
+2026-12-20,nyc-heat,2405f7c19a30,22-00 block of Dix Avenue,2026-12-20,rule,0.904
+2026-12-20,nyc-heat,2f0015deced3,47-00 block of 59 Street,2026-12-20,both,0.986
+2026-12-20,nyc-heat,30639b66730e,2500 block of Barker Avenue,2026-12-20,both,0.975
+2026-12-20,nyc-heat,340a33467965,1600 block of Metropolitan Avenue,2026-12-20,both,0.955
+2026-12-20,nyc-heat,345cf005deda,1400 block of Pacific Street,2026-12-20,both,0.976
+2026-12-20,nyc-heat,35b1618d9b4c,0 block of Montague Street,2026-12-20,both,0.951
+2026-12-20,nyc-heat,365ddbd3c477,1300 block of St Nicholas Avenue,2026-12-20,both,0.927
+2026-12-20,nyc-heat,3cb107b45d2f,42-00 block of Union Street,2026-12-20,both,0.972
+2026-12-20,nyc-heat,3e3300e01f4a,39-00 block of 47 Street,2026-12-20,both,0.966
+2026-12-20,nyc-heat,3eb05e6af636,0 block of Metropolitan Oval,2026-12-20,model,0.927
+2026-12-20,nyc-heat,3f7a7d1a6326,0 block of West 128 Street,2026-12-20,both,0.945
+2026-12-20,nyc-heat,4bc726dd6045,2500 block of Valentine Avenue,2026-12-20,both,0.929
+2026-12-20,nyc-heat,4c413436a68a,1700 block of Caton Avenue,2026-12-20,both,0.919
+2026-12-20,nyc-heat,55666d16aa6d,2900 block of St Theresa Avenue,2026-12-20,rule,0.894
+2026-12-20,nyc-heat,5594c077013a,200 block of 72 Street,2026-12-20,both,0.942
+2026-12-20,nyc-heat,62d98585b05e,900 block of Westchester Avenue,2026-12-20,both,0.961
+2026-12-20,nyc-heat,6536016363a7,116-00 block of 14 Road,2026-12-20,model,0.918
+2026-12-20,nyc-heat,66203816e529,144-00 block of Roosevelt Avenue,2026-12-20,both,0.926
+2026-12-20,nyc-heat,6c134770ca7c,100 block of Union Street,2026-12-20,both,0.962
+2026-12-20,nyc-heat,6df22e9ba0e2,59-00 block of Queens Boulevard,2026-12-20,both,0.976
+2026-12-20,nyc-heat,72fdac440cc5,500 block of West 215 Street,2026-12-20,both,0.915
+2026-12-20,nyc-heat,739c53cbcb3d,35-00 block of 85 Street,2026-12-20,both,0.988
+2026-12-20,nyc-heat,7afffc6ad3be,900 block of East 14 Street,2026-12-20,both,0.935
+2026-12-20,nyc-heat,7c426375ab35,500 block of West 174 Street,2026-12-20,rule,0.902
+2026-12-20,nyc-heat,80f85b01e3f0,4300 block of Baychester Avenue,2026-12-20,rule,0.913
+2026-12-20,nyc-heat,81364ea4807b,700 block of Troy Avenue,2026-12-20,both,0.942
+2026-12-20,nyc-heat,832687dfcce6,84-00 block of 118 Street,2026-12-20,both,0.988
+2026-12-20,nyc-heat,8a9f3d6b7b9c,2300 block of Grand Concourse,2026-12-20,both,0.975
+2026-12-20,nyc-heat,8ebf8d942dd7,200 block of Central Park North,2026-12-20,both,0.964
+2026-12-20,nyc-heat,92abe2ed9aba,700 block of West 172 Street,2026-12-20,both,0.964
+2026-12-20,nyc-heat,93b2a7bf8660,0 block of Park Terrace West,2026-12-20,both,0.940
+2026-12-20,nyc-heat,9481a70057fb,100 block of West 168 Street,2026-12-20,rule,0.915
+2026-12-20,nyc-heat,95c43ede37c4,83-00 block of 141 Street,2026-12-20,model,0.925
+2026-12-20,nyc-heat,97915702f666,8700 block of 23 Avenue,2026-12-20,rule,0.849
+2026-12-20,nyc-heat,ab518ccc83df,1300 block of Elder Avenue,2026-12-20,rule,0.908
+2026-12-20,nyc-heat,aff0a60aede7,500 block of Isham Street,2026-12-20,both,0.944
+2026-12-20,nyc-heat,b299f7fe90a2,500 block of Concord Avenue,2026-12-20,both,0.954
+2026-12-20,nyc-heat,b52c29e6a424,0 block of West 118 Street,2026-12-20,both,0.926
+2026-12-20,nyc-heat,be39f7b41042,2500 block of 7 Avenue,2026-12-20,both,0.943
+2026-12-20,nyc-heat,bf3c78e6d8f6,100 block of West 225 Street,2026-12-20,both,0.953
+2026-12-20,nyc-heat,cac609c6d6a2,0 block of Hamilton Place,2026-12-20,both,0.932
+2026-12-20,nyc-heat,d8de2773f7bb,800 block of Bergen Street,2026-12-20,both,0.922
+2026-12-20,nyc-heat,d95a064f0242,1400 block of Metropolitan Avenue,2026-12-20,both,0.965
+2026-12-20,nyc-heat,d99475c6f6a1,400 block of East 34 Street,2026-12-20,both,0.991
+2026-12-20,nyc-heat,e3005c4256cc,200 block of Avenue P,2026-12-20,both,0.973
+2026-12-20,nyc-heat,e7e22e03031e,600 block of East 26 Street,2026-12-20,both,0.943
+2026-12-20,nyc-heat,e87875e53680,600 block of New Dorp Lane,2026-12-20,model,0.929
+2026-12-20,nyc-heat,e8b3d4245d23,0 block of West 132 Street,2026-12-20,both,0.945
+2026-12-20,nyc-heat,f2df268c193f,65-00 block of Wetherole Street,2026-12-20,model,0.920
+2026-12-20,nyc-heat,f6a5577791d7,94-00 block of 57 Avenue,2026-12-20,model,0.928
+2026-12-20,nyc-heat,f89a07896083,4400 block of Broadway,2026-12-20,both,0.926
+2026-12-20,nyc-heat,f98780f62331,47-00 block of 40 Street,2026-12-20,both,0.987

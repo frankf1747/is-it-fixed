@@ -1,0 +1,15 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-21,chi-dumping,086aa92cead7,4500 block of W 16th St,2026-12-21,model,0.085
+2026-12-21,chi-dumping,0f47972a3d24,2800 block of W 21st St,2026-12-21,rule,0.054
+2026-12-21,chi-dumping,18095ca1b73d,5300 block of S Harper Ave,2026-12-21,rule,0.055
+2026-12-21,chi-dumping,331cd2616a97,4000 block of N Milwaukee Ave,2026-12-21,model,0.102
+2026-12-21,chi-dumping,39e09ade9851,4300 block of W 17th St,2026-12-21,model,0.223
+2026-12-21,chi-dumping,39e36c32a024,1900 block of W North Ave,2026-12-21,both,0.153
+2026-12-21,chi-dumping,57ac2ea5b678,1800 block of S Kostner Ave,2026-12-21,model,0.084
+2026-12-21,chi-dumping,68d9048c6f58,3000 block of S Troy St,2026-12-21,rule,0.055
+2026-12-21,chi-dumping,8790536e24ec,3700 block of W Addison St,2026-12-21,rule,0.063
+2026-12-21,chi-dumping,8973a4f72e9d,9400 block of S Morgan St,2026-12-21,rule,0.056
+2026-12-21,chi-dumping,9b0f32101c7d,3600 block of W Addison St,2026-12-21,both,0.166
+2026-12-21,chi-dumping,a189157faedc,700 block of S Kilbourn Ave,2026-12-21,model,0.162
+2026-12-21,chi-dumping,d13fc4dc270d,5500 block of N Winthrop Ave,2026-12-21,both,0.853
+2026-12-21,chi-dumping,e9afeddf26d4,700 block of S Karlov Ave,2026-12-21,both,0.213

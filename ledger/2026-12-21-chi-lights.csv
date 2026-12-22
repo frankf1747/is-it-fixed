@@ -1,0 +1,12 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-21,chi-lights,2135ede43160,0 block of N Wabash Ave,2026-12-21,model,0.085
+2026-12-21,chi-lights,56769805529c,4300 block of S Trumbull Ave,2026-12-21,both,0.261
+2026-12-21,chi-lights,64d825793c34,0 block of E Randolph St,2026-12-21,model,0.085
+2026-12-21,chi-lights,68cff184f5a8,2400 block of W Lyndale St,2026-12-21,both,0.131
+2026-12-21,chi-lights,7c2b73bc5d7b,800 block of E 60th St,2026-12-21,rule,0.066
+2026-12-21,chi-lights,a059fbdc2ed0,4700 block of N Kilpatrick Ave,2026-12-21,rule,0.044
+2026-12-21,chi-lights,b5fe65c6fe86,10300 block of S Oglesby Ave,2026-12-21,both,0.139
+2026-12-21,chi-lights,c0a3fc8db52d,4700 block of S Wood St,2026-12-21,model,0.096
+2026-12-21,chi-lights,d2fa0c270f31,10800 block of S Avenue L,2026-12-21,rule,0.041
+2026-12-21,chi-lights,f0dd9b8ac08b,4200 block of W Thomas St,2026-12-21,rule,0.051
+2026-12-21,chi-lights,f6cea4aa0994,1800 block of W 48th St,2026-12-21,model,0.096
