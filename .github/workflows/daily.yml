@@ -1,0 +1,73 @@
+name: Every morning
+
+on:
+  schedule:
+    - cron: "15 13 * * *" # after the last city, San Francisco, has refreshed
+  workflow_dispatch:
+
+permissions:
+  contents: write # the dated forecast lists and scores
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }} # the newest commit, so a re-run sees the lists an earlier try saved
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Download, measure, forecast and score
+        working-directory: pipeline
+        env:
+          SITE: ${{ steps.pages.outputs.base_url }}
+          LEDGER_KEY: ${{ secrets.LEDGER_KEY }}
+        run: >
+          uv run --locked --no-dev python -m fixed.run --download --out ../site/public/data
+          --previous-url "$SITE/data" --ledger ../ledger --scores ../scores/scores.csv
+          --paused ../paused.csv
+
+      # Committed before the site goes live, so every forecast has a public date from before its answer.
+      - name: Save today's forecasts and scores
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ledger scores paused.csv
+          git diff --cached --quiet && exit 0
+          git commit -m "data: forecasts and scores, $(date -u +%F)"
+          git pull --rebase
+          git push
+
+      - run: npm ci && npm run build
+        working-directory: site
+        env:
+          VITE_SITE: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site/dist
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      # Last on purpose: the site is already live, and a failed run is how GitHub sends an email.
+      - name: Report paused maps and lists that can't be scored
+        run: |
+          jq -r '.series[] | select(.status == "paused") | "::error::\(.id) is paused: \(.reason)"' site/public/data/index.json | tee problems.txt
+          jq -r '.alerts[] | "::error::\(.)"' site/public/data/index.json | tee -a problems.txt
+          test ! -s problems.txt || { echo 'docs/running.md says what to do about each of these.'; exit 1; }

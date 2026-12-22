@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fff'/%3E%3Cpath d='M2 3h3v5H2zM7 3h2v5H7zM11 3h3v5h-3z' fill='%23161616'/%3E%3Cpath d='M5 9h2v4H5zM9 9h2v4H9z' fill='%23aaa'/%3E%3C/svg%3E" />
+    <title>Is it actually fixed?</title>
+    <meta name="description" content="When a city closes a 311 complaint, does the problem stay fixed? New York, Los Angeles, Chicago and San Francisco, checked every morning." />
+    <meta property="og:title" content="Is it actually fixed?" />
+    <meta property="og:description" content="When a city closes a 311 complaint, does the problem stay fixed? Four cities, checked every morning." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="%VITE_SITE%/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">Is it actually fixed?</a>
+      <nav id="cities" aria-label="City"></nav>
+      <div class="search">
+        <input id="find" type="search" role="combobox" aria-label="Find a street or neighborhood" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false" />
+        <ul id="found" role="listbox" aria-label="Places found" hidden></ul>
+      </div>
+    </header>
+    <main>
+      <p id="notice" role="status"></p>
+      <div class="stage">
+        <section id="story" class="first" aria-label="The story">
+          <h1 id="headline">When a city says a problem is fixed, does it stay fixed?</h1>
+        </section>
+        <div class="mapside">
+          <nav id="problems" aria-label="Problem"></nav>
+          <div class="mapbox">
+            <div id="map"></div>
+            <div id="card"></div>
+          </div>
+          <div id="legend"></div>
+          <div id="timeline"></div>
+        </div>
+      </div>
+      <div class="columns">
+        <section id="meaning"></section>
+        <section id="speed"></section>
+        <section id="elsewhere"></section>
+        <section id="forecast"></section>
+      </div>
+      <section id="areas"></section>
+      <details id="how">
+        <summary>How this works</summary>
+        <p>When a city closes a 311 complaint, does the problem stay fixed? We check four cities every morning.</p>
+        <dl>
+          <dt>What does “came back” mean?</dt>
+          <dd>Someone reported the same problem at the same place within 30 days of the city closing it. Reports that overlap, or come within a day of closing, count as one problem.</dd>
+          <dt>Does coming back mean the city did a bad job?</dt>
+          <dd>No. It can be a new problem, and some neighborhoods report more than others. In a big building, it can be a different apartment.</dd>
+          <dt>What if a city closes a report as a duplicate?</dt>
+          <dd>We leave it out. Closing a duplicate is paperwork, and the first report may still be open. If a city forgets to close one report but closes a later one at the same place, we count both as closed.</dd>
+          <dt>Can I compare cities?</dt>
+          <dd>Roughly. Each city decides for itself when something is closed, and some close far fewer cases. A pale map can mean problems stay fixed, or that few were ever closed, so we show both numbers.</dd>
+          <dt>What makes a neighborhood stand out?</dt>
+          <dd>One problem comes back at more buildings there than chance would explain. We compare it with thousands of random groups of places from the same city, so one stubborn building doesn’t mark a whole neighborhood. About 1 in 10 may still be luck.</dd>
+          <dt>How do you compare fast and slow closings?</dt>
+          <dd>We split them into four equal groups, quickest first. Records opened and closed in the same minute are left out, because they look like work logged after it was done.</dd>
+          <dt>When do you say something went up or down?</dt>
+          <dd>Only when the change is bigger than chance would explain, for a city or a neighborhood.</dd>
+          <dt>Why do the newest weeks end a month ago?</dt>
+          <dd>A problem closed yesterday hasn’t had time to come back. The colors cover closings that have had their full 30 days. The dots show what happened in the last four weeks.</dd>
+          <dt>What is missing?</dt>
+          <dd>Reports that name only a street or a park, because we can’t tell whether the same problem came back. In New York that leaves out most pothole reports and more than half of streetlight reports.</dd>
+          <dt>How does the forecast work?</dt>
+          <dd>We flag the tenth of each day’s closed problems most likely to come back, using past reports at that place and nearby. The list is saved with its date the next morning, and we count it after 7 and 30 days, including when we’re wrong.</dd>
+          <dt>Where does the data come from?</dt>
+          <dd>The public 311 records of <a href="https://data.cityofnewyork.us">New York</a>, <a href="https://data.lacity.org">Los Angeles</a>, <a href="https://data.cityofchicago.org">Chicago</a> and <a href="https://data.sf.gov">San Francisco</a>, read once a day. We show blocks, not exact addresses or names, and draw each dot near its block, not on the building. The cities’ own records do list addresses. When a city changes how it publishes its data, we pause that map until someone has checked it.</dd>
+        </dl>
+      </details>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

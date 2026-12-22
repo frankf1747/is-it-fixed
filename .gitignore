@@ -1,0 +1,12 @@
+site/public/data/
+node_modules/
+.venv/
+cache/
+__pycache__/
+.pytest_cache/
+dist/
+test-results/
+playwright-report/
+.DS_Store
+*.tmp.mjs
+.superpowers/
