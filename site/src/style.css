@@ -10,7 +10,10 @@
 body { margin: 0; background: var(--paper); color: var(--ink); font: var(--body)/1.5 "Instrument Sans Variable", system-ui, sans-serif; word-spacing: 0.06em; -webkit-font-smoothing: antialiased; }
 p { margin: 0 0 12px; text-wrap: pretty; }
 h1 { margin: 0; font-size: var(--name); font-weight: 600; line-height: 1.18; letter-spacing: -0.02em; text-wrap: pretty; }
-h2 { margin: 0 0 14px; font-size: var(--body); font-weight: 600; }
+h2, h3 { margin: 0 0 14px; font-size: var(--body); font-weight: 600; }
+.part, #next h2 { margin: 0; padding: 56px var(--edge) 0; font-size: var(--name); line-height: 1.18; letter-spacing: -0.02em; }
+.part:has(+ .columns section:not(:empty)) + .columns { padding-top: 26px; }
+.part:not(:has(+ .columns section:not(:empty))) { display: none; }
 a { color: inherit; text-decoration-color: #b5b5b5; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 a:hover { text-decoration-color: currentColor; }
 button, input { font: inherit; color: inherit; }
@@ -25,6 +28,8 @@ button:hover { text-decoration-color: currentColor; }
 /* Header: one line. */
 header { display: flex; align-items: center; gap: 12px 40px; min-height: 64px; padding: 0 var(--edge); border-bottom: 1px solid var(--line); }
 .brand { font-weight: 600; text-decoration: none; white-space: nowrap; }
+.by { margin-left: -30px; color: var(--quiet); text-decoration: none; white-space: nowrap; }
+.by:hover { color: var(--ink); text-decoration: underline 1px; }
 nav { display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; }
 nav a { display: inline-flex; flex: none; align-items: center; min-height: 44px; color: var(--quiet); text-decoration: none; white-space: nowrap; }
 nav a:hover { color: var(--ink); }
@@ -46,9 +51,17 @@ nav a[aria-current] { color: var(--ink); box-shadow: inset 0 -1.5px var(--ink); 
 .stage { display: grid; grid-template-columns: minmax(360px, 460px) minmax(0, 1fr); border-bottom: 1px solid var(--line); }
 #story { padding: 34px var(--edge) 28px; border-right: 1px solid var(--line); }
 h1:has(.name) { font-size: var(--lede); font-weight: 400; line-height: 1.42; letter-spacing: -0.005em; }
+.point:has(.name) { font-size: clamp(20px, 1.65vw, 24px); line-height: 1.36; }
+.name span { display: inline-block; }
 .name { display: block; margin-bottom: 10px; font-size: var(--name); font-weight: 600; line-height: 1.18; letter-spacing: -0.02em; text-decoration: none; }
 .lead > p { margin: 16px 0 0; }
+.lead > p { text-wrap: pretty; }
+
+.proof a { font-weight: 600; }
+.proof .lanes { margin: 18px 0 10px; }
+.proof p:last-child { margin: 0; font-size: var(--small); }
 .rest { margin-top: 26px; }
+.proof { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
 .rest h2 { margin-top: 30px; }
 
 /* A history. The two rows and the months say how to read it. */
@@ -62,12 +75,19 @@ h1:has(.name) { font-size: var(--lede); font-weight: 400; line-height: 1.42; let
 .months { position: relative; height: 20px; margin-top: 4px; color: var(--quiet); font-size: var(--small); }
 .months span { position: absolute; }
 
-/* Lists of places share one row of column names, and their strips line up with the history above. */
-.places { margin-top: 30px; }
-.heads, .places a { display: grid; grid-template-columns: var(--names) minmax(0, 1fr) 60px 88px; align-items: baseline; }
-.heads { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.heads h2 { grid-column: 1 / 3; margin: 0; }
-.heads span { color: var(--quiet); font-size: var(--small); text-align: right; }
+/* What to do next. Each list wears the mark its places have on the map. */
+#next { padding: 60px var(--edge) 0; }
+#next h2 { padding: 0; margin-bottom: 24px; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(36px, 5vw, 80px); }
+.places { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+.places h3 { display: flex; align-items: center; margin: 0 0 6px; font-size: var(--body); font-weight: 600; }
+.places h3 .spot { margin-right: 10px; }
+.places p { margin: 0 0 18px; }
+.spot { flex: none; width: 13px; height: 13px; border: 2px solid #fff; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.spot.check { border: 3px solid var(--ink); background: #fff; box-shadow: 0 0 0 1.5px #fff; }
+.spot.held { background: #c8c8c8; }
+.places a { display: grid; grid-template-columns: var(--names) minmax(0, 1fr) 60px; align-items: baseline; }
+.heads { padding-bottom: 8px; border-bottom: 1px solid var(--line); color: var(--quiet); font-size: var(--small); text-align: right; }
 .places ul { margin: 0; padding: 0; list-style: none; }
 .places a { gap: 6px 0; padding: 11px 0 13px; border-bottom: 1px solid var(--line); text-decoration: none; }
 .places a b { grid-column: 1 / 3; font-weight: 400; }
@@ -91,8 +111,8 @@ h1:has(.name) { font-size: var(--lede); font-weight: 400; line-height: 1.42; let
 #legend label { cursor: pointer; }
 #legend input { width: 15px; height: 15px; margin: 0 8px 0 0; accent-color: var(--ink); }
 .extras { display: flex; gap: 0 24px; margin-left: auto; }
-.scale { gap: 9px; }
-.ramp { display: inline-block; width: 170px; height: 8px; opacity: 0.86; }
+.scale { gap: 9px; max-width: 100%; }
+.ramp { display: inline-block; flex: 0 1 auto; width: 170px; min-width: 60px; height: 8px; opacity: 0.86; }
 .dot { flex: none; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: var(--quiet); }
 .dot.hollow { width: 11px; height: 11px; border: 2px solid; background: #fff; }
 .patch { flex: none; width: 16px; height: 11px; margin-right: 8px; background: #bdbdbd; }
@@ -111,6 +131,7 @@ h1:has(.name) { font-size: var(--lede); font-weight: 400; line-height: 1.42; let
 /* On the map. */
 .change { color: var(--ink); font: 500 12px/1.2 "Instrument Sans Variable", sans-serif; padding: 3px 6px; background: #ffffffe6; pointer-events: none; white-space: nowrap; }
 .streets .maplibregl-marker:not(.pin):not(.here) { display: none; }
+.maplibregl-marker.spot:hover { z-index: 2; box-shadow: 0 0 0 3px var(--ink); }
 .pin { z-index: 2; margin-top: -14px; padding: 5px 10px; border: 1px solid var(--ink); background: var(--paper); font-size: var(--small); font-weight: 600; line-height: 1.3; text-decoration: none; white-space: nowrap; }
 .pin::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 14px; margin-left: -0.5px; background: var(--ink); }
 .here { width: 38px; height: 38px; border: 2px solid var(--ink); border-radius: 50%; pointer-events: none; }
@@ -126,12 +147,9 @@ h1:has(.name) { font-size: var(--lede); font-weight: 400; line-height: 1.42; let
 
 /* Everything under the map: plain tables. */
 .columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 52px clamp(36px, 5vw, 80px); padding: 52px var(--edge) 0; }
-.columns:has(#elsewhere:not(:empty)), .columns:has(#meaning:empty) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#areas { max-width: 900px; padding: 56px var(--edge) 0; }
-.findings { margin: 0; padding: 0; list-style: none; }
-.findings li { display: flex; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--line); }
-.findings a { text-decoration: none; }
-.findings a:hover { text-decoration: underline 1px; }
+.columns.last { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.columns.last section:not(:empty) + section:not(:empty) { margin-top: 44px; }
+.columns:not(:has(section:not(:empty))) { display: none; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 9px 0 9px 16px; border-bottom: 1px solid var(--line); font-weight: 400; text-align: right; vertical-align: top; }
 th:first-child, td:first-child { padding-left: 0; text-align: left; }
@@ -154,17 +172,23 @@ dl { columns: 2; column-gap: clamp(36px, 5vw, 80px); margin: 22px 0 48px; }
 dt { font-weight: 600; break-after: avoid; }
 dd { max-width: 66ch; margin: 2px 0 22px; break-inside: avoid; }
 
+footer { display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 22px var(--edge) 40px; border-top: 1px solid var(--line); }
+
 @media (max-width: 1100px) {
   .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: minmax(0, 1fr); row-gap: 44px; }
+  .columns.last { grid-template-columns: minmax(0, 1fr); }
+  .places { display: block; max-width: 620px; }
   header { flex-wrap: wrap; padding-top: 10px; }
   #cities { order: 3; flex-basis: 100%; }
 }
 @media (max-width: 860px) {
   header { gap: 0 20px; }
+  .by { margin-left: -10px; }
   .search { flex: 1 1 150px; }
   #cities { margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); }
   #problems { padding-inline: var(--edge); }
-  /* The place, then the map, then the rest of its story. */
+  /* The point, then the map, then the rest of the story. */
   .stage { display: flex; flex-direction: column; }
   #story { display: contents; }
   .lead { padding: 24px var(--edge) 20px; }
@@ -178,11 +202,11 @@ dd { max-width: 66ch; margin: 2px 0 22px; break-inside: avoid; }
   #timeline { gap: 14px; }
   #card { position: absolute; z-index: 2; left: 10px; right: 56px; top: 10px; display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--ink); background: var(--paper); font-size: var(--small); line-height: 1.4; }
   #card b { font-weight: 600; }
-  .columns, .columns:has(#elsewhere:not(:empty)), .columns:has(#meaning:empty) { grid-template-columns: minmax(0, 1fr); row-gap: 44px; padding-top: 40px; }
+  .columns, .columns.last { grid-template-columns: minmax(0, 1fr); row-gap: 44px; padding-top: 40px; }
   dl { columns: 1; }
   th, td { padding-left: 12px; }
   tbody th, thead th:not(:first-child) { min-width: 0; }
-  td[colspan] { white-space: normal; }
+  td[colspan], td.what { white-space: normal; }
   td.wide { width: 24%; }
 }
 @media (prefers-reduced-motion: no-preference) {

@@ -1,4 +1,3 @@
-import { tally } from "./history";
 import { PROBLEMS } from "./problems";
 import { slug } from "./route";
 import type { PlacesFile, RepeatsFile, Span } from "./types";
@@ -50,16 +49,6 @@ export function placeAt(file: PlacesFile, dot: Pick<Dot, "lat" | "lng" | "times"
 export function placeCalled(file: PlacesFile, name: string): Place | undefined {
   const i = file.block.findIndex((block, k) => slug(block, file.key[k]!) === name);
   return i < 0 ? undefined : at(file, i);
-}
-
-/** The places that came back most often in the whole history we hold. */
-export function stubborn(file: PlacesFile, n: number): Place[] {
-  return file.spans
-    .map((spans, i) => ({ i, back: tally(spans).back }))
-    .filter(({ i, back }) => back > 1 && file.block[i] !== "Unnamed place")
-    .sort((a, b) => b.back - a.back || a.i - b.i)
-    .slice(0, n)
-    .map(({ i }) => at(file, i));
 }
 
 export function nearest<T extends { lat: number; lng: number }>(

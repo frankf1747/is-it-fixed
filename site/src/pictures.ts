@@ -1,12 +1,11 @@
-/** What the map shows for one problem, or for what stands out in a city. */
+/** What the map shows for one problem. */
 
 import type { Badge, Picture } from "./map";
 import { QUIET } from "./places";
-import { colorOf, DOT, PROBLEMS, STOPS } from "./problems";
+import { colorOf, DOT, named, STOPS } from "./problems";
 import { describeArea, shade, topChanges } from "./scale";
-import { standouts } from "./standout";
 import type { Area, SeriesFile } from "./types";
-import { percent, RARELY_CLOSED, standoutSentence } from "./words";
+import { capital, percent, RARELY_CLOSED } from "./words";
 
 const make = (className: string, html: string, label: string) => {
   const el = document.createElement("div");
@@ -55,35 +54,17 @@ export function problemPicture(city: string, problem: string, file: SeriesFile, 
   };
 }
 
-/** `files` holds the city's series that have data. */
-export function standoutPicture(city: string, files: SeriesFile[], i: number): Picture {
-  const found = standouts(files, i);
-  const strongest = [...found].sort((a, b) => b[1].strength - a[1].strength);
-  return {
-    city, frame: files[0]!.frames[i]!,
-    colors: new Map(strongest.map(([id, s]) => [id, PROBLEMS[s.problem]!.color])),
-    strength: 0.5, // light enough for the dots to show inside
-    badges: [], // the names above the map are its key
-    dashed: [],
-    rings: false,
-    describe: (id) => {
-      const s = found.get(id);
-      return s ? standoutSentence(city, s.problem, s) : "Nothing comes back unusually often here.";
-    },
-  };
-}
-
-/** The few keys the map can't explain by itself. */
-export function legend(problem: string | undefined, file: SeriesFile, frame: number, extras: Extras): string {
+/** The few keys the map can't explain by itself. The city's opening map gets the scale alone: its marks are explained by the lists that share them. */
+export function legend(city: string, problem: string, file: SeriesFile, frame: number, extras: Extras, opening: boolean): string {
   const now = frame === file.frames.length - 1;
-  if (!problem)
-    return `<p><span class="patch"></span>Comes back here more than chance</p>${now ? `<p><span class="dot"></span>Came back in the last four weeks</p>` : ""}`;
   const top = STOPS[STOPS.length - 1]![0], dark = colorOf(problem, DOT)!;
   const can = extrasFor(file), pale = rarely(file);
+  const scale = pale ? "" : `<p class="scale">${opening ? `${capital(named(city, problem).noun)} that came back` : "Came back"} <span>0%</span><span class="ramp" style="background:linear-gradient(90deg, ${STOPS.map(([s]) => `${colorOf(problem, s)} ${(100 * s) / top}%`).join(", ")})"></span><span>${percent(top)}+</span></p>`;
+  if (opening) return scale;
   const box = (key: keyof Extras, text: string) =>
     can[key] ? `<label><input type="checkbox" data-extra="${key}"${extras[key] ? " checked" : ""}>${text}</label>` : "";
   const dots = (always: boolean) => (always ? "" : ' class="up-close"');
-  return `${pale ? "" : `<p class="scale">Came back <span>0%</span><span class="ramp" style="background:linear-gradient(90deg, ${STOPS.map(([s]) => `${colorOf(problem, s)} ${(100 * s) / top}%`).join(", ")})"></span><span>${percent(top)}+</span></p>`}
+  return `${scale}
     ${now ? `<p${dots(pale)}>Last four weeks</p>
     <p${dots(pale)}><span class="dot" style="background:${dark}"></span>Came back</p>
     <p${dots(pale)}><span class="dot hollow" style="border-color:${dark}"></span>Still open</p>

@@ -8,6 +8,7 @@ import type { Position } from "geojson";
 import { loadBoundaries, loadOutside, type Boundaries } from "./data";
 import { nearest, type Dot } from "./places";
 import { keepApart } from "./scale";
+import type { Step } from "./types";
 
 setWorkerUrl(workerUrl);
 
@@ -45,7 +46,17 @@ export interface Picture {
   describe(area: string): string;
 }
 
+/** A place on one of the lists, as a link. */
+export interface Mark {
+  lat: number;
+  lng: number;
+  step: Step;
+  href: string;
+  label: string;
+}
+
 export interface MapView {
+  marks(places: Mark[]): void;
   show(picture: Picture): void;
   /** From afar, a problem's map is about neighborhoods; its places appear up close. The others show places at any distance. */
   dots(places: Dot[], fromAfar: boolean): void;
@@ -118,7 +129,7 @@ export async function createMap(el: HTMLElement): Promise<MapView> {
   libre.addSource("areas", { type: "geojson", data: { type: "FeatureCollection", features: [] }, promoteId: "id" });
   libre.addLayer({
     id: "areas-fill", type: "fill", source: "areas",
-    paint: { "fill-color": ["to-color", ["feature-state", "color"], "rgba(0,0,0,0)"], "fill-opacity": 0.78 },
+    paint: { "fill-color": ["to-color", ["feature-state", "color"], "rgba(0,0,0,0)"], "fill-opacity": 0.86 },
   }, under);
   libre.addLayer({
     id: "areas-line", type: "line", source: "areas",
@@ -194,6 +205,7 @@ export async function createMap(el: HTMLElement): Promise<MapView> {
   let hovered: string | undefined;
   let shown: Dot[] = [];
   let pin: Marker | undefined;
+  let listed: Marker[] = [];
   let waiting: { city: string; move: () => void } | undefined; // a move asked for before its city was drawn
   const listeners: ((dot: Dot) => void)[] = [];
   const areaListeners: ((area: string) => void)[] = [];
@@ -296,6 +308,15 @@ export async function createMap(el: HTMLElement): Promise<MapView> {
           ({ type: "Feature", geometry: { type: "Point", coordinates: [lng, lat] }, properties: { times, open, flag, color } })),
       });
       el.dataset.dots = String(places.filter((p) => p.times).length);
+    },
+    marks(places) {
+      listed.forEach((m) => m.remove());
+      listed = places.map(({ lat, lng, step, href, label }) => {
+        const element = Object.assign(document.createElement("a"), { className: `spot ${step}`, href, title: label });
+        element.setAttribute("aria-label", label);
+        element.tabIndex = -1; // the same links are in the lists, in reading order
+        return new Marker({ element }).setLngLat([lng, lat]).addTo(libre);
+      });
     },
     pin(at, element) {
       pin?.remove();

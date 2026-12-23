@@ -1,11 +1,11 @@
 /** The panel beside the map: one place, one problem or one neighborhood, told in a few sentences. */
 
-import { lanes, months, said, statusText, strip, tally, whatTheySaid } from "./history";
+import { firstDay, lanes, said, statusText, tally, whatTheySaid } from "./history";
 import { locatedText, mark, trendText } from "./page";
 import type { Place } from "./places";
 import { CITIES, named, PROBLEMS } from "./problems";
 import { linkTo, slug } from "./route";
-import type { Entry, NewsItem, SeriesFile } from "./types";
+import type { Entry, Listed, SeriesFile } from "./types";
 import { about, capital, day, FEW, headline, month, number, percent, RARELY_CLOSED, safe, times } from "./words";
 
 const WINDOW_DAYS = 28;
@@ -26,36 +26,24 @@ function counts(city: string, problem: string, { spans, block }: Spot, day0: str
   return `${complaints} here were closed ${times(closed)} since ${month(day0)}. ${back ? `They came back ${times(back)}.` : "They haven’t come back."}`;
 }
 
-const latest = (item: NewsItem, asOf: string) =>
-  item.kind === "held"
-    ? `It has now stayed quiet for ${item.gap} days.`
-    : `It came back again on ${day(asOf)}, ${item.gap === 1 ? "one day" : `${item.gap} days`} after the city closed it.`;
-
-/** A short list of places under shared columns, each with its own strip. */
-function placeList(title: string, city: string, items: (Spot & { problem: string })[], day0: string, asOf: string, mixed: boolean): string {
-  return `<div class="places${mixed ? " mixed" : ""}"><div class="heads"><h2>${title}</h2><span>Closed</span><span>Came back</span></div>
-    <ul>${items.map((item) => {
-    const { closed, back } = tally(item.spans);
-    return `<li><a href="${placeLink(city, item.problem, item)}"><b>${safe(item.block)}</b>
-      <span>${number(closed)}<span class="unseen"> closed</span></span> <span>${number(back)}<span class="unseen"> came back</span></span>
-      ${mixed ? `<small>${named(city, item.problem).label}</small>` : ""}${strip(item.spans, day0, asOf, PROBLEMS[item.problem]!.color)}</a></li>`;
-  }).join("")}</ul>${mixed ? "" : months(day0, asOf)}</div>`;
+/** One address, as proof of the number above it. */
+function proof(city: string, problem: string, place: Listed | null | undefined, day0: string, asOf: string): string {
+  if (!place) return "";
+  return `<div class="rest proof"><p><a href="${placeLink(city, problem, place)}">${safe(place.block)}</a><br>${counts(city, problem, place, day0)}</p>
+    ${lanes(place.spans, day0, asOf, PROBLEMS[problem]!.color)}<p class="quiet">${caution(problem)}</p></div>`;
 }
 
-export function cityStory(city: string, news: NewsItem[], asOf: string): string {
+const POINT = "<span>Closed is easy to count.</span> <span>Fixed is not.</span>";
+
+/** What a city opens on: the point, its strongest number, and one address. `entry` is missing when a city has nothing to show. */
+export function cityStory(city: string, entry: Entry | undefined, place: Listed | null | undefined, day0: string, asOf: string): string {
   const name = CITIES[city]!;
-  const [lead, ...rest] = news;
-  if (!lead)
-    return `<div class="lead"><h1 id="headline">What won’t stay fixed in ${name}?</h1></div>
-      <div class="rest"><p>No place with a long history came back in ${name} on ${day(asOf)}. The map shows where problems keep coming back.</p></div>`;
-  const back = rest.filter((i) => i.kind === "back"), held = rest.filter((i) => i.kind === "held");
-  const href = placeLink(city, lead.problem, lead);
-  return `<div class="lead"><h1 id="headline"><a class="name" href="${href}">${safe(lead.block)}</a> ${counts(city, lead.problem, lead, lead.day0)}</h1>
-    ${lanes(lead.spans, lead.day0, asOf, PROBLEMS[lead.problem]!.color)}</div>
-    <div class="rest"><p>${latest(lead, asOf)} ${caution(lead.problem)}</p>
-    <p><a href="${href}">Show it on the map</a></p>
-    ${back.length ? placeList(`Also back on ${day(asOf)}`, city, back, lead.day0, asOf, true) : ""}
-    ${held.length ? placeList("Quiet for a month now", city, held, lead.day0, asOf, true) : ""}</div>`;
+  const number = entry?.share
+    ? `In ${name}, ${percent(entry.share)} of ${named(city, entry.problem).noun} came back within a month of being closed.`
+    : `There isn’t enough recent data to say what stays fixed in ${name}.`;
+  return `<div class="lead"><h1 id="headline" class="point"><span class="name">${POINT}</span> ${number}</h1>
+    <p class="quiet">Any team that counts closed tickets, repairs or deliveries can miss the same thing.</p></div>
+    ${entry ? proof(city, entry.problem, place, day0, asOf) : ""}`;
 }
 
 export function placeStory(city: string, problem: string, place: Spot, day0: string, asOf: string): string {
@@ -74,8 +62,8 @@ export const placeCard = (place: Spot, day0: string, asOf: string) => {
   return `<b>${safe(place.block)}</b><span>Closed ${times(closed)}, came back ${times(back)}. ${statusText(place.spans, day0, asOf)}</span>`;
 };
 
-/** `frame` is the moment the map shows; `most` holds the places that came back most often. */
-export function problemStory(entry: Entry, file: SeriesFile | undefined, frame: number, most: Place[], day0 = ""): string {
+/** `frame` is the moment the map shows. */
+export function problemStory(entry: Entry, file: SeriesFile | undefined, frame: number): string {
   const { city, problem } = entry;
   const now = !file || frame === file.frames.length - 1;
   const closed = file?.city.closed[frame] ?? 0, back = file?.city.back[frame] ?? 0;
@@ -86,14 +74,13 @@ export function problemStory(entry: Entry, file: SeriesFile | undefined, frame: 
     last && closed ? `${number(back)} of the ${number(closed)} closed from ${day(last, 1 - WINDOW_DAYS)} to ${day(last)} came back, ${percent(back / closed)}.` : "",
     now && rarely ? "Most take longer than a month to close. Hollow dots are still open." : "",
     now && !rarely ? trendText(entry) : "",
-    caution(problem), locatedText(entry),
+    now && file?.proof ? "" : caution(problem), locatedText(entry),
   ];
   const y = entry.yesterday;
   return `<div class="lead"><h1 id="headline">${headline(city, { problem, share, quick: now ? entry.quick : null })}</h1>
-    <p>${facts.filter(Boolean).join(" ")}</p></div>
-    <div class="rest">
-    ${now && y?.new && entry.asOf ? `<p>On ${day(entry.asOf)}: ${number(y.new)} new, and ${y.back ? number(y.back) : "none"} of them had been closed within the past month.</p>` : ""}
-    ${most.length && entry.asOf ? placeList("Still active, most returns", city, most.map((p) => ({ ...p, problem })), day0, entry.asOf, false) : ""}</div>`;
+    <p>${facts.filter(Boolean).join(" ")}</p>
+    ${now && y?.new && entry.asOf ? `<p>On ${day(entry.asOf)}: ${number(y.new)} new, and ${y.back ? number(y.back) : "none"} of them had been closed within the past month.</p>` : ""}</div>
+    ${now && file && entry.asOf ? proof(city, problem, file.proof, firstDay(entry.asOf), entry.asOf) : ""}`;
 }
 
 /** One neighborhood against its city, for every problem. Empty when the neighborhood doesn't exist. */

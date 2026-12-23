@@ -4,7 +4,7 @@ Cities close thousands of complaints a day. This map shows which ones come back.
 
 **[Open the live map](https://frankfu.me/works/is-it-fixed/)**, updated every morning.
 
-![The opening page: one block of Larkin Street in San Francisco, its history of being open and closed, and a map of everything that came back](docs/images/opening.png)
+![The opening page for San Francisco: 41% of dirty-street problems came back within a month, one block of Larkin Street as proof, and a map shaded by how often problems came back](docs/images/opening.png)
 
 On the 100 block of Larkin Street in San Francisco, dirty-street complaints at one address were closed 40 times in six months. They came back 39 times.
 
@@ -21,11 +21,25 @@ On paper, that is 40 problems solved. Many teams keep score this way: tickets cl
 | Rats, Chicago | 4,363 | **11%** |
 | Potholes, Los Angeles | 1,941 | **7%** |
 
-**Fast closings came back about as often as slow ones.** For no heat in New York, the quickest quarter of closings came back 59% of the time, and the slowest quarter 65%.
+**Closed often doesn't mean done.** Only 40% of New York's no-heat closings were marked done. In another 51%, no one could get in, inspectors found no violation, or it was too warm outside for the heat law to apply. That isn't always a failure, since sometimes there was nothing to fix. But it still counts as closed.
 
-**Closed often means "we found nothing."** That was the reason for 27% of New York's no-heat closings, and 61% of those came back. Problems marked done came back just as often, at 60%.
+**After each return, another was more likely.** A no-heat problem with no recent return came back 46% of the time. After three or more returns in a row, it was 85%.
+
+**Closing faster barely helped.** The quickest quarter of New York's no-heat closings came back 59% of the time, and the slowest quarter 65%.
 
 ![New York's no-heat problems by neighborhood, darker where more of them came back](docs/images/new-york-heat.png)
+
+## What to do next
+
+A number tells you there is a problem. A list tells you where to go. Each morning, every city gets three:
+
+- **Try something different:** places that just came back for at least the third time in a row. Doing the same thing again usually isn't enough there.
+- **Check first:** places closed that day that the forecast expects back more than most.
+- **Holding so far:** places that kept coming back and have now been quiet for 30 days.
+
+![Three lists for New York: places to treat differently, places to check first, and places that are holding](docs/images/what-to-do-next.png)
+
+The same lists would work for support tickets, equipment repairs or failed deliveries: anything that gets closed and can come back.
 
 ## How it works
 
@@ -35,7 +49,7 @@ On paper, that is 40 problems solved. Many teams keep score this way: tickets cl
 4. **Map** where that happens most.
 5. **Forecast** which closed problems will come back next, then score the forecast 7 and 30 days later.
 
-Each color is a problem. The opening map colors a neighborhood when something comes back there more than chance would explain. Pick one problem, and darker means more of it comes back. Zoom in, and every dot is a place with its own history.
+Each color is a problem, and darker means more of it came back. A city opens on the problem that comes back most, with the places from its lists marked on the map. Zoom in, and every dot is a place with its own history.
 
 ![Street level in San Francisco: filled dots came back, open dots are still open, gray dots are quiet so far](docs/images/street-level.png)
 

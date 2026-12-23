@@ -6,14 +6,17 @@ import { day } from "./words";
 const DAY = 86_400_000;
 const COMEBACK_DAYS = 30;
 /** Same order as OUTCOMES in pipeline/fixed/outcomes.py. */
-const CODES = ["done", "nothing", "access", "violation", "moved", "silence", "unsaid"];
+const CODES = ["done", "nothing", "access", "violation", "moved", "silence", "unsaid", "warm"];
 const SAID: Record<string, string> = {
   done: "Marked done", nothing: "Nothing found", access: "Couldn’t get in or find it", violation: "Violation issued",
   moved: "Passed to someone else", silence: "Closed after no response", unsaid: "No clear reason given",
+  warm: "Too warm for the heat law",
 };
 
 export const said = (code: string) => SAID[code] ?? SAID.unsaid!;
 const isoAt = (day0: string, n: number) => new Date(Date.parse(`${day0}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10);
+/** Where every history on the page starts. HISTORY_DAYS in pipeline/fixed/summarize.py. */
+export const firstDay = (asOf: string) => isoAt(asOf, -180);
 const daysBetween = (day0: string, asOf: string) => (Date.parse(asOf) - Date.parse(day0)) / DAY;
 
 const backAt = (spans: Span[], i: number) => {

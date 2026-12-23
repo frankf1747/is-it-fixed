@@ -45,7 +45,7 @@ export const CITY_PROBLEMS: Record<string, string[]> = {
 /** How dark a single place's dot is. */
 export const DOT = 0.6;
 /** Share that came back, and how dark it looks. The same for every problem. */
-export const STOPS = [[0, 0.955], [0.05, 0.9], [0.15, 0.81], [0.3, 0.69], [0.5, 0.56], [0.7, 0.44], [0.9, 0.32]] as const;
+export const STOPS = [[0, 0.955], [0.05, 0.9], [0.15, 0.81], [0.3, 0.71], [0.5, 0.59], [0.7, 0.42], [0.9, 0.25]] as const;
 
 export function colorOf(problem: string, share: number | null): string | null {
   if (share === null) return null;

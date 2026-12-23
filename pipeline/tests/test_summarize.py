@@ -79,8 +79,16 @@ def test_quick_and_slow_closings_are_compared():
     slow = [rep("2026-11-02", "2026-11-12", address=f"{i} ELM STREET") for i in range(200)]
     again = [rep("2026-11-20", None, address=f"{i} ELM STREET") for i in range(200)]
     assert summary(quick + slow + again)["speed"] == [
-        {"days": 1.0, "back": 0.0}, {"days": 1.0, "back": 0.0}, {"days": 10.0, "back": 1.0}, {"days": 10.0, "back": 1.0}]
+        {"days": 1.0, "back": 0.0, "closed": 100}, {"days": 1.0, "back": 0.0, "closed": 100},
+        {"days": 10.0, "back": 1.0, "closed": 100}, {"days": 10.0, "back": 1.0, "closed": 100}]
     assert summary(quick)["speed"] is None  # too few to split in four
+
+
+def test_each_return_in_a_row_is_counted_on_its_own():
+    """Closed on November 1, 6, 11 and 16, and back after each of the first three."""
+    place = [rep(f"2026-11-{d:02}", f"2026-11-{d + 1:02}") for d in (1, 6, 11, 16)]
+    assert summary(place + closings(10))["streaks"] == [
+        {"closed": 11, "back": 1}, {"closed": 1, "back": 1}, {"closed": 1, "back": 1}, {"closed": 1, "back": 0}]
 
 
 def test_how_many_problems_get_closed_within_a_month():

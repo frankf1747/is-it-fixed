@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { elsewhere, forecastPanel, forecastToday, locatedText, neighborhoods, newestDay, noticeText, reasonsPanel, speedPanel, staleText, trendText } from "../src/page";
+import { elsewhere, forecastPanel, forecastToday, locatedText, neighborhoods, noticeText, reasonsPanel, speedPanel, staleText, streaksPanel, took, trendText } from "../src/page";
 import type { Entry, SeriesFile } from "../src/types";
 
 const plain = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -13,16 +13,16 @@ const forecast = (more: object) => entry({ forecast: { mode: "rule", flagged: 46
 
 test("before any score, the forecast gives the date of the first one and the test on past weeks", () => {
   expect(forecastToday(forecast({}))).toEqual([
-    "Of the places closed on December 20, we flagged 46 as likely to come back within 30 days.",
+    "Of the places closed on December 20, we flagged 46 as more likely than most to come back within 30 days.",
     "The first score arrives on December 28.",
   ]);
-  expect(plain(forecastPanel([forecast({})], true))).toMatch(/Tested on six past weeks Came back Our picks 84% All closed 55%$/);
+  expect(plain(forecastPanel(forecast({})))).toMatch(/Tested on six past weeks Came back Our picks 84% All closed 55%$/);
 });
 
 test("a score stands beside the simple rule and picking at random", () => {
   const score = { days: 30, flagged: 100, back: 73, ruleBack: 70, baseRate: 0.27 };
-  expect(plain(forecastPanel([forecast({ mode: "model", score })], true))).toMatch(/Of the 100 places we flagged so far Came back Our picks 73 The simple rule 70 At random 27$/);
-  const early = plain(forecastPanel([forecast({ score: { ...score, days: 7 } })], true));
+  expect(plain(forecastPanel(forecast({ mode: "model", score })))).toMatch(/Of the 100 places we flagged so far Came back Our picks 73 The simple rule 70 At random 27$/);
+  const early = plain(forecastPanel(forecast({ score: { ...score, days: 7 } })));
   expect(early).toContain("Came back within 7 days");
   expect(early).not.toContain("The simple rule"); // our picks are the simple rule's here
 });
@@ -31,16 +31,6 @@ test("no forecast says why", () => {
   expect(forecastToday(entry({ forecast: { mode: "none", why: "rare" } }))).toEqual(["Too few of these come back to predict."]);
   expect(forecastToday(entry({ forecast: { mode: "none", why: "weak" } }))).toEqual(["We can’t predict these much better than a guess yet, so we don’t."]);
   expect(forecastToday(entry({ status: "paused" }))).toEqual(["No forecast while this data is paused."]);
-});
-
-test("the city's forecasts line up, and a test is never shown as a score", () => {
-  const rare = entry({ problem: "rats", forecast: { mode: "none", why: "rare" } });
-  expect(plain(forecastPanel([forecast({}), rare], false))).toBe("Our forecast, tested on six past weeks Our picks that came back All that came back No heat 84% 55% Rats Too few come back to predict");
-  const score = { days: 7, flagged: 50, back: 20, ruleBack: 20, baseRate: 0.3 };
-  const mixed = plain(forecastPanel([forecast({ score }), { ...forecast({}), problem: "graffiti" }], false));
-  expect(mixed).toMatch(/^Our forecast so far/);
-  expect(mixed).toContain("No heat 40% 30%");
-  expect(mixed).toContain("Graffiti 84% in a test 55%");
 });
 
 test("a trend is one short sentence", () => {
@@ -64,11 +54,6 @@ test("a paused series says why and which day is shown", () => {
   expect(noticeText(entry({}))).toBe("");
 });
 
-test("the newest day is a table of new problems and repeats", () => {
-  const text = plain(newestDay([entry({}), entry({ problem: "rats", yesterday: { new: 0, back: 0 } }), entry({ problem: "graffiti", status: "paused", yesterday: null })]));
-  expect(text).toBe("Reported on December 20 New Repeats No heat 552 229 Rats None yet Graffiti Paused");
-});
-
 const area = (name: string, closed: number, back: number) => ({ id: name, name, closed: [closed], back: [back], change: null, unusual: [0], expected: false });
 const file = (areas: SeriesFile["areas"], more: Partial<SeriesFile> = {}): SeriesFile => ({
   id: "nyc-heat", asOf: "2026-12-20", frames: ["2026-11-20"], city: { closed: [400], back: [100] }, trend: "flat", quick: 0.9, reasons: [], speed: null, areas, ...more });
@@ -86,8 +71,16 @@ test("the neighborhood list shows percentages that match the counts beside them"
 
 test("what closed meant is shown with how often each kind came back", () => {
   const html = reasonsPanel("heat", file([], { reasons: [{ code: "done", closed: 60, back: 30 }, { code: "access", closed: 39, back: 13 }, { code: "moved", closed: 1, back: 1 }] }));
-  expect(plain(html)).toBe("What “closed” meant Closings Came back Marked done 60% 50% Couldn’t get in or find it 39% 33%");
+  expect(plain(html)).toBe("60% were marked done In another 39%, no one could get in. Closings Came back Marked done 60% 50% Couldn’t get in or find it 39% 33%");
   expect(html).not.toContain("Passed to someone else"); // one case says nothing
+  const rare = reasonsPanel("heat", file([], { reasons: [{ code: "done", closed: 9000, back: 3000 }, { code: "nothing", closed: 3000, back: 900 }, { code: "moved", closed: 40, back: 9 }] }));
+  expect(rare).not.toContain("Passed to someone else"); // it would read 0%
+});
+
+test("each return in a row has its own rate, where there are enough to say", () => {
+  const html = streaksPanel("heat", file([], { streaks: [{ closed: 500, back: 230 }, { closed: 300, back: 207 }, { closed: 100, back: 78 }, { closed: 9, back: 9 }] }));
+  expect(plain(html)).toBe("After each return, another was more likely Already back, in a row Came back again Not yet 46% Once 69% Twice 78%");
+  expect(streaksPanel("heat", file([]))).toBe(""); // a file from before this was counted
 });
 
 test("neighborhoods are in the order of the percentages shown, and the ones with few closings come last", () => {
@@ -98,6 +91,11 @@ test("neighborhoods are in the order of the percentages shown, and the ones with
 test("fast and slow closings are compared in two columns", () => {
   const html = speedPanel("heat", file([], { speed: [{ days: 1, back: 0.59 }, { days: 6, back: 0.65 }] }));
   expect(plain(html)).toBe("Does closing faster help? Closed in Came back About a day 59% 6 days 65%");
+});
+
+test("groups that would read the same say how long they took", () => {
+  expect(took([1, 2.1, 3.4, 5.7])).toEqual(["About a day", "2 days", "3 days", "6 days"]);
+  expect(took([0.6, 0.9, 1, 3.2])).toEqual(["14 hours", "22 hours", "1 day", "3.2 days"]);
 });
 
 test("a city that never says why gets a sentence, not a chart", () => {

@@ -54,6 +54,15 @@ Each line says what was decided, why, and what it costs if it was wrong. Later l
 - **Minimal look:** the map no longer writes a problem's name on each neighborhood; the row of colored names above it is the key — the names repeated themselves and covered the data — cost if wrong: people who can't tell two colors apart need the hover text or the table below.
 - **Minimal look:** neighborhoods are listed in the order of the percentages shown, and those with few closings come last — the old order needed a sentence to explain it — cost if wrong: "Show all" can put a small neighborhood first.
 - **Minimal look:** the "how it works" text is folded away, and each story keeps one short caution — cost if wrong: fewer people read the method.
+- **What to do next:** a city opens on the point ("Closed is easy to count. Fixed is not."), then its strongest number, then one address. Replaces opening on the address — the page asked a question and never answered it — cost if wrong: `cityStory` in story.ts.
+- **What to do next:** the strongest number is the problem with the highest share, at least 400 closings, and at least half closed within a month — small or rarely closed problems could win by accident. The site opens on the city whose number is highest, so for now that is New York every day; the address and the lists are what change — cost if wrong: two numbers in steps.py.
+- **What to do next:** a place goes on "Try something different" when it comes back that day for the third time in a row or more — from there, the busiest problems came back 73 to 85% of the time — cost if wrong: one number in steps.py. It says some places are harder, not that the work was wrong.
+- **What to do next:** the forecast's picks are "more likely than most to come back", not "likely" — for some problems fewer than half of them do — cost if wrong: softer wording than New York's heat picks deserve.
+- **What to do next:** "Holding so far" lists a place on the day it reaches 30 quiet days, once — a daily list should be news — cost if wrong: someone who looks a day later misses it.
+- **What to do next:** the opening map is shaded by the city's main problem and marks only the listed places. Replaces coloring each neighborhood by what stands out — it looked like a map of complaints, not of fixes that didn't hold — cost if wrong: what stands out is now only a table.
+- **What to do next:** closings where New York said it was too warm for the heat law are their own reason — "nothing found" read as if inspectors had missed something — cost if wrong: one more row in a table.
+- **What to do next:** "Closing faster barely helped" when the slowest quarter came back clearly more often, but by less than a quarter. Replaces "didn't help", which was wrong for New York's heat (59% against 65%) — cost if wrong: one number in findings.ts.
+- **What to do next:** the darker half of the color scale is steeper — most of New York's neighborhoods looked the same — cost if wrong: one line in problems.ts.
 
 ## Known and left for later
 

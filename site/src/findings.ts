@@ -1,53 +1,61 @@
-/** What a city's own records show about closing problems. Each sentence appears only when the numbers support it. */
+/** What the numbers say, as short titles. Each claims only as much as its numbers support. */
 
-import { named, PROBLEMS } from "./problems";
-import type { Entry, SeriesFile } from "./types";
-import { about, capital, percent, RARELY_CLOSED } from "./words";
+import { PROBLEMS } from "./problems";
+import type { SeriesFile } from "./types";
+import { FEW, percent } from "./words";
 
-export interface Finding {
-  problem: string;
-  text: string;
+type Reason = SeriesFile["reasons"][number];
+type Speed = NonNullable<SeriesFile["speed"]>[number];
+type Streak = NonNullable<SeriesFile["streaks"]>[number];
+
+const share = (closed: number, of: Reason[]) => closed / Math.max(1, of.reduce((sum, r) => sum + r.closed, 0));
+const closedAs = (code: string, reasons: Reason[]) => share(reasons.find((r) => r.code === code)?.closed ?? 0, reasons);
+
+export function closedTitle(reasons: Reason[]): string {
+  const done = closedAs("done", reasons);
+  if (closedAs("unsaid", reasons) > 0.5) return "What “closed” meant";
+  return `${done < 0.5 ? "Only " : ""}${percent(done)} were marked done`;
 }
 
-const MIN_CLOSED = 400;
-const MIN_SHARE = 0.1; // rarer than this, "as often" doesn't mean much
-const COMMON = 0.2;
-const SAME = 0.2; // how far apart shares may be, relative to their average, and still count as the same
+const WORTH_SAYING = 0.1;
+const TOO_SMALL = 0.02;
 
-const took = (days: number) => (days < 0.5 ? "hours" : days < 1.5 ? "about a day" : `${Math.round(days)} days`);
-
-function speed(noun: string, groups: NonNullable<SeriesFile["speed"]>): string | undefined {
-  const shares = groups.map((g) => g.back);
-  const [first, last] = [groups[0]!, groups[groups.length - 1]!];
-  const mean = shares.reduce((a, b) => a + b) / shares.length;
-  const quickly = first.days < 0.5 ? "within hours" : `in ${took(first.days)}`;
-  if (Math.max(...shares) - Math.min(...shares) <= SAME * mean && took(first.days) !== took(last.days))
-    return `Closing faster didn’t help. ${capital(noun)} closed ${quickly} came back as often as those that took ${took(last.days)}.`;
-  if (last.back >= 1.5 * first.back && last.back - first.back >= 0.05)
-    return `Faster closings came back less often. ${capital(noun)} closed ${quickly} came back ${percent(first.back)} of the time. Those that took ${took(last.days)} came back ${percent(last.back)} of the time.`;
-  return undefined;
+/** The closings where nobody found or reached a problem. Violations are left out: there, someone did. */
+export function closedSentence(problem: string, reasons: Reason[]): string {
+  const why: Record<string, string> = {
+    access: problem === "heat" ? "no one could get in" : "no one could find it",
+    nothing: PROBLEMS[problem]!.nothing,
+    warm: "it was too warm for the heat law to apply",
+    silence: "no one answered",
+  };
+  const order = Object.keys(why).filter((code) => closedAs(code, reasons) >= TOO_SMALL);
+  if (problem !== "heat") order.sort((a, b) => closedAs(b, reasons) - closedAs(a, reasons));
+  const together = order.reduce((sum, code) => sum + (reasons.find((r) => r.code === code)?.closed ?? 0), 0);
+  if (share(together, reasons) < WORTH_SAYING) return "";
+  const said = order.map((code) => why[code]!);
+  const list = said.length === 1 ? said[0] : `${said.slice(0, -1).join(", ")}, or ${said[said.length - 1]}`;
+  return `In another ${percent(share(together, reasons))}, ${list}.`;
 }
 
-function nothingFound(noun: string, why: string, reasons: SeriesFile["reasons"]): string | undefined {
-  const total = reasons.reduce((sum, r) => sum + r.closed, 0);
-  const none = reasons.find((r) => r.code === "nothing"), done = reasons.find((r) => r.code === "done");
-  if (!none || !done || total < MIN_CLOSED || none.closed < COMMON * total) return undefined;
-  const [a, b] = [none.back / none.closed, done.back / done.closed];
-  const compared = Math.abs(a - b) <= SAME * ((a + b) / 2)
-    ? "They came back as often as the ones marked done."
-    : `They came back ${percent(a)} of the time, against ${percent(b)} for the ones marked done.`;
-  return `${percent(none.closed / total)} of ${noun.replace("problems", "cases")} were closed because ${why}. ${compared}`;
+const REAL = 0.25; // a quarter more or less often is a difference people would notice
+
+/** Compares the slowest quarter with the quickest. */
+export function speedTitle(groups: Speed[]): string {
+  const [fast, slow] = [groups[0]!, groups[groups.length - 1]!];
+  if (!fast.closed || !slow.closed) return "Does closing faster help?";
+  const gap = slow.back - fast.back;
+  const usual = (fast.back * fast.closed + slow.back * slow.closed) / (fast.closed + slow.closed);
+  const luck = 2 * Math.sqrt(usual * (1 - usual) * (1 / fast.closed + 1 / slow.closed));
+  if (Math.abs(gap) <= luck) return Math.abs(gap) > REAL * usual ? "Closing faster made no clear difference" : "Closing faster made no difference";
+  const real = Math.max(fast.back, slow.back) >= (1 + REAL) * Math.min(fast.back, slow.back);
+  if (gap > 0) return real ? "Faster closings came back less often" : "Closing faster barely helped";
+  return real ? "Faster closings came back more often" : "Closing faster didn’t help";
 }
 
-export function findings(entries: Entry[], files: SeriesFile[]): Finding[] {
-  return entries.filter((e) => e.status === "ok").flatMap(({ id, city, problem, share, quick }) => {
-    const file = files.find((f) => f.id === id);
-    if (!file) return [];
-    const { noun } = named(city, problem), { nothing } = PROBLEMS[problem]!;
-    if (quick != null && quick < RARELY_CLOSED)
-      return [{ problem, text: `About ${about(quick)} ${noun} gets closed within a month.` }];
-    if ((share ?? 0) < MIN_SHARE) return [];
-    return [file.speed && speed(noun, file.speed), nothingFound(noun, nothing, file.reasons)]
-      .flatMap((text) => (text ? [{ problem, text }] : []));
-  });
+/** Groups are closings after 0, 1, 2, and 3 or more returns in a row. Empty when too few came back to compare. */
+export function streakTitle(groups: Streak[]): string {
+  const known = groups.filter((g) => g.closed >= FEW).map((g) => g.back / g.closed);
+  if (known.length < 2 || groups[1]!.closed < FEW) return "";
+  if (known.some((s, i) => i > 0 && s <= known[i - 1]!)) return "What happened after it came back";
+  return known.length > 2 ? "After each return, another was more likely" : "After one return, another was more likely";
 }

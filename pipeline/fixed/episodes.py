@@ -30,6 +30,7 @@ class Episode:
     outcome: str  # what the city meant when it closed this
     back: bool  # started 1 to 30 days after the previous problem here closed
     returned: bool = False  # the next problem here started 1 to 30 days after this one closed
+    run: int = 0  # how many times in a row it had come back by now
 
 
 def _believable_ends(group: list[Report], as_of: datetime) -> list[datetime]:
@@ -68,10 +69,11 @@ def merge(reports: list[Report], as_of: datetime | None = None) -> list[Episode]
             else:
                 problems.append(([report], end, report.note))
         backs = [False] + [(now[0][0].opened.date() - before[1].date()).days <= CAME_BACK_DAYS for before, now in zip(problems, problems[1:])]
+        run = 0
         for (members, end, note), back, returned in zip(problems, backs, backs[1:] + [False]):
-            first = members[0]
+            first, run = members[0], run + 1 if back else 0
             episodes.append(Episode(first.series, first.place, first.block, first.lat, first.lng, first.opened,
-                                    None if end == FOREVER else end, len(members), outcome(note), back, returned))
+                                    None if end == FOREVER else end, len(members), outcome(note), back, returned, run))
     return episodes
 
 

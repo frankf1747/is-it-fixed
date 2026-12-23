@@ -1,24 +1,38 @@
 import { expect, test } from "@playwright/test";
 import { fixture, lead, offline } from "./offline";
 
-test("the opening page tells one place's story, what the records show, the newest day and the forecast", async ({ page }) => {
+test("the opening page makes its point, proves it, says why, and says what to do next", async ({ page }) => {
   await offline(page);
   await page.goto("/");
-  await expect(page.locator("#headline .name")).toHaveAttribute("href", `#nyc/heat/${lead}`);
+  await expect(page.locator("#headline")).toContainText("Closed is easy to count. Fixed is not.");
+  await expect(page.locator("#headline")).toContainText("In New York, 60% of no‑heat problems came back within a month of being closed.");
+  await expect(page.locator("#story .proof a")).toHaveAttribute("href", `#nyc/heat/${lead}`);
   await expect(page.locator("#story .strip i").first()).toBeAttached();
-  await expect(page.locator("#story")).toContainText("Also back on December 20");
-  await expect(page.locator("#meaning")).toContainText("What New York’s records show");
-  await expect(page.locator("#speed")).toContainText("Reported on December 20");
-  await expect(page.locator("#speed tbody tr")).toHaveCount(6);
-  await expect(page.locator("#forecast tbody tr").first()).toHaveText(/No heat\s*86%\s*56%/);
-  await expect(page.locator("#areas .place").first()).toBeVisible();
+  await expect(page.locator("#meaning")).toContainText("Only 40% were marked done");
+  await expect(page.locator("#meaning")).toContainText("In another 51%");
+  await expect(page.locator("#streaks")).toContainText("After each return, another was more likely");
+  await expect(page.locator("#speed")).toContainText("Closing faster barely helped");
+  await expect(page.locator("#next h3")).toHaveText(["Try something different", "Check first", "Holding so far"]);
+  await expect(page.locator("#next li")).toHaveCount(12);
+  await expect(page.locator("#next")).toContainText("86% of our picks for no‑heat problems did, against 56% of all closed");
+  await expect(page.locator("#areas tbody tr")).toHaveCount(5);
+  await page.getByRole("button", { name: /^Show all/ }).click();
+  expect(await page.locator("#areas tbody tr").count()).toBeGreaterThan(5);
 });
 
-test("a problem page shows what closed meant, whether speed helps, and other cities", async ({ page }) => {
+test("the page says who made it and leads back to the rest of their work", async ({ page }) => {
+  await offline(page);
+  await page.goto("/");
+  await expect(page.getByRole("banner").getByRole("link", { name: "by Frank Fu" })).toHaveAttribute("href", "https://frankfu.me/");
+  await expect(page.getByRole("link", { name: "More projects by Frank Fu" })).toHaveAttribute("href", "https://frankfu.me/");
+});
+
+test("a problem page shows its forecast, and the same problem in other cities", async ({ page }) => {
   await offline(page);
   await page.goto("/#nyc/heat");
-  await expect(page.locator("#meaning")).toContainText("What “closed” meant");
-  await expect(page.locator("#speed")).toContainText("Does closing faster help?");
+  await expect(page.locator("#speed")).toContainText("Closing faster barely helped");
+  await expect(page.locator("#forecast")).toContainText(/Our picks\s*86%/);
+  await expect(page.locator("#next")).not.toContainText("86%"); // said once
   await page.goto("/#nyc/dumping");
   await expect(page.locator("#elsewhere")).toContainText("Los Angeles");
   await expect(page.locator("#elsewhere tr.here")).toContainText("New York");
@@ -36,7 +50,7 @@ test("when the daily update stops, the page says so", async ({ page }) => {
   await offline(page);
   await page.clock.setFixedTime(new Date("2026-12-22T18:00:00Z"));
   await page.goto("/");
-  await expect(page.locator("#headline")).toContainText("Broadway");
+  await expect(page.locator("#headline")).toContainText("Fixed is not.");
   await expect(page.locator("#notice")).not.toContainText("last updated");
   await page.clock.setFixedTime(new Date("2026-12-26T18:00:00Z"));
   await page.reload();
@@ -60,7 +74,7 @@ for (const [name, block] of [["the map site is down", true], ["this browser can'
     else await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
     await page.goto("/#nyc/heat");
     await expect(page.locator(".no-map")).toBeVisible();
-    await expect(page.locator("#areas tbody tr")).toHaveCount(10);
+    await expect(page.locator("#areas tbody tr")).toHaveCount(5);
     await expect(page.locator("#areas tbody tr").first()).toContainText("%");
     await page.getByRole("button", { name: /^Show all/ }).click();
     expect(await page.locator("#areas tbody tr").count()).toBeGreaterThan(100);
@@ -98,6 +112,7 @@ test("a missing data file is explained, not a blank page", async ({ page }) => {
   await page.route("**/data/index.json", (r) => r.fulfill({ status: 500 }));
   await page.goto("/");
   await expect(page.locator("#notice")).toContainText("didn’t load");
+  await expect(page.getByText("Why closed isn’t fixed")).toBeHidden(); // no heading over nothing
 });
 
 test("on a phone nothing scrolls sideways", async ({ page }) => {

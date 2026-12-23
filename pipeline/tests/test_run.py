@@ -176,14 +176,26 @@ def test_a_feed_that_cannot_even_be_opened_pauses_alone(tmp_path, monkeypatch):
     assert out["sf-lights"]["status"] == "ok"
 
 
-def test_every_city_has_its_news_and_one_of_them_opens_the_site(tmp_path):
+def test_every_city_opens_on_its_strongest_number_with_one_address_as_proof(tmp_path):
     feed = {s.id: rows() for s in SERIES}
     feed["sf-streets"] = [r for r in feed["sf-streets"] if r["opened"] < "2026-12-10"]  # paused
     publish(feed, tmp_path, NOW, old_files)
     index = json.loads((tmp_path / "index.json").read_text())
-    assert set(index["news"]) == {"nyc", "la", "chi", "sf"} and index["lead"] in index["news"]
-    assert index["news"]["nyc"][0]["times"] >= 3 and index["news"]["nyc"][0]["block"] == "0 block of Oak Street"
-    assert "streets" not in {i["problem"] for i in index["news"]["sf"]}
+    assert set(index["front"]) == {"nyc", "la", "chi", "sf"} and index["lead"] in index["front"]
+    assert index["front"]["sf"]["problem"] != "streets"
+    place = index["front"]["nyc"]["place"]
+    assert place["block"] == "0 block of Oak Street" and place["n"] >= 3
+
+
+def test_every_listed_place_can_be_opened(tmp_path):
+    publish({s.id: uneven() for s in SERIES}, tmp_path, NOW, old_files)
+    listed = 0
+    for series in SERIES:
+        summary, places = (json.loads((tmp_path / f"{series.id}{kind}.json").read_text()) for kind in ("", "-places"))
+        keys = [p["key"] for kind in ("stuck", "check", "held") for p in summary["next"][kind]["places"]] + [summary["proof"]["key"]]
+        assert set(keys) <= set(places["key"])
+        listed += len(keys)
+    assert listed > len(SERIES)
 
 
 def test_a_list_that_cannot_be_matched_raises_an_alert(tmp_path, monkeypatch):

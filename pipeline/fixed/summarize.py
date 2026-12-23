@@ -51,6 +51,12 @@ def _reasons(closed: list[Episode]) -> list[dict]:
     return [{"code": code, "closed": n, "back": back[code]} for code, n in total.most_common()]
 
 
+def _streaks(closed: list[Episode]) -> list[dict]:
+    """How often closings came back, by how many times in a row the place already had: 0, 1, 2, and 3 or more."""
+    groups = [[e for e in closed if min(e.run, 3) == n] for n in range(4)]
+    return [{"closed": len(g), "back": sum(e.returned for e in g)} for g in groups]
+
+
 def _speed(closed: list[Episode]) -> list[dict] | None:
     """The closings split into four equal groups, quickest first, and how often each came back.
 
@@ -62,7 +68,7 @@ def _speed(closed: list[Episode]) -> list[dict] | None:
     ranked = sorted(closed, key=lambda e: e.end - e.start)
     quarters = [ranked[i * len(ranked) // 4:(i + 1) * len(ranked) // 4] for i in range(4)]
     return [{"days": round(median((e.end - e.start).total_seconds() for e in q) / 86_400, 1),
-             "back": round(sum(e.returned for e in q) / len(q), 3)} for q in quarters]
+             "back": round(sum(e.returned for e in q) / len(q), 3), "closed": len(q)} for q in quarters]
 
 
 def _quick(episodes: list[Episode], newest: date) -> float | None:
@@ -115,7 +121,7 @@ def series_file(series: Series, episodes: list[Episode], areas, as_of: date, exp
         "id": series.id, "asOf": str(as_of), "frames": [str(d) for d in frame_days(as_of)],
         "city": {"closed": closed["*"], "back": back["*"]},
         "trend": trend(places(before), places(now)),
-        "quick": _quick(episodes, newest), "reasons": _reasons(latest), "speed": _speed(latest),
+        "quick": _quick(episodes, newest), "reasons": _reasons(latest), "speed": _speed(latest), "streaks": _streaks(latest),
         "areas": [entry(area_id, name) for area_id, name in areas.names.items()],
     }
 

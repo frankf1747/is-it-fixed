@@ -1,20 +1,19 @@
 import "@fontsource-variable/instrument-sans/wght.css";
 import "./style.css";
 import { loadIndex, loadPlaces, loadRepeats, loadSeries } from "./data";
-import { findings } from "./findings";
-import type { MapView } from "./map";
-import {
-  elsewhere, findingsPanel, forecastPanel, mark, neighborhoods, newestDay, noticeText, reasonsPanel, speedPanel, staleText, standoutList,
-} from "./page";
-import { legend, problemPicture, standoutPicture, type Extras } from "./pictures";
-import { cityDots, placeAt, placeCalled, placeDots, stubborn, type Dot, type Place } from "./places";
-import { CITIES, CITY_PROBLEMS, colorOf, DOT, named, PROBLEMS } from "./problems";
+import type { MapView, Mark } from "./map";
+import { elsewhere, forecastPanel, mark, neighborhoods, noticeText, reasonsPanel, speedPanel, staleText, standoutList, streaksPanel } from "./page";
+import { legend, problemPicture, type Extras } from "./pictures";
+import { cityDots, placeAt, placeCalled, placeDots, type Dot, type Place } from "./places";
+import { CITIES, CITY_PROBLEMS, colorOf, DOT, named } from "./problems";
 import { linkTo, parse, slug, type Route } from "./route";
 import { setUpSearch } from "./finder";
+import { firstDay } from "./history";
 import { standouts } from "./standout";
 import { areaStory, cityStory, placeCard, placeStory, problemStory } from "./story";
+import { stepLists, stepsPanel } from "./steps";
 import { createTimeline } from "./timeline";
-import type { Entry, NewsItem, PlacesFile, SeriesFile } from "./types";
+import type { Entry, Listed, PlacesFile, SeriesFile } from "./types";
 import { RARELY_CLOSED } from "./words";
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -33,16 +32,16 @@ function picker(city: string, problem: string | undefined) {
   const focused = document.activeElement?.closest("nav")?.id; // rebuilt below; keep a keyboard user's place
   put("cities", Object.entries(CITIES).map(([id, name]) =>
     `<a href="${linkTo({ city: id, problem: problem && CITY_PROBLEMS[id]!.includes(problem) ? problem : undefined })}"${id === city ? ' aria-current="true"' : ""}>${name}</a>`).join(""));
-  put("problems", `<a href="${linkTo({ city })}"${problem ? "" : ' aria-current="true"'}>Everything</a>` +
+  put("problems", `<a href="${linkTo({ city })}"${problem ? "" : ' aria-current="true"'}>Overview</a>` +
     CITY_PROBLEMS[city]!.map((id) =>
       `<a href="${linkTo({ city, problem: id })}"${id === problem ? ' aria-current="true"' : ""}>${mark(id)}${named(city, id).label}</a>`).join(""));
   for (const id of ["cities", "problems"]) $(id).querySelector("[aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });
   if (focused) $(focused).querySelector<HTMLElement>("[aria-current]")?.focus({ preventScroll: true });
 }
 
-function tell(html: string) {
+function tell(html: string, title?: string) {
   put("story", html);
-  document.title = `${$("headline").textContent!.trim()} | Is it actually fixed?`;
+  document.title = `${title ?? $("headline").textContent!.trim()} | Is it actually fixed?`;
 }
 
 async function open() {
@@ -55,15 +54,17 @@ async function open() {
   const entries = problem ? here.filter((e) => e.problem === problem) : here;
   const only = problem ? entries[0] : undefined;
   const withData = entries.filter((e) => e.asOf);
-  const news = index.news[city] ?? [];
+  const front = index.front[city];
+  const main = only ?? here.find((e) => e.problem === front?.problem); // what the map is shaded by
   const asOf = entries.find((e) => e.status === "ok")?.asOf ?? withData[0]?.asOf ?? index.builtAt.slice(0, 10);
+  const opening = () => tell(cityStory(city, main, front?.place, firstDay(asOf), asOf), CITIES[city]);
 
   picker(city, problem);
   search.city(city, here.filter((e) => e.asOf).map((e) => e.id));
   const notices = [staleText(index.builtAt, Date.now()), ...entries.filter((e) => e.status === "paused").map((e) => (only ? "" : `${e.label}. `) + noticeText(e))];
   $("notice").textContent = notices.filter(Boolean).join(" ");
   // The first sentence needs nothing but the index, so it is there long before the map.
-  if (!route.place && !route.area) tell(only ? problemStory(only, undefined, 0, []) : cityStory(city, news, asOf));
+  if (!route.place && !route.area) only ? tell(problemStory(only, undefined, 0)) : opening();
 
   const [files, places] = await Promise.all([
     Promise.all(withData.map((e) => loadSeries(e.id))), only?.asOf ? loadPlaces(only.id).catch(() => undefined) : undefined]); // without its places, a problem still has its numbers
@@ -73,27 +74,34 @@ async function open() {
   const area = route.area ? areaStory(city, route.area, files) : "";
   if (area) tell(area);
   else if (place) tell(placeStory(city, problem!, place, places!.day0, asOf));
-  else if (!only) tell(cityStory(city, news, asOf));
+  else if (!only) opening();
 
   put("card", place ? placeCard(place, places!.day0, asOf) : "");
-  put("meaning", only ? (files[0] ? reasonsPanel(problem!, files[0]) : "") : findingsPanel(city, findings(entries, files)));
-  put("speed", only ? (files[0] ? speedPanel(problem!, files[0]) : "") : newestDay(entries));
+  const file = files.find((f) => f.id === main?.id);
+  put("meaning", file ? reasonsPanel(main!.problem, file) : "");
+  put("streaks", file ? streaksPanel(main!.problem, file) : "");
+  put("speed", file ? speedPanel(main!.problem, file) : "");
+  const lists = stepLists(entries, files);
+  put("next", stepsPanel(city, lists, firstDay(asOf), asOf, entries));
   put("elsewhere", only ? elsewhere(index.series.filter((e) => e.problem === problem), city) : "");
-  put("forecast", forecastPanel(entries, !!only));
-  $("legend").hidden = $("timeline").hidden = !files.length;
+  put("forecast", only ? forecastPanel(only) : "");
+  $("legend").hidden = $("timeline").hidden = !file;
   camera(city, route, place, !!area);
-  if (!files.length) {
-    if (only) tell(problemStory(only, undefined, 0, []));
+  if (!file) {
+    if (only) tell(problemStory(only, undefined, 0));
     put("areas", "");
     draw = () => {
       view?.dots([], false);
       view?.pin(null);
+      view?.marks([]);
       view?.show({ city, frame: "", colors: new Map(), strength: 0, badges: [], dashed: [], rings: false, describe: () => "No data right now." });
     };
     return draw();
   }
   list(problem, files);
-  await animate({ mine, city, problem, files, entry: only, places, place, lead: area ? undefined : news[0] });
+  const marks = lists.flatMap(({ step, places: listed }) => listed.map(({ lat, lng, block, key, problem: p }): Mark =>
+    ({ lat, lng, step, href: linkTo({ city, problem: p, place: slug(block, key) }), label: block })));
+  await animate({ mine, city, problem, shaded: main!.problem, file, entry: only, places, place, marks, proof: area || only ? undefined : front?.place });
 }
 
 /** Down to the place or neighborhood in the link, or back out to the whole city. */
@@ -109,10 +117,11 @@ function camera(city: string, route: Route, place: Place | undefined, area: bool
 }
 
 function list(problem: string | undefined, files: SeriesFile[], all = false) {
-  const file = files[0]!;
+  const file = files[0];
+  if (!file) return put("areas", "");
   put("areas", problem
     ? neighborhoods(problem, file, all)
-    : standoutList(shown.city!, standouts(files, file.frames.length - 1), new Map(file.areas.map((a) => [a.id, a.name]))));
+    : standoutList(shown.city!, standouts(files, file.frames.length - 1), new Map(file.areas.map((a) => [a.id, a.name])), all));
   $("areas").querySelector(".more")?.addEventListener("click", () => {
     const listed = $("areas").querySelectorAll(".place").length;
     list(problem, files, true);
@@ -120,43 +129,48 @@ function list(problem: string | undefined, files: SeriesFile[], all = false) {
   });
 }
 
-/** What the pin points at: today's story on the city map, or the place in the link. */
-function pinFor(city: string, problem: string | undefined, place: Place | undefined, lead: NewsItem | undefined): [Place | NewsItem, HTMLElement] | undefined {
-  if (place) return [place, Object.assign(document.createElement("div"), { className: "here", style: `--c:${PROBLEMS[problem!]!.color}` })];
-  if (problem || !lead) return undefined;
+/** What the pin points at: the address beside the map, or the place in the link. */
+function pinFor({ city, shaded, place, proof }: Scene): [Place | Listed, HTMLElement] | undefined {
+  if (place) return [place, Object.assign(document.createElement("div"), { className: "here" })];
+  if (!proof) return undefined;
   const a = Object.assign(document.createElement("a"), {
-    className: "pin", href: linkTo({ city, problem: lead.problem, place: slug(lead.block, lead.key) }), textContent: lead.block, style: `--c:${PROBLEMS[lead.problem]!.color}` });
+    className: "pin", href: linkTo({ city, problem: shaded, place: slug(proof.block, proof.key) }), textContent: proof.block });
   a.dataset.anchor = "bottom";
-  return [lead, a];
+  return [proof, a];
 }
 
 interface Scene {
   mine: number;
   city: string;
+  /** Missing on a city's opening page, whose map is shaded by its main problem. */
   problem: string | undefined;
-  files: SeriesFile[];
+  shaded: string;
+  file: SeriesFile;
   entry: Entry | undefined;
   places: PlacesFile | undefined;
   place: Place | undefined;
-  lead: NewsItem | undefined;
+  marks: Mark[];
+  proof: Listed | null | undefined;
 }
 
-async function animate({ mine, city, problem, files, entry, places, place, lead }: Scene) {
-  const file = files[0]!;
+const PLAIN: Extras = { changes: false, forecast: false };
+
+async function animate(scene: Scene) {
+  const { mine, city, problem, shaded, file, entry, places, place, marks } = scene;
   const newest = file.frames.length - 1;
-  const fromAfar = !problem || (file.quick != null && file.quick < RARELY_CLOSED);
-  const most = places ? stubborn(places, 3) : [];
+  const fromAfar = file.quick != null && file.quick < RARELY_CLOSED;
   let dots: Dot[] = [];
   let frame = newest;
   const showDots = () => {
     view?.dots(frame === newest ? dots : [], fromAfar);
-    const pin = frame === newest ? pinFor(city, problem, place, lead) : undefined;
+    const pin = frame === newest ? pinFor(scene) : undefined;
     view?.pin(pin?.[0] ?? null, pin?.[1]);
+    view?.marks(frame === newest ? marks : []);
   };
   const showFrame = () => {
-    view?.show(problem ? problemPicture(city, problem, file, frame, extras) : standoutPicture(city, files, frame));
-    put("legend", legend(problem, file, frame, extras));
-    if (entry && !place) tell(problemStory(entry, file, frame, frame === newest ? most : [], places?.day0));
+    view?.show(problemPicture(city, shaded, file, frame, problem ? extras : PLAIN));
+    put("legend", legend(city, shaded, file, frame, extras, !problem));
+    if (entry && !place) tell(problemStory(entry, file, frame));
   };
   draw = () => {
     showFrame();
@@ -165,8 +179,8 @@ async function animate({ mine, city, problem, files, entry, places, place, lead 
   $("legend").onchange = (e) => {
     const box = e.target as HTMLInputElement;
     extras[box.dataset.extra as keyof Extras] = box.checked;
-    view?.show(problemPicture(city, problem!, file, frame, extras));
-    put("legend", legend(problem, file, frame, extras));
+    view?.show(problemPicture(city, shaded, file, frame, extras));
+    put("legend", legend(city, shaded, file, frame, extras, false));
     $("legend").querySelector<HTMLElement>(`[data-extra="${box.dataset.extra}"]`)?.focus();
   };
   createTimeline($("timeline"), file.frames, (i) => {

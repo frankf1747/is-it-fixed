@@ -6,7 +6,7 @@ from functools import lru_cache
 from .clean import Report
 
 # Codes are stored in small files, so their order here must never change. Add new ones at the end.
-OUTCOMES = ("done", "nothing", "access", "violation", "moved", "silence", "unsaid")
+OUTCOMES = ("done", "nothing", "access", "violation", "moved", "silence", "unsaid", "warm")
 
 _DUPLICATE = re.compile(r"duplicat|\bdup\b|request already exists|received an earlier complaint", re.I)
 
@@ -14,7 +14,8 @@ _DUPLICATE = re.compile(r"duplicat|\bdup\b|request already exists|received an ea
 _RULES = [(code, re.compile(pattern, re.I)) for code, pattern in (
     ("silence", r"no.response"),
     ("access", r"unable to complete|not able to complete"),
-    ("nothing", r"passed inspection|it passed|no violations were issued|outside temperature was"),
+    ("warm", r"outside temperature was"),  # the heat law doesn't apply above 55 degrees, so there was nothing to enforce
+    ("nothing", r"passed inspection|it passed|no violations were issued"),
     ("violation", r"violations? (?:was|were) (?:issued|identified)|issued (?:a notice of )?violation|found violations|gave the business a violation"
                   r"|violation was issued"),
     ("nothing", r"did ?n.t issue a violation|did not violate|did not find|didn.t see|found no|no (?:condition|violation|dsny|evidence|criminal)"

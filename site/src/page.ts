@@ -1,6 +1,6 @@
 /** The panels under the map. */
 
-import type { Finding } from "./findings";
+import { closedSentence, closedTitle, speedTitle, streakTitle } from "./findings";
 import { said } from "./history";
 import { CITIES, colorOf, named, PROBLEMS } from "./problems";
 import { linkTo } from "./route";
@@ -9,7 +9,7 @@ import type { Standout } from "./standout";
 import type { Entry, SeriesFile } from "./types";
 import { day, FEW, number, percent, safe } from "./words";
 
-const SHOWN = 10;
+const SHOWN = 5;
 
 /** Today's forecast in words. How good it is goes in the columns below it. */
 export function forecastToday({ forecast: f, asOf }: Entry): string[] {
@@ -18,7 +18,7 @@ export function forecastToday({ forecast: f, asOf }: Entry): string[] {
     return [f.why === "rare" ? "Too few of these come back to predict." : "We can’t predict these much better than a guess yet, so we don’t."];
   return [
     f.flagged
-      ? `Of the places closed on ${day(asOf)}, we flagged ${number(f.flagged)} as likely to come back within 30 days.`
+      ? `Of the places closed on ${day(asOf)}, we flagged ${number(f.flagged)} as more likely than most to come back within 30 days.`
       : `Too few of these were closed on ${day(asOf)} to flag any.`,
     ...(f.since && !f.score ? [`The first score arrives on ${day(f.since, 8)}.`] : []),
   ];
@@ -46,32 +46,11 @@ export function staleText(builtAt: string, now: number): string {
 
 /** The color a problem has everywhere on the page. */
 export const mark = (problem: string) => `<i class="mark" style="background:${PROBLEMS[problem]!.color}"></i>`;
-const called = (e: Entry) => `${mark(e.problem)}${safe(named(e.city, e.problem).label)}`;
 const bar = (share: number, of: number, color: string) => `<div class="bar" aria-hidden="true"><i style="width:${(100 * share) / of}%;background:${color}"></i></div>`;
 
 /** Columns that say once what every row would otherwise repeat. "wide" columns hold bars and have no name. */
 const table = (heads: string[], rows: string[]) =>
   `<table><thead><tr>${heads.map((h) => (h ? `<th scope="col">${h}</th>` : "<td></td>")).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
-
-/** The newest day. Bars share one scale; the solid part is repeats. */
-export function newestDay(entries: Entry[]): string {
-  const asOf = entries.find((e) => e.status === "ok")?.asOf;
-  const most = Math.max(1, ...entries.map((e) => e.yesterday?.new ?? 0));
-  const rows = entries.map((e) => {
-    const { color } = PROBLEMS[e.problem]!, y = e.yesterday;
-    if (!y?.new) return `<tr><th scope="row">${called(e)}</th><td class="quiet" colspan="3">${y ? "None yet" : "Paused"}</td></tr>`;
-    return `<tr><th scope="row">${called(e)}</th><td class="wide"><div class="bar" aria-hidden="true"><i style="width:${(100 * y.new) / most}%;background:${color}40"><i style="width:${(100 * y.back) / y.new}%;background:${color}"></i></i></div></td>
-      <td>${number(y.new)}</td><td>${number(y.back)}</td></tr>`;
-  });
-  return `<h2>${asOf ? `Reported on ${day(asOf)}` : "The newest day"}</h2>${table(["", "", "New", "Repeats"], rows)}`;
-}
-
-/** Two or three sentences a visitor would repeat to someone. */
-export function findingsPanel(city: string, found: Finding[]): string {
-  if (!found.length) return "";
-  return `<h2>What ${CITIES[city]!}’s records show</h2><ul class="findings">${found.map(({ problem, text }) =>
-    `<li>${mark(problem)}<a href="${linkTo({ city, problem })}">${safe(text)}</a></li>`).join("")}</ul>`;
-}
 
 const cityOf = (file: SeriesFile) => CITIES[file.id.split("-")[0]!]!;
 
@@ -79,23 +58,39 @@ const cityOf = (file: SeriesFile) => CITIES[file.id.split("-")[0]!]!;
 export function reasonsPanel(problem: string, file: SeriesFile): string {
   const total = file.reasons.reduce((sum, r) => sum + r.closed, 0);
   if (!total) return "";
-  const title = "<h2>What “closed” meant</h2>";
-  const shown = file.reasons.filter((r) => r.closed >= FEW || r.closed >= 0.05 * total);
+  const shown = file.reasons.filter((r) => r.closed >= 0.01 * total && (r.closed >= FEW || r.closed >= 0.05 * total));
   if (shown.length < 2 || shown[0]!.closed > 0.97 * total)
-    return `${title}<p>${cityOf(file)}’s records ${shown[0]?.code === "unsaid" ? "don’t say what was done" : "only say these were completed"}.</p>`;
-  const color = colorOf(problem, 0.45)!;
-  return `${title}${table(["", "", "Closings", "Came back"], shown.map((r) => `<tr><th scope="row">${said(r.code)}</th><td class="wide">${bar(r.closed / total, shown[0]!.closed / total, color)}</td>
+    return `<h3>What “closed” meant</h3><p>${cityOf(file)}’s records ${shown[0]?.code === "unsaid" ? "don’t say what was done" : "only say these were completed"}.</p>`;
+  const color = colorOf(problem, 0.45)!, sentence = closedSentence(problem, file.reasons);
+  return `<h3>${closedTitle(file.reasons)}</h3>${sentence && `<p>${sentence}</p>`}${table(["", "", "Closings", "Came back"], shown.map((r) => `<tr><th scope="row">${said(r.code)}</th><td class="wide">${bar(r.closed / total, shown[0]!.closed / total, color)}</td>
     <td>${percent(r.closed / total)}</td><td>${r.closed < FEW ? `<span class="quiet">too few</span>` : percent(r.back / r.closed)}</td></tr>`))}`;
 }
 
-const took = (days: number) => (days < 0.5 ? "Hours" : days < 1.5 ? "About a day" : `${Math.round(days)} days`);
+const IN_A_ROW = ["Not yet", "Once", "Twice", "3 or more"];
+
+/** How likely the next return is, after each return in a row. */
+export function streaksPanel(problem: string, file: SeriesFile): string {
+  const groups = file.streaks ?? [], title = groups.length ? streakTitle(groups) : "";
+  if (!title) return "";
+  return `<h3>${title}</h3>${table(["Already back, in a row", "", "Came back again"], groups.flatMap((g, i) => (g.closed < FEW ? [] : [
+    `<tr><th scope="row">${IN_A_ROW[i]}</th><td class="wide">${bar(g.back / g.closed, 1, colorOf(problem, 0.45)!)}</td><td>${percent(g.back / g.closed)}</td></tr>`])))}`;
+}
+
+const roughly = (days: number) => (days < 0.5 ? "Hours" : days < 1.5 ? "About a day" : `${Math.round(days)} days`);
+const exactly = (days: number) => (days < 1 ? `${Math.max(1, Math.round(days * 24))} hours` : `${days} day${days === 1 ? "" : "s"}`).replace(/^1 hours$/, "1 hour");
+
+/** How long each group took, in rough words unless two groups would read the same. */
+export function took(groups: number[]): string[] {
+  const rough = groups.map(roughly);
+  return new Set(rough).size === rough.length ? rough : groups.map(exactly);
+}
 
 /** The closings in four equal groups, quickest first. */
 export function speedPanel(problem: string, file: SeriesFile): string {
   if (!file.speed) return "";
-  const most = Math.max(0.1, ...file.speed.map((g) => g.back));
-  return `<h2>Does closing faster help?</h2>${table(["Closed in", "", "Came back"], file.speed.map((g) =>
-    `<tr><th scope="row">${took(g.days)}</th><td class="wide">${bar(g.back, most, colorOf(problem, 0.45)!)}</td><td>${percent(g.back)}</td></tr>`))}`;
+  const times = took(file.speed.map((g) => g.days));
+  return `<h3>${speedTitle(file.speed)}</h3>${table(["Closed in", "", "Came back"], file.speed.map((g, i) =>
+    `<tr><th scope="row">${times[i]}</th><td class="wide">${bar(g.back, 1, colorOf(problem, 0.45)!)}</td><td>${percent(g.back)}</td></tr>`))}`;
 }
 
 /** The same problem in every city that has it. Closed and came back belong side by side: few return where few are closed. */
@@ -107,18 +102,8 @@ export function elsewhere(entries: Entry[], city: string): string {
 }
 
 /** How our picks do next to everything that was closed. A test on past weeks is never shown as a score. */
-export function forecastPanel(entries: Entry[], one: boolean): string {
-  if (one) return `<h2>Our forecast</h2>${forecastToday(entries[0]!).map((p) => `<p>${p}</p>`).join("")}${record(entries[0]!)}`;
-  const scored = entries.some((e) => e.forecast && e.forecast.mode !== "none" && e.forecast.score);
-  const rows = entries.map((e) => {
-    const f = e.forecast, name = `<th scope="row">${called(e)}</th>`;
-    if (!f || f.mode === "none")
-      return `<tr>${name}<td class="quiet" colspan="2">${!f ? "Paused" : f.why === "rare" ? "Too few come back to predict" : "Can’t beat a guess yet"}</td></tr>`;
-    const s = f.score?.flagged ? f.score : undefined;
-    return `<tr>${name}<td>${percent(s ? s.back / s.flagged : f.test.ours)}${scored && !s ? ` <span class="quiet">in a test</span>` : ""}</td><td>${percent(s ? s.baseRate : f.test.base)}</td></tr>`;
-  });
-  return `<h2>${scored ? "Our forecast so far" : "Our forecast, tested on six past weeks"}</h2>${table(["", "Our picks that came back", "All that came back"], rows)}`;
-}
+export const forecastPanel = (entry: Entry): string =>
+  `<h2>Our forecast</h2>${forecastToday(entry).map((p) => `<p>${p}</p>`).join("")}${record(entry)}`;
 
 function record({ forecast: f, problem }: Entry): string {
   if (!f || f.mode === "none") return "";
@@ -141,7 +126,7 @@ export function neighborhoods(problem: string, file: SeriesFile, all: boolean): 
     return lean === null ? [] : [{ a, lean, closed: a.closed[i]!, back: a.back[i]! }];
   }).sort((x, y) => y.lean - x.lean || y.closed - x.closed);
   if (!ranked.length) return `<h2>By neighborhood</h2><p>No neighborhood had enough problems closed to compare yet.</p>`;
-  // Neighborhoods with few closings lean toward the city's average when picking the top ten, so luck doesn't fill it.
+  // Neighborhoods with few closings lean toward the city's average when picking the top five, so luck doesn't fill it.
   const share = (r: (typeof ranked)[number]) => (r.closed < FEW ? -1 : r.back / r.closed);
   const listed = (all ? ranked : ranked.filter((r) => r.back).slice(0, SHOWN)).sort((x, y) => share(y) - share(x) || y.closed - x.closed);
   const rows = listed.map((r) => `<tr><th scope="row">${goTo(r.a.id, r.a.name)}</th>
@@ -151,8 +136,10 @@ export function neighborhoods(problem: string, file: SeriesFile, all: boolean): 
     ${ranked.length > listed.length ? `<button type="button" class="more">Show all ${ranked.length}</button>` : ""}`;
 }
 
-export function standoutList(city: string, found: Map<string, Standout>, names: Map<string, string>): string {
-  const rows = [...found].sort((a, b) => b[1].strength - a[1].strength).map(([id, s]) =>
+export function standoutList(city: string, found: Map<string, Standout>, names: Map<string, string>, all: boolean): string {
+  const ranked = [...found].sort((a, b) => b[1].strength - a[1].strength), listed = all ? ranked : ranked.slice(0, SHOWN);
+  const rows = listed.map(([id, s]) =>
     `<tr><th scope="row">${goTo(id, names.get(id) ?? id)}</th><td class="what">${mark(s.problem)}${named(city, s.problem).label}</td><td>${s.closed < FEW ? `${s.back} of ${s.closed}` : percent(s.share)}</td><td>${percent(s.usual)}</td></tr>`);
-  return `<h2>What stands out, by neighborhood</h2>${rows.length ? table(["", "", "Came back here", "Across the city"], rows) : "<p>Nothing comes back unusually often in one neighborhood right now.</p>"}`;
+  return `<h2>What stands out, by neighborhood</h2>${rows.length ? table(["", "", "Came back here", "Across the city"], rows) : "<p>Nothing comes back unusually often in one neighborhood right now.</p>"}
+    ${ranked.length > listed.length ? `<button type="button" class="more">Show all ${ranked.length}</button>` : ""}`;
 }

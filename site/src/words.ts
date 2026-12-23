@@ -1,5 +1,4 @@
 import { CITIES, named } from "./problems";
-import type { Standout } from "./standout";
 
 export const percent = (share: number) => `${Math.round(share * 100)}%`;
 export const number = (n: number) => n.toLocaleString("en-US");
@@ -32,8 +31,4 @@ export function headline(city: string, of: { problem: string; share?: number | n
   if (of.share == null) return `Do ${noun} in ${name} stay fixed?`;
   return of.share ? `${capital(`${/half|all/.test(about(of.share)) ? "" : "about "}${about(of.share)}`)} ${noun} in ${name} came back within a month of being closed.`
     : `No ${noun} in ${name} came back within a month of being closed.`;
-}
-
-export function standoutSentence(city: string, problem: string, s: Pick<Standout, "share" | "usual" | "closed" | "back">): string {
-  return `${named(city, problem).label}: ${number(s.back)} of the ${number(s.closed)} problems closed here came back, ${percent(s.share)}. Across the city it’s ${percent(s.usual)}.`;
 }

@@ -9,11 +9,11 @@ from datetime import date
 @pytest.mark.parametrize("note, want", [
     ("HPD responded to a complaint of no heat or hot water in the building. An occupant of the building confirmed heat and hot water had been restored when", "done"),
     ("The Department of Housing Preservation and Development was not able to gain access to your apartment or others in the building to inspect", "access"),
-    ("HPD responded to a complaint of no heat or hot water. Heat was not required at the time of the inspection because the outside temperature was above 55. No violations were issued.", "nothing"),
+    ("HPD responded to a complaint of no heat or hot water. Heat was not required at the time of the inspection because the outside temperature was above 55. No violations were issued.", "warm"),
     ("HPD conducted an inspection of this complaint. The conditions observed by the inspector did not violate the housing laws enforced by HPD.", "nothing"),
     ("HPD inspected this condition so the complaint has been closed. Violations were issued. The law provides the property owner time to correct the condition(s).", "violation"),
     ("The Department of Housing Preservation and Development was not able to gain access to your apartment. However, HPD was able to verify that heat was inadequate by inspecting another apartment and a violation was issued.", "violation"),
-    ("The Department of Housing Preservation and Development (HPD) didn't issue a violation. The outside temperature was 55 degrees or above.", "nothing"),
+    ("The Department of Housing Preservation and Development (HPD) didn't issue a violation. The outside temperature was 55 degrees or above.", "warm"),
     ("The Department of Housing Preservation and Development (HPD) called the number you gave in your complaint. Someone at that number said the condition was fixed.", "done"),
     ("The Department of Housing Preservation and Development conducted or attempted to conduct an inspection. More information about inspection results can be found through HPD's website", "unsaid"),
     ("The Department of Health and Mental Hygiene found violations on the property you reported. Follow-up inspections will be scheduled.", "violation"),
@@ -57,3 +57,7 @@ def test_a_report_is_only_a_duplicate_once_the_city_has_said_so():
     later = rep("2026-12-01", "2026-12-05", note="DUP-Duplicate SR")
     (then,) = known_on([later], date(2026, 12, 2))
     assert then.closed is None and then.note == "" and not is_duplicate(then)
+
+
+def test_codes_keep_their_places_because_saved_files_refer_to_them_by_number():
+    assert OUTCOMES[:7] == ("done", "nothing", "access", "violation", "moved", "silence", "unsaid")

@@ -1,4 +1,4 @@
-/** The files the daily job writes (pipeline/fixed/summarize.py and news.py). */
+/** The files the daily job writes (pipeline/fixed/summarize.py and steps.py). */
 
 export interface Area {
   id: string;
@@ -25,8 +25,26 @@ export interface SeriesFile {
   /** What the city meant by "closed", most common first. */
   reasons: { code: string; closed: number; back: number }[];
   /** Four equal groups of closings, quickest first. */
-  speed: { days: number; back: number }[] | null;
+  speed: { days: number; back: number; closed?: number }[] | null;
+  /** Closings after 0, 1, 2, and 3 or more returns in a row. Files saved before December 2026 have none of these three. */
+  streaks?: { closed: number; back: number }[];
+  next?: Record<Step, { count: number; places: Listed[] }>;
+  /** One address with a long history. */
+  proof?: Listed | null;
   areas: Area[];
+}
+
+/** Came back again; closed, but expected back; and quiet for a month at last. */
+export type Step = "stuck" | "check" | "held";
+
+/** One place on a list. `n` is what the list is ordered by. */
+export interface Listed {
+  block: string;
+  key: string;
+  lat: number;
+  lng: number;
+  n: number;
+  spans: Span[];
 }
 
 export type Trend = "up" | "down" | "flat";
@@ -89,25 +107,12 @@ export interface Entry {
   forecast: Forecast | null;
 }
 
-/** One place that made the news: it came back yesterday, or has now held for a month. */
-export interface NewsItem {
-  problem: string;
-  kind: "back" | "held";
-  times: number;
-  gap: number;
-  lat: number;
-  lng: number;
-  block: string;
-  key: string;
-  day0: string;
-  spans: Span[];
-}
-
 export interface Index {
   builtAt: string;
-  /** The city that opens the site today. */
+  /** The city with the strongest number. It opens the site. */
   lead: string | null;
-  news: Record<string, NewsItem[]>;
+  /** The problem each city opens on, and one address that proves the point. */
+  front: Record<string, { problem: string; place: Listed | null } | null>;
   alerts: string[];
   series: Entry[];
 }

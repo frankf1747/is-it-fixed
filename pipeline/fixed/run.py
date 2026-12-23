@@ -17,9 +17,9 @@ from .forecast import (add_scores, busiest, forecast, known_on, new_scores, read
                        write_ledger)
 from .fetch import MissingDataset, fetch_all, get_json
 from .guard import HELD, check, read_held, write_held
-from .news import front_page, lead_city, series_news
 from .outcomes import without_duplicates
 from .series import CITIES, SERIES, Series
+from .steps import front, lead_city, next_steps, proof
 from .summarize import HISTORY_DAYS, block_spots, forecast_entry, numbers, places_file, repeats_file, series_file
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -68,11 +68,14 @@ def _measure(series: Series, reports: list[Report], areas: AreaIndex, as_of: dat
     scored = new_scores(series.id, saved, kept, as_of, done)
     summary = series_file(series, episodes, areas, as_of, busiest(waiting, areas.find))
     since = min((r["made_on"] for r in lists), default=None)
-    news = series_news(series, episodes, spots, as_of)
-    dots = places_file(series, episodes, as_of, frozenset(e.place for e in waiting), spots, frozenset(i["key"] for i in news))
+    picks = frozenset(e.place for e in waiting if e.end and e.end.date() == as_of)
+    summary["next"] = next_steps(series, episodes, picks, spots, as_of)
+    summary["proof"] = proof(series, episodes, spots, as_of)
+    linked = [p for found in summary["next"].values() for p in found["places"]] + [summary["proof"] or {}]
+    dots = places_file(series, episodes, as_of, frozenset(e.place for e in waiting), spots, frozenset(p["key"] for p in linked if p))
     return {
         "summary": summary, "dots": dots,
-        "list": make, "scored": scored, "news": news,
+        "list": make, "scored": scored,
         "entry": {**numbers(summary, episodes, as_of), "located": round(located, 2), "trend": summary["trend"],
                   "forecast": forecast_entry(series, ours, past_scores + scored, since, as_of)},
     }
@@ -88,15 +91,14 @@ def publish(feed: dict[str, list[dict] | Exception], out: Path, now: datetime,
     past_scores = read_scores(scores) if scores else []
     lists: dict[Path, list[dict]] = {}
     scored: list[dict] = []
-    news: dict[str, list[dict]] = {}
+    fronts: dict[str, dict | None] = {}
     for city in CITIES:
         series_here = [s for s in SERIES if s.city == city]
         loaded = {s: _read_safely(feed[s.id], s) for s in series_here if isinstance(feed[s.id], list)}
         everything = [r for reports in loaded.values() for r in reports or ()]
-        found: list[dict] = []
         city_as_of = as_of or (last_complete_day(everything, now.date()) if everything else None)
         areas = AreaIndex(GEO / f"{city}.geojson")
-        places = {}
+        places, proofs = {}, {}
         for series in series_here:
             problem, good = None, None
             reports = known_on(loaded[series], city_as_of) if loaded.get(series) else []
@@ -122,7 +124,7 @@ def publish(feed: dict[str, list[dict] | Exception], out: Path, now: datetime,
             if good:
                 summary, dots, shown, entry = good["summary"], good["dots"], str(city_as_of), good["entry"]
                 scored += good["scored"]
-                found += good["news"]
+                proofs[series.problem] = summary["proof"]
                 if good["list"]:
                     lists[ledger / f"{city_as_of}-{series.id}.csv"] = good["list"]
             else:
@@ -136,7 +138,7 @@ def publish(feed: dict[str, list[dict] | Exception], out: Path, now: datetime,
                 files[f"{series.id}-places.json"] = places[series.problem] = dots
             index.append({"id": series.id, "city": city, "problem": series.problem, "label": series.label, "noun": series.noun,
                           "asOf": shown, "status": "paused" if problem else "ok", "reason": problem, **entry})
-        news[city] = front_page(found, now.date())
+        fronts[city] = front([e for e in index if e["city"] == city], proofs)
         if places:
             files[f"{city}-repeats.json"] = repeats_file(city, places, city_as_of or now.date())
     if paused and held:
@@ -152,7 +154,7 @@ def publish(feed: dict[str, list[dict] | Exception], out: Path, now: datetime,
         add_scores(scores, scored)
     alerts = [f"The {s} list of {day} can't be matched to its places. Has LEDGER_KEY changed?"
               for day, s in sorted({(r["made_on"], r["series"]) for r in scored if r["not_found"] and not r["closed_all"]})]
-    write_json(out / "index.json", {"builtAt": now.isoformat(timespec="minutes"), "lead": lead_city(news, now.date()), "news": news,
+    write_json(out / "index.json", {"builtAt": now.isoformat(timespec="minutes"), "lead": lead_city(fronts, index), "front": fronts,
                                     "alerts": alerts, "series": index})
 
 

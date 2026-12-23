@@ -6,11 +6,10 @@ const zoom = (page: import("@playwright/test").Page) => page.evaluate(() => wind
 test("the day's place leads to its history, on the map and in words, and back again", async ({ page }) => {
   await offline(page);
   await page.goto("/");
-  await expect(page.locator("#headline")).toContainText("3300 block of Broadway");
-  await expect(page.locator("#headline")).toContainText("They came back 14 times.");
+  await expect(page.locator("#story .proof")).toContainText("They came back 14 times.");
   await expect(page.locator("#map")).toHaveAttribute("data-city", "nyc");
   const before = await zoom(page);
-  await page.getByRole("link", { name: "Show it on the map" }).click();
+  await page.locator("#story .proof a").click();
   await expect(page).toHaveURL(/#nyc\/heat\/3300-block-of-broadway~[0-9a-f]{5}$/);
   await expect(page.locator("#map .here")).toHaveCount(1);
   await expect.poll(() => zoom(page)).toBeGreaterThan(14.5);
@@ -27,7 +26,7 @@ test("a tap on a dot opens that place", async ({ page }) => {
   let asked = 0;
   page.on("request", (r) => { if (r.url().includes("nyc-heat-places.json")) asked++; });
   await page.goto("/#nyc/heat");
-  await expect(page.locator("#map")).toHaveAttribute("data-dots", "66");
+  await expect(page.locator("#map")).toHaveAttribute("data-dots", "58");
   await expect(page.locator("#map")).toHaveAttribute("data-city", "nyc");
   const spot = await page.evaluate(async () => {
     const file = await (await fetch("./data/nyc-heat-places.json")).json();
@@ -105,13 +104,13 @@ test("a place's link can be copied", async ({ page, context }) => {
   expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/#nyc\/heat\/3300-block-of-broadway~[0-9a-f]{5}$/);
 });
 
-test("every place in the news can be opened", async ({ page }) => {
+test("every place on the lists can be opened", async ({ page }) => {
   await offline(page);
   await page.goto("/");
-  const links = page.locator('#story a[href^="#nyc/heat/"]');
+  const links = page.locator('#next a[href^="#nyc/heat/"]');
   await expect(links.first()).toBeVisible();
   const hrefs = [...new Set(await links.evaluateAll((all) => all.map((a) => a.getAttribute("href")!)))];
-  expect(hrefs.length).toBeGreaterThan(1); // the lead, and one that has now held for a month
+  expect(hrefs.length).toBeGreaterThan(8);
   for (const href of hrefs) {
     await page.goto(`/${href}`);
     await expect(page.locator("#story")).toContainText("Copy link");

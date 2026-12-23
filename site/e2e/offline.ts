@@ -5,8 +5,8 @@ const at = (name: string) => new URL(`./fixtures/${name}`, import.meta.url);
 export const fixture = (name: string) => readFileSync(at(name), "utf8");
 
 /** The place New York opens on, as it appears in links. */
-const [first] = JSON.parse(fixture("index.json")).news.nyc as { block: string; key: string }[];
-export const lead = `${first!.block.toLowerCase().replaceAll(" ", "-")}~${first!.key}`;
+const first = JSON.parse(fixture("index.json")).front.nyc.place as { block: string; key: string };
+export const lead = `${first.block.toLowerCase().replaceAll(" ", "-")}~${first.key}`;
 
 const PIXEL = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
 

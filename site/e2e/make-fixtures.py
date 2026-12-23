@@ -29,12 +29,11 @@ for s in index["series"]:
         write(f"{s['id']}.json", read(f"{s['id']}.json"))
 
 places = read("nyc-heat-places.json")
-lead = next(n for n in index["news"]["nyc"] if n["problem"] == "heat")
+heat = read("nyc-heat.json")
+listed = [index["front"]["nyc"]["place"], *(p for found in heat["next"].values() for p in found["places"])]
 rows = range(len(places["block"]))
-first = next(i for i in rows if (places["block"][i], places["key"][i]) == (lead["block"], lead["key"]))
-news = {(n["block"], n["key"]) for n in index["news"]["nyc"] if n["problem"] == "heat"}
-others = [i for i in rows if i != first and (places["block"][i], places["key"][i]) in news]
-keep = [first, *others] + [i for i in rows if i != first and i not in others][:: len(rows) // KEEP][: KEEP - 1 - len(others)]
+linked = [next(i for i in rows if (places["block"][i], places["key"][i]) == (p["block"], p["key"])) for p in listed]
+keep = linked + [i for i in rows if i not in linked][:: len(rows) // KEEP][: KEEP - len(linked)]
 write("nyc-heat-places.json", {k: [v[i] for i in keep] if isinstance(v, list) else v for k, v in places.items()})
 write("la-dumping.json", read("la-dumping.json"))  # a second city, to travel between them
 write("la-dumping-places.json", {k: v[:20] if isinstance(v, list) else v for k, v in read("la-dumping-places.json").items()})
