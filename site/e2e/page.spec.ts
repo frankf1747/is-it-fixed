@@ -24,7 +24,17 @@ test("the page says who made it and leads back to the rest of their work", async
   await offline(page);
   await page.goto("/");
   await expect(page.getByRole("banner").getByRole("link", { name: "by Frank Fu" })).toHaveAttribute("href", "https://frankfu.me/");
-  await expect(page.getByRole("link", { name: "More projects by Frank Fu" })).toHaveAttribute("href", "https://frankfu.me/");
+  for (const name of ["Projects", "More projects by Frank Fu"])
+    await expect(page.getByRole("link", { name, exact: true })).toHaveAttribute("href", "https://frankfu.me/#work");
+});
+
+test("on a phone the way back leads to the projects there, from any view", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await offline(page);
+  await page.goto("/#nyc/heat");
+  const back = page.getByRole("link", { name: "Projects", exact: true });
+  await expect(back).toBeVisible();
+  await expect(back).toHaveAttribute("href", "https://frankfu.me/#m-work"); // the phone home page has its own list
 });
 
 test("a problem page shows its forecast, and the same problem in other cities", async ({ page }) => {

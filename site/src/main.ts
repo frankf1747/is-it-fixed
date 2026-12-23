@@ -224,6 +224,13 @@ addEventListener("click", (e) => {
 addEventListener("hashchange", start);
 start();
 
+/* The portfolio's phone page keeps its projects in a different place. Same rule as its own layout. */
+const phone = matchMedia("(max-width: 720px), (hover: none) and (max-height: 500px)");
+const pointBack = () => document.querySelectorAll<HTMLAnchorElement>("[data-projects]")
+  .forEach((a) => { a.href = `https://frankfu.me/#${phone.matches ? "m-work" : "work"}`; });
+phone.addEventListener("change", pointBack);
+pointBack();
+
 const slow = setTimeout(() => $("map").classList.add("slow"), SLOW_MAP_MS);
 import("./map").then(({ createMap }) => createMap($("map"))).then((ready) => {
   view = ready;
