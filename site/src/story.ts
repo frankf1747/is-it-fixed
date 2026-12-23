@@ -35,13 +35,39 @@ function proof(city: string, problem: string, place: Listed | null | undefined, 
 
 const POINT = "<span>Closed is easy to count.</span> <span>Fixed is not.</span>";
 
-/** What a city opens on: the point, its strongest number, and one address. `entry` is missing when a city has nothing to show. */
-export function cityStory(city: string, entry: Entry | undefined, place: Listed | null | undefined, day0: string, asOf: string): string {
+export interface Total { cities: number; closed: number; back: number }
+
+const BEHIND_DAYS = 7;
+const daysBetween = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / 86_400_000;
+
+/** Everything closed in the newest four weeks, and how much of it came back. A map paused for long would mix in other weeks. */
+export function totals(series: Entry[]): Total | null {
+  const newest = series.map((e) => e.asOf ?? "").sort().at(-1);
+  const used = series.filter((e) => e.asOf && e.share != null && e.closed && daysBetween(e.asOf, newest!) <= BEHIND_DAYS);
+  const cities = new Set(used.map((e) => e.city)).size;
+  if (cities < 2) return null;
+  const sum = (of: (e: Entry) => number) => Math.round(used.reduce((n, e) => n + of(e), 0));
+  return { cities, closed: sum((e) => e.closed![1]), back: sum((e) => e.closed![1] * e.share!) };
+}
+
+const COUNT = ["", "one", "two", "three", "four"];
+const hundreds = (n: number) => number(Math.round(n / 100) * 100);
+
+/** One large number, and under it the part of the whole it stands for. */
+const large = (n: string, words: string) => `<span class="large"><b>${n}</b> <span>${words}</span></span>`;
+const partOf = (share: number, color: string) => `<span class="partof" style="--part:${(share * 100).toFixed(1)}%;--c:${color}" aria-hidden="true"></span>`;
+
+/** What a city opens on: the point, how much came back everywhere, the city's strongest number, and one address.
+    `entry` is missing when a city has nothing to show. */
+export function cityStory(city: string, entry: Entry | undefined, place: Listed | null | undefined, day0: string, asOf: string, total: Total | null): string {
   const name = CITIES[city]!;
-  const number = entry?.share
-    ? `In ${name}, ${percent(entry.share)} of ${named(city, entry.problem).noun} came back within a month of being closed.`
+  const own = entry?.share
+    ? `In ${name}, ${percent(entry.share)} of ${named(city, entry.problem).noun} ${total ? "did" : "came back within a month of being closed"}.`
     : `There isn’t enough recent data to say what stays fixed in ${name}.`;
-  return `<div class="lead"><h1 id="headline" class="point"><span class="name">${POINT}</span> ${number}</h1>
+  return `<div class="lead"><h1 id="headline" class="point"><span class="name">${POINT}</span> ${total
+      ? `In four weeks, ${COUNT[total.cities]} cities closed ${hundreds(total.closed)} problems. ${large(hundreds(total.back), "came back within a month.")}</h1>
+    ${partOf(total.back / total.closed, "var(--ink)")}<p>${own}</p>`
+      : `${own}</h1>`}
     <p class="quiet">Any team that counts closed tickets, repairs or deliveries can miss the same thing.</p></div>
     ${entry ? proof(city, entry.problem, place, day0, asOf) : ""}`;
 }
@@ -71,13 +97,13 @@ export function problemStory(entry: Entry, file: SeriesFile | undefined, frame: 
   const rarely = entry.quick != null && entry.quick < RARELY_CLOSED;
   const last = file?.frames[frame];
   const facts = [
-    last && closed ? `${number(back)} of the ${number(closed)} closed from ${day(last, 1 - WINDOW_DAYS)} to ${day(last)} came back, ${percent(back / closed)}.` : "",
     now && rarely ? "Most take longer than a month to close. Hollow dots are still open." : "",
     now && !rarely ? trendText(entry) : "",
     now && file?.proof ? "" : caution(problem), locatedText(entry),
   ];
   const y = entry.yesterday;
   return `<div class="lead"><h1 id="headline">${headline(city, { problem, share, quick: now ? entry.quick : null })}</h1>
+    ${last && closed ? `<p class="tally">${large(number(back), `came back, of ${number(closed)} closed from ${day(last, 1 - WINDOW_DAYS)} to ${day(last)}.`)}</p>${partOf(back / closed, PROBLEMS[problem]!.color)}` : ""}
     <p>${facts.filter(Boolean).join(" ")}</p>
     ${now && y?.new && entry.asOf ? `<p>On ${day(entry.asOf)}: ${number(y.new)} new, and ${y.back ? number(y.back) : "none"} of them had been closed within the past month.</p>` : ""}</div>
     ${now && file && entry.asOf ? proof(city, problem, file.proof, firstDay(entry.asOf), entry.asOf) : ""}`;

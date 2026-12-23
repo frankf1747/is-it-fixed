@@ -69,3 +69,4 @@ Each line says what was decided, why, and what it costs if it was wrong. Later l
 - On the opening map, a paused problem's older weeks play under the other problems' dates.
 - The daily job installs the page's packages with the same permissions it uses to save and publish. Splitting it in two is safer.
 - Back-tests treat a closing as known on its date, even if the city recorded it late.
+- **Big number:** the opening adds up every map in the four cities, rounded to hundreds, and leaves out any map more than a week behind the rest, so it never mixes different weeks. During a long pause it says "three cities" and the total drops — cost if wrong: one number in story.ts.

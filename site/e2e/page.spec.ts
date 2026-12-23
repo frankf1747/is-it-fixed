@@ -5,7 +5,8 @@ test("the opening page makes its point, proves it, says why, and says what to do
   await offline(page);
   await page.goto("/");
   await expect(page.locator("#headline")).toContainText("Closed is easy to count. Fixed is not.");
-  await expect(page.locator("#headline")).toContainText("In New York, 60% of no‑heat problems came back within a month of being closed.");
+  await expect(page.locator("#headline")).toContainText(/In four weeks, (two|three|four) cities closed [\d,]+00 problems\.\s*[\d,]+00\s*came back within a month\./);
+  await expect(page.locator("#story")).toContainText("In New York, 60% of no‑heat problems did.");
   await expect(page.locator("#story .proof a")).toHaveAttribute("href", `#nyc/heat/${lead}`);
   await expect(page.locator("#story .strip i").first()).toBeAttached();
   await expect(page.locator("#meaning")).toContainText("Only 40% were marked done");

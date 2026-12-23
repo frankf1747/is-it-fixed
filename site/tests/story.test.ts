@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { areaStory, cityStory, placeStory, problemStory } from "../src/story";
+import { areaStory, cityStory, placeStory, problemStory, totals } from "../src/story";
 import type { Entry, Listed, SeriesFile, Span } from "../src/types";
 
 const plain = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
@@ -9,22 +9,37 @@ const item: Listed = { n: 3, lat: 37.7, lng: -122.4, block: "100 block of Larkin
 
 const streets = { id: "sf-streets", city: "sf", problem: "streets", asOf: "2026-12-20", status: "ok", share: 0.409, closed: [19000, 19442], quick: 0.96 } as Entry;
 
-test("a city opens on the point, then its strongest number, then one address as proof", () => {
-  const html = cityStory("sf", streets, item, day0, "2026-12-20");
-  expect(plain(html)).toMatch(/^ Closed is easy to count\. Fixed is not\. In San Francisco, 41% of dirty‑street problems came back within a month of being closed\./);
+const four = { cities: 4, closed: 93577, back: 27763 };
+
+test("the total adds up every problem in every city, and leaves out what is far behind", () => {
+  const e = (city: string, asOf: string | null, closed: number, share: number | null) => ({ ...streets, id: `${city}-x`, city, asOf, closed: [0, closed], share }) as Entry;
+  const all = [e("nyc", "2026-12-21", 1000, 0.6), e("nyc", "2026-12-21", 500, 0.1), e("sf", "2026-12-20", 2000, 0.4)];
+  expect(totals(all)).toEqual({ cities: 2, closed: 3500, back: 1450 });
+  expect(totals([...all, e("la", "2026-12-01", 9000, 0.3), e("chi", null, 10, null)])).toEqual({ cities: 2, closed: 3500, back: 1450 });
+  expect(totals(all.slice(0, 2))).toBeNull(); // one city is not a total
+  expect(totals([])).toBeNull();
+});
+
+test("a city opens on the point, then how much came back everywhere, then its own number and one address", () => {
+  const html = cityStory("sf", streets, item, day0, "2026-12-20", four);
+  expect(plain(html)).toMatch(/^ Closed is easy to count\. Fixed is not\. In four weeks, four cities closed 93,600 problems\. 27,800 came back within a month\. In San Francisco, 41% of dirty‑street problems did\./);
   expect(plain(html)).toContain("Any team that counts closed tickets, repairs or deliveries can miss the same thing.");
   expect(plain(html)).toContain("100 block of Larkin St Dirty‑street complaints at one address here were closed 3 times since June. They came back twice.");
   expect(html).toContain('href="#sf/streets/100-block-of-larkin-st~1a2b3"');
 });
 
+test("without a total, a city still opens on its own number", () => {
+  expect(plain(cityStory("sf", streets, item, day0, "2026-12-20", null))).toMatch(/Fixed is not\. In San Francisco, 41% of dirty‑street problems came back within a month of being closed\./);
+});
+
 test("a city with too little to show keeps the point and claims nothing", () => {
-  expect(plain(cityStory("sf", undefined, null, day0, "2026-12-20"))).toContain("Fixed is not. There isn’t enough recent data to say what stays fixed in San Francisco.");
-  expect(plain(cityStory("sf", streets, null, day0, "2026-12-20"))).not.toContain("complaints at one address");
+  expect(plain(cityStory("sf", undefined, null, day0, "2026-12-20", null))).toContain("Fixed is not. There isn’t enough recent data to say what stays fixed in San Francisco.");
+  expect(plain(cityStory("sf", streets, null, day0, "2026-12-20", null))).not.toContain("complaints at one address");
 });
 
 test("city text can never become part of the page's code", () => {
   const evil = { ...item, block: `<img src=x onerror=alert(1)>` };
-  expect(cityStory("sf", streets, evil, day0, "2026-12-20")).not.toContain("<img");
+  expect(cityStory("sf", streets, evil, day0, "2026-12-20", four)).not.toContain("<img");
   expect(placeStory("sf", "streets", evil, day0, "2026-12-20")).not.toContain("<img");
 });
 
@@ -43,14 +58,14 @@ const file: SeriesFile = { id: "nyc-heat", asOf: "2026-12-20", frames: ["2026-08
 test("a problem's story gives the exact count and warns about big buildings", () => {
   const text = plain(problemStory(entry, file, 1));
   expect(text).toContain("About 6 in 10 no‑heat problems in New York came back");
-  expect(text).toContain("8,700 of the 14,543 closed from October 24 to November 20 came back, 60%.");
+  expect(text).toContain("8,700 came back, of 14,543 closed from October 24 to November 20.");
   expect(text).toContain("it can be a different apartment");
 });
 
 test("while the animation plays, the story tells that moment, not today", () => {
   const text = plain(problemStory(entry, file, 0));
   expect(text).toContain("About 1 in 5 no‑heat problems in New York came back");
-  expect(text).toContain("20 of the 100 closed from July 11 to August 7 came back, 20%.");
+  expect(text).toContain("20 came back, of 100 closed from July 11 to August 7.");
   expect(text).not.toContain("four weeks earlier");
 });
 
