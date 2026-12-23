@@ -1,6 +1,7 @@
-from concurrent.futures import ThreadPoolExecutor
 import urllib.error
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from http.client import IncompleteRead
 
 import pytest
 
@@ -95,3 +96,42 @@ def test_a_city_that_refused_us_is_not_asked_again_that_day(monkeypatch):
     monkeypatch.setattr(fetch, "ThreadPoolExecutor", lambda n: ThreadPoolExecutor(1))
     out = fetch.fetch_all(date(2026, 6, 24), date(2026, 12, 21))
     assert sorted(asked) == ["chi", "la", "nyc", "sf"] and all(isinstance(e, Blocked) for e in out.values())
+
+
+class Drops:
+    """An answer whose connection breaks while it is being read."""
+
+    def __init__(self, error):
+        self.error = error
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        return False
+
+    def read(self):
+        if self.error:
+            raise self.error
+        return b"[1]"
+
+
+DROPS = [ConnectionResetError(104, "Connection reset by peer"), IncompleteRead(b"[")]
+
+
+@pytest.mark.parametrize("error", DROPS)
+def test_a_connection_that_drops_partway_is_tried_again(monkeypatch, error):
+    answers = [Drops(error), Drops(None)]
+    monkeypatch.setattr(fetch.urllib.request, "urlopen", lambda *_, **__: answers.pop(0))
+    monkeypatch.setattr(fetch.time, "sleep", lambda _: None)
+    assert fetch.get_json("https://example.test/a.json") == [1]
+
+
+@pytest.mark.parametrize("error", DROPS)
+def test_a_connection_that_keeps_dropping_gives_up(monkeypatch, error):
+    tries = []
+    monkeypatch.setattr(fetch.urllib.request, "urlopen", lambda *_, **__: tries.append(1) or Drops(error))
+    monkeypatch.setattr(fetch.time, "sleep", lambda _: None)
+    with pytest.raises(type(error)):
+        fetch.get_json("https://example.test/a.json")
+    assert len(tries) == fetch.TRIES

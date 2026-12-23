@@ -9,6 +9,7 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from http.client import HTTPException
 from pathlib import Path
 
 from .series import CITIES, SERIES, City, Series
@@ -41,7 +42,7 @@ def get_json(url: str):
                 raise Blocked(f"{urllib.parse.urlsplit(url).netloc} answered {error.code}") from error
             if error.code < 500 or attempt == TRIES:
                 raise
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+        except (OSError, HTTPException, json.JSONDecodeError):  # no answer, or one that broke off partway
             if attempt == TRIES:
                 raise
         time.sleep(2 * attempt)
