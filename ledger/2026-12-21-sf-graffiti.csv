@@ -1,0 +1,15 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-21,sf-graffiti,0521998c4a15,0 block of Potomac St,2026-12-21,model,0.229
+2026-12-21,sf-graffiti,3f4b17a4dd67,300 block of 14th Ave,2026-12-21,both,0.416
+2026-12-21,sf-graffiti,40e899f578f0,1700 block of Page St,2026-12-21,model,0.223
+2026-12-21,sf-graffiti,465dd07dc9c9,15th Ave & Noriega St,2026-12-21,rule,0.175
+2026-12-21,sf-graffiti,562fb8a599bb,18th St & Valencia St,2026-12-21,both,0.291
+2026-12-21,sf-graffiti,57099d0245a4,900 block of Cole St,2026-12-21,model,0.264
+2026-12-21,sf-graffiti,61ffc327e018,800 block of Clay St,2026-12-21,rule,0.112
+2026-12-21,sf-graffiti,73ba96558da3,900 block of Stanyan St,2026-12-21,model,0.221
+2026-12-21,sf-graffiti,7812afe73d67,2300 block of 16th St,2026-12-21,both,0.296
+2026-12-21,sf-graffiti,9692cbdb60d6,0 block of Octavia St,2026-12-21,model,0.244
+2026-12-21,sf-graffiti,a7d019efe0a0,1300 block of Stevenson St,2026-12-21,rule,0.171
+2026-12-21,sf-graffiti,ad7d803469e2,1600 block of Polk St,2026-12-21,both,0.243
+2026-12-21,sf-graffiti,ba992afedde7,Grant Ave & Union St,2026-12-21,rule,0.179
+2026-12-21,sf-graffiti,c8fe1dd7a6ac,Pacific Ave & Powell St,2026-12-21,rule,0.199

@@ -1,0 +1,12 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-22,chi-dumping,0ff650612666,4200 block of W Ferdinand St,2026-12-22,rule,0.057
+2026-12-22,chi-dumping,18aa0ab88886,4100 block of S Archer Ave,2026-12-22,both,0.192
+2026-12-22,chi-dumping,4a25ff9cf7ed,6500 block of S Yale Ave,2026-12-22,rule,0.073
+2026-12-22,chi-dumping,50b4718f1e71,5300 block of S Newland Ave,2026-12-22,model,0.174
+2026-12-22,chi-dumping,603a7fa9f312,1500 block of W Ardmore Ave,2026-12-22,model,0.152
+2026-12-22,chi-dumping,74324e6df167,7200 block of S Wentworth Ave,2026-12-22,both,0.311
+2026-12-22,chi-dumping,8f4bb2fdd710,600 block of E 92nd Pl,2026-12-22,model,0.167
+2026-12-22,chi-dumping,93485bab1ed7,800 block of E 90th St,2026-12-22,rule,0.061
+2026-12-22,chi-dumping,a5b1b9860229,1600 block of W Chicago Ave,2026-12-22,rule,0.052
+2026-12-22,chi-dumping,f34855c0ef73,5800 block of N Winthrop Ave,2026-12-22,model,0.152
+2026-12-22,chi-dumping,f784426388fb,4400 block of W Monroe St,2026-12-22,both,0.364

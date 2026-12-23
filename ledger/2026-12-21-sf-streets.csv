@@ -1,0 +1,80 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-21,sf-streets,021263fcb1b1,0 block of 30th St,2026-12-21,rule,0.539
+2026-12-21,sf-streets,0570079a51c8,700 block of Pine St,2026-12-21,model,0.885
+2026-12-21,sf-streets,078a4ef985c6,2100 block of Market St,2026-12-21,both,0.929
+2026-12-21,sf-streets,07e97f41d259,California St & Leavenworth St,2026-12-21,both,0.935
+2026-12-21,sf-streets,09c639a953dd,500 block of Faxon Ave,2026-12-21,both,0.887
+2026-12-21,sf-streets,0bd4730dab4a,2300 block of Market St,2026-12-21,both,0.994
+2026-12-21,sf-streets,16aa991c06c5,0 block of Bartlett St,2026-12-21,both,0.951
+2026-12-21,sf-streets,17da8c7a5b5e,2100 block of Post St,2026-12-21,both,0.942
+2026-12-21,sf-streets,19522a241322,1700 block of Fulton St,2026-12-21,rule,0.808
+2026-12-21,sf-streets,1a91c45ad3de,0 block of Grove St,2026-12-21,both,0.972
+2026-12-21,sf-streets,219179b6eec0,900 block of Howard St,2026-12-21,model,0.900
+2026-12-21,sf-streets,2295529e0d97,400 block of Castro St,2026-12-21,model,0.886
+2026-12-21,sf-streets,2559bb5a831c,500 block of Hyde St,2026-12-21,both,0.972
+2026-12-21,sf-streets,25716b5f3eab,Beale St & East Clementina St,2026-12-21,both,0.901
+2026-12-21,sf-streets,2a1d9965ff5c,1100 block of Noe St,2026-12-21,both,0.902
+2026-12-21,sf-streets,2ade886c555c,0 block of Hyde St,2026-12-21,model,0.931
+2026-12-21,sf-streets,2bb29dd46f26,500 block of Castro St,2026-12-21,both,0.939
+2026-12-21,sf-streets,2c68315ce018,2300 block of Market St,2026-12-21,both,0.960
+2026-12-21,sf-streets,2d3a4b6412b6,100 block of San Carlos St,2026-12-21,both,0.946
+2026-12-21,sf-streets,2ddb15899179,1600 block of 15th St,2026-12-21,both,0.904
+2026-12-21,sf-streets,2e07358beb05,1400 block of Alabama St,2026-12-21,model,0.887
+2026-12-21,sf-streets,2fb9c59bc3e3,700 block of Jones St,2026-12-21,both,0.919
+2026-12-21,sf-streets,36f7cdf373f1,Broderick St & Fulton St,2026-12-21,rule,0.815
+2026-12-21,sf-streets,384eef319e75,1100 block of Market St,2026-12-21,model,0.950
+2026-12-21,sf-streets,3ca3257d95bf,1000 block of Leavenworth St,2026-12-21,both,0.967
+2026-12-21,sf-streets,3d2d9e6b9958,300 block of Turk St,2026-12-21,both,0.961
+2026-12-21,sf-streets,49459385a380,0 block of Stillman St,2026-12-21,both,0.915
+2026-12-21,sf-streets,4e2afbdbafde,200 block of San Carlos St,2026-12-21,both,0.976
+2026-12-21,sf-streets,512973621417,Ashbury St & Frederick St,2026-12-21,both,0.917
+2026-12-21,sf-streets,534e6952467b,Fern St & Van Ness Ave,2026-12-21,model,0.895
+2026-12-21,sf-streets,59d701c96351,800 block of Leavenworth St,2026-12-21,both,0.950
+2026-12-21,sf-streets,6237724971df,200 block of Taylor St,2026-12-21,both,0.973
+2026-12-21,sf-streets,652c6bc05c67,3200 block of 23rd St,2026-12-21,both,0.980
+2026-12-21,sf-streets,659c62bf4248,Cedar St & Polk St,2026-12-21,both,0.953
+2026-12-21,sf-streets,6dcbddb58fed,Elm St & Polk St,2026-12-21,rule,0.849
+2026-12-21,sf-streets,6ed6efc12704,Taylor St & Bush St,2026-12-21,rule,0.849
+2026-12-21,sf-streets,767146c9160c,Mission St & Santa Rosa Ave,2026-12-21,both,0.909
+2026-12-21,sf-streets,7997e621b253,900 block of Market St,2026-12-21,model,0.917
+2026-12-21,sf-streets,7a41ad540e1e,Taylor St & Eddy St,2026-12-21,both,0.916
+2026-12-21,sf-streets,7abd6b59c620,San Carlos St & 19th St,2026-12-21,both,0.954
+2026-12-21,sf-streets,84ff07a2a22d,300 block of Franklin St,2026-12-21,both,0.954
+2026-12-21,sf-streets,859963c37b4c,300 block of Turk St,2026-12-21,rule,0.867
+2026-12-21,sf-streets,88f001a8bf90,Naples St & Brazil Ave,2026-12-21,both,0.895
+2026-12-21,sf-streets,8a3a261cac87,3600 block of 16th St,2026-12-21,both,0.967
+2026-12-21,sf-streets,8a8d3a6e4a35,400 block of Gough St,2026-12-21,both,0.983
+2026-12-21,sf-streets,8d8283982dce,100 block of Hyde St,2026-12-21,rule,0.877
+2026-12-21,sf-streets,8f9b06711643,0 block of Masonic Ave,2026-12-21,both,0.926
+2026-12-21,sf-streets,9b24f89b8a6f,1200 block of Sutter St,2026-12-21,rule,0.841
+2026-12-21,sf-streets,9d8fc59e8aea,1800 block of Ocean Ave,2026-12-21,both,0.938
+2026-12-21,sf-streets,a44d5434f83d,200 block of Larkin St,2026-12-21,both,0.984
+2026-12-21,sf-streets,a5ba6f553d6b,300 block of Mcallister St,2026-12-21,both,0.925
+2026-12-21,sf-streets,a6c6f21308e0,Harkness Ave & San Bruno Ave,2026-12-21,both,0.924
+2026-12-21,sf-streets,a71c6e957a0d,300 block of 3rd Ave,2026-12-21,rule,0.732
+2026-12-21,sf-streets,a9cabafd60e9,0 block of Memory Ln,2026-12-21,both,0.968
+2026-12-21,sf-streets,a9fec5516e78,800 block of Jones St,2026-12-21,both,0.943
+2026-12-21,sf-streets,ab3ccd52b959,1100 block of Sanchez St,2026-12-21,both,0.980
+2026-12-21,sf-streets,af0fdf4dedab,3300 block of Mission St,2026-12-21,rule,0.784
+2026-12-21,sf-streets,af7e15e10be5,0 block of Albion St,2026-12-21,both,0.959
+2026-12-21,sf-streets,af90109a8cec,0 block of Grove St,2026-12-21,both,0.978
+2026-12-21,sf-streets,b695fb8405bf,1000 block of Mission St,2026-12-21,both,0.920
+2026-12-21,sf-streets,b850abaf8f44,14th St & Valencia St,2026-12-21,both,0.982
+2026-12-21,sf-streets,b8b5a4e7b6fa,0 block of Norton St,2026-12-21,rule,0.874
+2026-12-21,sf-streets,b8f0fed3a04b,3200 block of Fillmore St,2026-12-21,both,0.956
+2026-12-21,sf-streets,b9f6afef9639,0 block of Lilac St,2026-12-21,both,0.900
+2026-12-21,sf-streets,c51ce4ccdc43,100 block of San Carlos St,2026-12-21,both,0.964
+2026-12-21,sf-streets,c6f87560cc5a,300 block of Castro St,2026-12-21,both,0.894
+2026-12-21,sf-streets,c7cc5f57225e,Valencia St & 14th St,2026-12-21,model,0.928
+2026-12-21,sf-streets,c95d2b2e305a,100 block of Hyde St,2026-12-21,both,0.929
+2026-12-21,sf-streets,cd8ae19ee60c,500 block of Hyde St,2026-12-21,model,0.894
+2026-12-21,sf-streets,cfbb15a25738,600 block of Laguna St,2026-12-21,both,0.899
+2026-12-21,sf-streets,d7024bdbb235,400 block of Hayes St,2026-12-21,both,0.938
+2026-12-21,sf-streets,dcd4bb756d41,2100 block of Market St,2026-12-21,both,0.974
+2026-12-21,sf-streets,e1f9037a0269,700 block of Minna St,2026-12-21,both,0.936
+2026-12-21,sf-streets,e407ea42bde2,100 block of Page St,2026-12-21,both,0.916
+2026-12-21,sf-streets,e5e0902ab40a,300 block of Ellis St,2026-12-21,both,0.994
+2026-12-21,sf-streets,e8d19a7d7baa,100 block of Hyde St,2026-12-21,model,0.921
+2026-12-21,sf-streets,f0dbe03c5c4d,3000 block of Fillmore St,2026-12-21,both,0.908
+2026-12-21,sf-streets,fa60ef4859cc,2000 block of Market St,2026-12-21,both,0.948
+2026-12-21,sf-streets,fed9dc81d83a,Gough St & Ivy St,2026-12-21,both,0.971

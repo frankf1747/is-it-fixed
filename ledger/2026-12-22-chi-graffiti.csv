@@ -1,0 +1,23 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-22,chi-graffiti,05e0f210d806,1000 block of W Sunnyside Ave,2026-12-22,model,0.405
+2026-12-22,chi-graffiti,06424b3474f1,2000 block of N Lorel Ave,2026-12-22,rule,0.240
+2026-12-22,chi-graffiti,130f6ff9b386,2300 block of W Ogden Ave,2026-12-22,both,0.506
+2026-12-22,chi-graffiti,20ff075ebfe4,2800 block of N California Ave,2026-12-22,rule,0.122
+2026-12-22,chi-graffiti,3b46cbb2f87e,1300 block of N Wolcott Ave,2026-12-22,both,0.533
+2026-12-22,chi-graffiti,45a34efad105,1600 block of W 35th St,2026-12-22,both,0.475
+2026-12-22,chi-graffiti,5029f088cd34,2400 block of W 48th St,2026-12-22,both,0.820
+2026-12-22,chi-graffiti,56655b8770f0,2500 block of N Kimball Ave,2026-12-22,both,0.619
+2026-12-22,chi-graffiti,6452fa4bb931,1800 block of N Sheffield Ave,2026-12-22,both,0.680
+2026-12-22,chi-graffiti,64d21d21edae,1700 block of S Halsted St,2026-12-22,both,0.515
+2026-12-22,chi-graffiti,6d2bfd58c18a,4900 block of S Kedzie Ave,2026-12-22,both,0.922
+2026-12-22,chi-graffiti,7975369c5b7f,600 block of W 83rd St,2026-12-22,rule,0.264
+2026-12-22,chi-graffiti,96e1741a3997,3600 block of W 64th St,2026-12-22,model,0.339
+2026-12-22,chi-graffiti,9a7c62128556,3600 block of S Hermitage Ave,2026-12-22,both,0.628
+2026-12-22,chi-graffiti,9fffcdf292d1,1700 block of W 18th St,2026-12-22,both,0.733
+2026-12-22,chi-graffiti,a097560c61e6,3500 block of N Pulaski Rd,2026-12-22,model,0.292
+2026-12-22,chi-graffiti,aebd5f161279,3600 block of W 57th Pl,2026-12-22,rule,0.155
+2026-12-22,chi-graffiti,b3dad33508f4,5600 block of S Pulaski Rd,2026-12-22,both,0.281
+2026-12-22,chi-graffiti,b448ef425544,2300 block of W Armitage Ave,2026-12-22,model,0.285
+2026-12-22,chi-graffiti,caae4d670799,3300 block of S Archer Ave,2026-12-22,rule,0.124
+2026-12-22,chi-graffiti,dbf951460cfa,1200 block of N Ashland Ave,2026-12-22,both,0.671
+2026-12-22,chi-graffiti,ef6a389473c6,500 block of S Dearborn St,2026-12-22,model,0.276
