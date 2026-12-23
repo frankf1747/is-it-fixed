@@ -36,7 +36,6 @@ button:hover { text-decoration-color: currentColor; }
 .pill span { transition: transform 0.2s; }
 .back { padding-left: 11px; }
 .back:hover span { transform: translateX(-3px); }
-.code { margin-left: auto; }
 .trail { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
 .trail li { display: flex; align-items: center; }
 .trail li + li::before { content: "/"; content: "/" / ""; margin: 0 10px; color: #9a9a9a; }
