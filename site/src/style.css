@@ -4,6 +4,7 @@
   --ink: #161616; --quiet: #6b6b6b; --line: #e4e4e4; --track: #f1f1f1; --paper: #fff;
   --small: 14px; --body: 16px; --lede: 20px; --name: clamp(26px, 2.2vw, 32px);
   --edge: clamp(16px, 2.5vw, 36px);
+  --wayback: 45px;
   --names: 92px; /* the column of row names beside a history */
 }
 * { box-sizing: border-box; }
@@ -25,12 +26,15 @@ button:hover { text-decoration-color: currentColor; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .mark { display: inline-block; flex: none; width: 9px; height: 9px; margin-right: 9px; }
 
-/* Header: one line. */
-header { display: flex; align-items: center; gap: 12px 40px; min-height: 64px; padding: 0 var(--edge); border-bottom: 1px solid var(--line); }
-.back { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-right: -12px; color: var(--quiet); text-decoration: none; white-space: nowrap; }
-.back:hover { color: var(--ink); }
+/* The way back to the portfolio. It leaves while someone reads down and returns when they scroll up. */
+.wayback { position: sticky; z-index: 7; top: 0; height: var(--wayback); padding: 0 var(--edge); border-bottom: 1px solid var(--line); background: var(--paper); transition: transform 0.25s; }
+.down .wayback:not(:focus-within) { transform: translateY(-100%); }
+.back { gap: 7px; }
 .back span { transition: transform 0.2s; }
 .back:hover span { transform: translateX(-3px); }
+
+/* Header: one line. */
+header { display: flex; align-items: center; gap: 12px 40px; min-height: 64px; padding: 0 var(--edge); border-bottom: 1px solid var(--line); }
 .brand { font-weight: 600; text-decoration: none; white-space: nowrap; }
 .by { margin-left: -30px; color: var(--quiet); text-decoration: none; white-space: nowrap; }
 .by:hover { color: var(--ink); text-decoration: underline 1px; }
@@ -105,7 +109,9 @@ h1:has(.name) { font-size: var(--lede); font-weight: 400; line-height: 1.42; let
 .actions > * { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* The map and its controls. */
-.mapside { display: flex; flex-direction: column; min-width: 0; position: sticky; top: 0; align-self: start; height: clamp(560px, calc(100vh - 65px), 940px); }
+.mapside { display: flex; flex-direction: column; min-width: 0; position: sticky; top: var(--wayback); align-self: start; height: clamp(560px, calc(100vh - 65px - var(--wayback)), 940px); transition: top 0.25s; }
+.down .mapside { top: 0; }
+#map { scroll-margin-top: var(--wayback); }
 #problems { flex: none; padding: 0 20px; border-bottom: 1px solid var(--line); }
 .mapbox { position: relative; flex: 1; display: flex; background: var(--track); }
 #map { flex: 1; min-height: 420px; font: inherit; }
@@ -189,7 +195,6 @@ footer { display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 22px var(--edge
 @media (max-width: 860px) {
   header { gap: 0 20px; }
   .by { margin-left: -10px; }
-  .back { margin-right: 0; }
   .search { flex: 1 1 150px; }
   #cities { margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); }
   #problems { padding-inline: var(--edge); }
@@ -214,8 +219,8 @@ footer { display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 22px var(--edge
   td[colspan], td.what { white-space: normal; }
   td.wide { width: 24%; }
 }
-@media (max-width: 480px) {
-  .by { display: none; } /* the end of the page says it */
+@media (prefers-reduced-motion: reduce) {
+  .wayback, .mapside, .back span { transition: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   /* Once, on arrival: the history runs from June to today. */

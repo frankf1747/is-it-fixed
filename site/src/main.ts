@@ -231,6 +231,17 @@ const pointBack = () => document.querySelectorAll<HTMLAnchorElement>("[data-proj
 phone.addEventListener("change", pointBack);
 pointBack();
 
+/* Reading down hides the row that leads away; scrolling up brings it back. */
+const NUDGE = 6; // smaller moves are a resting thumb
+let seen = 0;
+addEventListener("scroll", () => {
+  const page = document.documentElement;
+  const y = Math.min(Math.max(scrollY, 0), page.scrollHeight - innerHeight); // a phone can bounce past either end
+  if (y > 45 && Math.abs(y - seen) < NUDGE) return;
+  page.classList.toggle("down", y > 45 && y > seen);
+  seen = y;
+}, { passive: true });
+
 const slow = setTimeout(() => $("map").classList.add("slow"), SLOW_MAP_MS);
 import("./map").then(({ createMap }) => createMap($("map"))).then((ready) => {
   view = ready;

@@ -37,6 +37,41 @@ test("on a phone the way back leads to the projects there, from any view", async
   await expect(back).toHaveAttribute("href", "https://frankfu.me/#m-work"); // the phone home page has its own list
 });
 
+for (const [name, width] of [["computer", 1440], ["phone", 390]] as const) {
+  test(`on a ${name} the way back has its own row, away while scrolling down and back when scrolling up`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await offline(page);
+    await page.goto("/");
+    await expect(page.locator("#next li")).toHaveCount(12);
+    const back = page.getByRole("link", { name: "Projects", exact: true });
+    const [row, title, headline] = await Promise.all([back, page.locator(".brand"), page.locator("#headline")].map((l) => l.boundingBox()));
+    expect(title!.x).toBe(headline!.x); // the title sits on the page's left edge
+    expect(row!.y + row!.height).toBeLessThanOrEqual(title!.y);
+    await page.evaluate(() => scrollTo(0, 900));
+    await expect(back).not.toBeInViewport();
+    await page.evaluate(() => scrollTo(0, 700));
+    await expect(back).toBeInViewport({ ratio: 1 });
+    await page.evaluate(() => scrollTo(0, 900));
+    await expect(back).not.toBeInViewport();
+    await back.focus(); // someone using a keyboard can still see where they are
+    await expect(back).toBeInViewport({ ratio: 1 });
+  });
+}
+
+test("every bar in a table sits inside its own row", async ({ page }) => {
+  await offline(page);
+  await page.goto("/");
+  await expect(page.locator("#streaks tbody tr")).toHaveCount(4);
+  await page.locator("#streaks").evaluate((e) => e.scrollIntoView());
+  await expect(page.locator("html")).toHaveClass("down");
+  await page.waitForTimeout(400); // the row at the top has finished leaving, and nothing else left with it
+  const stray = await page.evaluate(() => [...document.querySelectorAll("tbody tr")].flatMap((row) => {
+    const r = row.getBoundingClientRect();
+    return [...row.querySelectorAll("*")].filter((c) => { const b = c.getBoundingClientRect(); return b.top < r.top - 1 || b.bottom > r.bottom + 1; }).map((c) => c.className);
+  }));
+  expect(stray).toEqual([]);
+});
+
 test("a problem page shows its forecast, and the same problem in other cities", async ({ page }) => {
   await offline(page);
   await page.goto("/#nyc/heat");
