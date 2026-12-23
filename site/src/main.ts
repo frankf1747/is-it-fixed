@@ -1,4 +1,5 @@
 import "@fontsource-variable/instrument-sans/wght.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./style.css";
 import { loadIndex, loadPlaces, loadRepeats, loadSeries } from "./data";
 import type { MapView, Mark } from "./map";
@@ -231,14 +232,26 @@ const pointBack = () => document.querySelectorAll<HTMLAnchorElement>("[data-proj
 phone.addEventListener("change", pointBack);
 pointBack();
 
+/* Back means back: to the page of the site they came from, where they left it, however much they opened here.
+   Someone who arrived straight on this page follows the link itself, to the projects. */
+$("back").addEventListener("click", (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || !window.navigation?.currentEntry) return;
+  const before = navigation.entries().slice(0, navigation.currentEntry!.index)
+    .filter((entry) => new URL(entry.url!).pathname !== location.pathname).at(-1);
+  if (!before) return;
+  e.preventDefault();
+  navigation.traverseTo(before.key);
+});
+
 /* Reading down hides the row that leads away; scrolling up brings it back. */
 const NUDGE = 6; // smaller moves are a resting thumb
 let seen = 0;
 addEventListener("scroll", () => {
-  const page = document.documentElement;
+  const page = document.documentElement, row = document.querySelector<HTMLElement>(".wayback")!.offsetHeight;
+  page.classList.toggle("past", document.querySelector(".brand")!.getBoundingClientRect().bottom < row);
   const y = Math.min(Math.max(scrollY, 0), page.scrollHeight - innerHeight); // a phone can bounce past either end
-  if (y > 45 && Math.abs(y - seen) < NUDGE) return;
-  page.classList.toggle("down", y > 45 && y > seen);
+  if (y > row && Math.abs(y - seen) < NUDGE) return;
+  page.classList.toggle("down", y > row && y > seen);
   seen = y;
 }, { passive: true });
 

@@ -15,10 +15,17 @@
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <nav class="wayback" aria-label="Frank Fu’s site"><a class="back" data-projects href="https://frankfu.me/#work"><span aria-hidden="true">←</span> Projects</a></nav>
+    <nav class="wayback" aria-label="Breadcrumb">
+      <a class="pill back" id="back" data-projects href="https://frankfu.me/#work"><span aria-hidden="true">←</span> Back</a>
+      <ol class="trail">
+        <li><a href="https://frankfu.me/">Frank Fu</a></li>
+        <li><a data-projects href="https://frankfu.me/#work">Projects</a></li>
+        <li class="this-page"><span aria-current="page">Is it actually fixed?</span></li>
+      </ol>
+      <a class="pill code" href="https://github.com/frankf1747/is-it-fixed">Code <span aria-hidden="true">↗</span></a>
+    </nav>
     <header>
       <a class="brand" href="#">Is it actually fixed?</a>
-      <a class="by" href="https://frankfu.me/">by Frank Fu</a>
       <nav id="cities" aria-label="City"></nav>
       <div class="search">
         <input id="find" type="search" role="combobox" aria-label="Find a street or neighborhood" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false" />

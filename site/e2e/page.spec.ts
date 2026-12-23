@@ -23,8 +23,9 @@ test("the opening page makes its point, proves it, says why, and says what to do
 test("the page says who made it and leads back to the rest of their work", async ({ page }) => {
   await offline(page);
   await page.goto("/");
-  await expect(page.getByRole("banner").getByRole("link", { name: "by Frank Fu" })).toHaveAttribute("href", "https://frankfu.me/");
-  for (const name of ["Projects", "More projects by Frank Fu"])
+  await expect(page.getByRole("link", { name: "Frank Fu", exact: true })).toHaveAttribute("href", "https://frankfu.me/");
+  await expect(page.getByRole("link", { name: "Code", exact: true })).toHaveAttribute("href", "https://github.com/frankf1747/is-it-fixed");
+  for (const name of ["Back", "Projects", "More projects by Frank Fu"])
     await expect(page.getByRole("link", { name, exact: true })).toHaveAttribute("href", "https://frankfu.me/#work");
 });
 
@@ -32,7 +33,7 @@ test("on a phone the way back leads to the projects there, from any view", async
   await page.setViewportSize({ width: 390, height: 844 });
   await offline(page);
   await page.goto("/#nyc/heat");
-  const back = page.getByRole("link", { name: "Projects", exact: true });
+  const back = page.getByRole("link", { name: "Back", exact: true });
   await expect(back).toBeVisible();
   await expect(back).toHaveAttribute("href", "https://frankfu.me/#m-work"); // the phone home page has its own list
 });
@@ -43,7 +44,9 @@ for (const [name, width] of [["computer", 1440], ["phone", 390]] as const) {
     await offline(page);
     await page.goto("/");
     await expect(page.locator("#next li")).toHaveCount(12);
-    const back = page.getByRole("link", { name: "Projects", exact: true });
+    const back = page.getByRole("link", { name: "Back", exact: true });
+    const here = page.locator(".trail .this-page"); // not said twice while the title is in view
+    expect((await here.boundingBox())!.width).toBeLessThan(2);
     const [row, title, headline] = await Promise.all([back, page.locator(".brand"), page.locator("#headline")].map((l) => l.boundingBox()));
     expect(title!.x).toBe(headline!.x); // the title sits on the page's left edge
     expect(row!.y + row!.height).toBeLessThanOrEqual(title!.y);
@@ -51,6 +54,7 @@ for (const [name, width] of [["computer", 1440], ["phone", 390]] as const) {
     await expect(back).not.toBeInViewport();
     await page.evaluate(() => scrollTo(0, 700));
     await expect(back).toBeInViewport({ ratio: 1 });
+    expect((await here.boundingBox())!.width).toBeGreaterThan(100);
     await page.evaluate(() => scrollTo(0, 900));
     await expect(back).not.toBeInViewport();
     await back.focus(); // someone using a keyboard can still see where they are
@@ -58,12 +62,22 @@ for (const [name, width] of [["computer", 1440], ["phone", 390]] as const) {
   });
 }
 
+test("Back returns to the page someone came from, whatever they opened here", async ({ page }) => {
+  await offline(page);
+  await page.goto("/share.png"); // any other page of the same site
+  await page.goto("/");
+  await page.locator("#problems").getByRole("link", { name: "Dumping" }).click();
+  await expect(page.locator("#headline")).toContainText("dumping");
+  await page.getByRole("link", { name: "Back", exact: true }).click();
+  await expect(page).toHaveURL(/share\.png$/);
+});
+
 test("every bar in a table sits inside its own row", async ({ page }) => {
   await offline(page);
   await page.goto("/");
   await expect(page.locator("#streaks tbody tr")).toHaveCount(4);
   await page.locator("#streaks").evaluate((e) => e.scrollIntoView());
-  await expect(page.locator("html")).toHaveClass("down");
+  await expect(page.locator("html")).toHaveClass(/down/);
   await page.waitForTimeout(400); // the row at the top has finished leaving, and nothing else left with it
   const stray = await page.evaluate(() => [...document.querySelectorAll("tbody tr")].flatMap((row) => {
     const r = row.getBoundingClientRect();
