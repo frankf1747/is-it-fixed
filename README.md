@@ -4,13 +4,15 @@ Cities close thousands of complaints a day. This map shows which ones come back.
 
 **[Open the live map](https://frankfu.me/works/is-it-fixed/)**, updated every morning.
 
-![The opening page for San Francisco: 41% of dirty-street problems came back within a month, one block of Larkin Street as proof, and a map shaded by how often problems came back](docs/images/opening.png)
+![The opening page for San Francisco: 27,800 of the 93,400 problems four cities closed came back within a month, one block of Larkin Street as proof, and a map shaded by how often problems came back](docs/images/opening.png)
 
 On the 100 block of Larkin Street in San Francisco, dirty-street complaints at one address were closed 40 times in six months. They came back 39 times.
 
 On paper, that is 40 problems solved. Many teams keep score this way: tickets closed, repairs completed, cases resolved on time. **Closed is easy to count. Fixed is not.** This project looks at what happens after the case is closed, using the public 311 records of New York, Los Angeles, Chicago and San Francisco.
 
 ## What it found
+
+**In four weeks, the four cities closed about 93,400 problems. About 27,800 came back within a month.** That counts each problem once, however many people reported it. The rates differ a lot:
 
 | Closed October 24 to November 20, 2026 | Problems closed | Came back within 30 days |
 |---|---:|---:|
