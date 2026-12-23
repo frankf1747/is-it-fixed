@@ -1,0 +1,9 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-21,nyc-graffiti,3fc89bbb813d,5300 block of Third Avenue,2026-12-21,rule,0.063
+2026-12-21,nyc-graffiti,67e5064d8e47,300 block of East 13 Street,2026-12-21,rule,0.064
+2026-12-21,nyc-graffiti,6f0f72e991fa,100 block of Willoughby Avenue,2026-12-21,rule,0.066
+2026-12-21,nyc-graffiti,77bd894acdbb,0 block of 8 Avenue,2026-12-21,model,0.069
+2026-12-21,nyc-graffiti,82220785d8b4,0 block of Tiffany Place,2026-12-21,model,0.085
+2026-12-21,nyc-graffiti,91faad9c991e,0 block of Stuyvesant Street,2026-12-21,both,0.279
+2026-12-21,nyc-graffiti,bef324959895,100 block of 1 Avenue,2026-12-21,both,0.119
+2026-12-21,nyc-graffiti,e3d2924d0fce,1900 block of Church Avenue,2026-12-21,model,0.178

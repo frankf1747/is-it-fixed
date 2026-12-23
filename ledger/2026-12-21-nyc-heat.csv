@@ -1,0 +1,68 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-21,nyc-heat,034c2739e574,55-00 block of 98 Place,2026-12-21,both,0.939
+2026-12-21,nyc-heat,0a3acd9a3b02,0 block of Woodruff Avenue,2026-12-21,model,0.903
+2026-12-21,nyc-heat,11841c948e48,1800 block of Lexington Avenue,2026-12-21,both,0.961
+2026-12-21,nyc-heat,21441631f646,400 block of Audubon Avenue,2026-12-21,both,0.979
+2026-12-21,nyc-heat,2b0257822cda,4300 block of Vireo Avenue,2026-12-21,both,0.934
+2026-12-21,nyc-heat,2dc5e16ae044,200 block of Rockaway Parkway,2026-12-21,rule,0.874
+2026-12-21,nyc-heat,34134a7aea4d,44-00 block of Colden Street,2026-12-21,both,0.908
+2026-12-21,nyc-heat,343488d37423,34-00 block of 91 Street,2026-12-21,both,0.927
+2026-12-21,nyc-heat,3623535f64b6,158-00 block of Sanford Avenue,2026-12-21,both,0.915
+2026-12-21,nyc-heat,37ba1aa63642,1300 block of Intervale Avenue,2026-12-21,both,0.960
+2026-12-21,nyc-heat,3813ac0d4bc4,0 block of Whipple Street,2026-12-21,rule,0.874
+2026-12-21,nyc-heat,38ad1ad6ca53,51-00 block of 39 Avenue,2026-12-21,rule,0.898
+2026-12-21,nyc-heat,39394f75156a,1700 block of Albemarle Road,2026-12-21,both,0.939
+2026-12-21,nyc-heat,3e200015cfc9,141-00 block of 85 Road,2026-12-21,model,0.900
+2026-12-21,nyc-heat,3efa79ae0de7,500 block of West 138 Street,2026-12-21,both,0.941
+2026-12-21,nyc-heat,40f33e198a2b,200 block of West 111 Street,2026-12-21,both,0.929
+2026-12-21,nyc-heat,42f5903fcc68,600 block of West 144 Street,2026-12-21,both,0.912
+2026-12-21,nyc-heat,4a5c2b0b7fcb,400 block of Euclid Avenue,2026-12-21,both,0.943
+2026-12-21,nyc-heat,4a5e682ed2bb,0 block of Forsyth Street,2026-12-21,both,0.923
+2026-12-21,nyc-heat,4dbf6b425cae,100 block of East 168 Street,2026-12-21,both,0.925
+2026-12-21,nyc-heat,4ed30237d96e,1000 block of Anderson Avenue,2026-12-21,model,0.919
+2026-12-21,nyc-heat,4f2c62cde829,700 block of East 2 Street,2026-12-21,model,0.922
+2026-12-21,nyc-heat,53e719337212,55-00 block of 99 Street,2026-12-21,both,0.936
+2026-12-21,nyc-heat,553403e423d5,1200 block of Shakespeare Avenue,2026-12-21,both,0.991
+2026-12-21,nyc-heat,56b019772c4e,300 block of West 111 Street,2026-12-21,rule,0.886
+2026-12-21,nyc-heat,584e39360a2e,400 block of West 154 Street,2026-12-21,both,0.978
+2026-12-21,nyc-heat,58b223baee9d,1600 block of Unionport Road,2026-12-21,both,0.957
+2026-12-21,nyc-heat,5a9326661021,47-00 block of 41 Street,2026-12-21,both,0.918
+2026-12-21,nyc-heat,5c7674c2d3d0,900 block of Leggett Avenue,2026-12-21,both,0.901
+2026-12-21,nyc-heat,5e94a918d2bf,2400 block of Tiebout Avenue,2026-12-21,both,0.944
+2026-12-21,nyc-heat,5ea066681949,0 block of Elliot Place,2026-12-21,both,0.914
+2026-12-21,nyc-heat,5f3739e042b8,41-00 block of 51 Street,2026-12-21,both,0.954
+2026-12-21,nyc-heat,6ac34608f059,900 block of Sheridan Avenue,2026-12-21,model,0.911
+2026-12-21,nyc-heat,6dd4d7c5301c,1400 block of Park Avenue,2026-12-21,both,0.917
+2026-12-21,nyc-heat,6e3e793e1d88,300 block of West 71 Street,2026-12-21,rule,0.885
+2026-12-21,nyc-heat,71a4aa08b3c9,2700 block of Grand Concourse,2026-12-21,both,0.975
+2026-12-21,nyc-heat,740ec41cdd82,11-00 block of 44 Drive,2026-12-21,rule,0.887
+2026-12-21,nyc-heat,7b1363824398,39-00 block of Greenpoint Avenue,2026-12-21,both,0.910
+2026-12-21,nyc-heat,7cf54f862c64,1400 block of 43 Street,2026-12-21,both,0.953
+2026-12-21,nyc-heat,7f061fd3508a,900 block of Carroll Street,2026-12-21,both,0.947
+2026-12-21,nyc-heat,80a2de159d33,0 block of Greene Avenue,2026-12-21,both,0.950
+2026-12-21,nyc-heat,83cde9ee218d,0 block of West 139 Street,2026-12-21,both,0.950
+2026-12-21,nyc-heat,865b4f95abc6,1600 block of Carroll Street,2026-12-21,both,0.916
+2026-12-21,nyc-heat,86d3dd1078d7,100 block of South 3 Street,2026-12-21,rule,0.890
+2026-12-21,nyc-heat,924147c76686,800 block of East 231 Street,2026-12-21,rule,0.873
+2026-12-21,nyc-heat,9418bd63534d,300 block of West 138 Street,2026-12-21,both,0.942
+2026-12-21,nyc-heat,aa014f921176,200 block of West 111 Street,2026-12-21,both,0.929
+2026-12-21,nyc-heat,afbf41721ebb,200 block of Lake Avenue,2026-12-21,both,0.979
+2026-12-21,nyc-heat,b37f2b004e39,47-00 block of 59 Street,2026-12-21,both,0.972
+2026-12-21,nyc-heat,b444d6b36995,43-00 block of 48 Avenue,2026-12-21,both,0.954
+2026-12-21,nyc-heat,b4a315301719,900 block of East 163 Street,2026-12-21,rule,0.847
+2026-12-21,nyc-heat,b91ea6435b40,2100 block of Linden Street,2026-12-21,both,0.954
+2026-12-21,nyc-heat,bc85e3e17198,2200 block of East Tremont Avenue,2026-12-21,model,0.909
+2026-12-21,nyc-heat,bfc0b5ae7f7d,300 block of East 21 Street,2026-12-21,model,0.910
+2026-12-21,nyc-heat,c4fddddf99ef,147-00 block of 45 Avenue,2026-12-21,both,0.911
+2026-12-21,nyc-heat,cd025f2399dd,1500 block of Plymouth Avenue,2026-12-21,both,0.916
+2026-12-21,nyc-heat,cd4bc066fd21,200 block of West 115 Street,2026-12-21,both,0.946
+2026-12-21,nyc-heat,ce595c36b7ff,600 block of Howard Avenue,2026-12-21,model,0.926
+2026-12-21,nyc-heat,d090b2f47878,300 block of Ocean Parkway,2026-12-21,model,0.907
+2026-12-21,nyc-heat,d8922d54357c,100 block of West 112 Street,2026-12-21,rule,0.859
+2026-12-21,nyc-heat,e731a15b487b,159-00 block of Harlem River Drive,2026-12-21,both,0.911
+2026-12-21,nyc-heat,ebd0fcbece7f,100 block of Martense Street,2026-12-21,both,0.904
+2026-12-21,nyc-heat,ec2067a9a75c,150-00 block of 88 Avenue,2026-12-21,model,0.902
+2026-12-21,nyc-heat,ec9be6f36124,83-00 block of 118 Street,2026-12-21,both,0.919
+2026-12-21,nyc-heat,eedae1da1865,200 block of Trantor Place,2026-12-21,both,0.982
+2026-12-21,nyc-heat,f9f0ba4fc7a3,500 block of Lenox Avenue,2026-12-21,both,0.924
+2026-12-21,nyc-heat,fbe2a1c4d8db,1700 block of Townsend Avenue,2026-12-21,both,0.904
