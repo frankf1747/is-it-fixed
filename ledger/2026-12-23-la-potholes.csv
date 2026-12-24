@@ -1,0 +1,8 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-23,la-potholes,186bb85ced9e,12700 block of Sherman Way,2026-12-23,both,0.176
+2026-12-23,la-potholes,453b149b0aea,12800 block of W Ventura Blvd,2026-12-23,rule,0.040
+2026-12-23,la-potholes,5cf543e9b093,2200 block of W Sunset Blvd,2026-12-23,model,0.075
+2026-12-23,la-potholes,884c5b1eb0b1,1100 block of Rexford Dr,2026-12-23,model,0.078
+2026-12-23,la-potholes,9958940c01d8,900 block of E 42nd St,2026-12-23,rule,0.070
+2026-12-23,la-potholes,a8cae6ee2547,1400 block of N Alvarado St,2026-12-23,both,0.340
+2026-12-23,la-potholes,ed7ea596f913,600 block of S Mccadden Pl,2026-12-23,both,0.175

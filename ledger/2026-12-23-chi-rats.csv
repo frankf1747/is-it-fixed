@@ -1,0 +1,17 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-23,chi-rats,229bf3ab0b0a,6800 block of W 64th St,2026-12-23,rule,0.324
+2026-12-23,chi-rats,32e3bd012def,2500 block of S Sawyer Ave,2026-12-23,rule,0.274
+2026-12-23,chi-rats,3e9a060e3c8c,900 block of W Cullom Ave,2026-12-23,model,0.527
+2026-12-23,chi-rats,5671a953278b,1600 block of N Humboldt Blvd,2026-12-23,both,0.474
+2026-12-23,chi-rats,5b63ae307def,3800 block of N Lakewood Ave,2026-12-23,both,0.815
+2026-12-23,chi-rats,628b410bcdfe,7200 block of N Damen Ave,2026-12-23,both,0.665
+2026-12-23,chi-rats,8081133a5c94,2000 block of N La Crosse Ave,2026-12-23,both,0.781
+2026-12-23,chi-rats,9bf9f18a123a,3000 block of W Ainslie St,2026-12-23,both,0.746
+2026-12-23,chi-rats,a4a1fc7092e8,5200 block of W Waveland Ave,2026-12-23,rule,0.195
+2026-12-23,chi-rats,c0172bdc544c,3900 block of W 86th St,2026-12-23,model,0.409
+2026-12-23,chi-rats,c80807533371,2200 block of S Wood St,2026-12-23,both,0.611
+2026-12-23,chi-rats,e663d41c5218,7500 block of N Seeley Ave,2026-12-23,rule,0.352
+2026-12-23,chi-rats,ef02f01f5145,2800 block of S Archer Ave,2026-12-23,model,0.484
+2026-12-23,chi-rats,f4a59ac88de6,1000 block of W 97th Pl,2026-12-23,both,0.418
+2026-12-23,chi-rats,f7f5fdf39b96,1000 block of W Cullerton St,2026-12-23,both,0.694
+2026-12-23,chi-rats,fffb620b0019,400 block of W 28th Pl,2026-12-23,model,0.484

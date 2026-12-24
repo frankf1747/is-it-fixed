@@ -1,0 +1,66 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-22,nyc-heat,01b4889ab6d0,500 block of Prospect Place,2026-12-22,both,0.927
+2026-12-22,nyc-heat,0708067d9bbb,1700 block of Caton Avenue,2026-12-22,model,0.928
+2026-12-22,nyc-heat,087c716699b8,1000 block of University Avenue,2026-12-22,both,0.920
+2026-12-22,nyc-heat,0991e88417ed,700 block of Gerard Avenue,2026-12-22,both,0.945
+2026-12-22,nyc-heat,0f2c274d5288,7200 block of Shore Road,2026-12-22,both,0.905
+2026-12-22,nyc-heat,104bd40fbcdf,2700 block of Mill Avenue,2026-12-22,both,0.934
+2026-12-22,nyc-heat,105c857541bd,300 block of West 49 Street,2026-12-22,both,0.936
+2026-12-22,nyc-heat,12d617b8d0b8,2100 block of Bolton Street,2026-12-22,both,0.948
+2026-12-22,nyc-heat,12e4ecfc70c1,2100 block of East Tremont Avenue,2026-12-22,both,0.981
+2026-12-22,nyc-heat,145bde30c643,0 block of Saint Nicholas Place,2026-12-22,rule,0.885
+2026-12-22,nyc-heat,1574fa44b8a3,200 block of Rochester Avenue,2026-12-22,both,0.946
+2026-12-22,nyc-heat,180db884171f,3200 block of Parkside Place,2026-12-22,both,0.973
+2026-12-22,nyc-heat,28b0e5e3794e,100 block of West 55 Street,2026-12-22,both,0.921
+2026-12-22,nyc-heat,2b229ae03e82,700 block of St Marks Avenue,2026-12-22,both,0.966
+2026-12-22,nyc-heat,2c05296892ed,100 block of East 128 Street,2026-12-22,both,0.953
+2026-12-22,nyc-heat,2c1064a83f36,0 block of Linden Boulevard,2026-12-22,both,0.916
+2026-12-22,nyc-heat,2d381d8f7c59,0 block of Rockaway Parkway,2026-12-22,both,0.929
+2026-12-22,nyc-heat,300be9bb0b3f,500 block of East 119 Street,2026-12-22,rule,0.881
+2026-12-22,nyc-heat,323d56782721,300 block of Montgomery Street,2026-12-22,model,0.908
+2026-12-22,nyc-heat,32a000bf8c42,600 block of Beck Street,2026-12-22,both,0.919
+2026-12-22,nyc-heat,3483234e2090,200 block of West 51 Street,2026-12-22,rule,0.858
+2026-12-22,nyc-heat,38607a62a716,14-00 block of New Haven Avenue,2026-12-22,both,0.951
+2026-12-22,nyc-heat,388059584589,25-00 block of Steinway Street,2026-12-22,both,0.964
+2026-12-22,nyc-heat,391c4633d0ce,28-00 block of 41 Street,2026-12-22,both,0.939
+2026-12-22,nyc-heat,3f06d19f86c9,1900 block of Walton Avenue,2026-12-22,both,0.943
+2026-12-22,nyc-heat,44d14eafcac1,0 block of Nagle Avenue,2026-12-22,both,0.915
+2026-12-22,nyc-heat,47b7c7923c54,200 block of Jamaica Avenue,2026-12-22,both,0.919
+2026-12-22,nyc-heat,48eb071ec97c,800 block of West 177 Street,2026-12-22,both,0.914
+2026-12-22,nyc-heat,4c7ee26ddc55,2800 block of University Avenue,2026-12-22,both,0.965
+2026-12-22,nyc-heat,4d304fd87616,1300 block of Amsterdam Avenue,2026-12-22,both,0.978
+2026-12-22,nyc-heat,4ec83b4eb34f,300 block of West 49 Street,2026-12-22,both,0.903
+2026-12-22,nyc-heat,53314a693c7b,1600 block of East 22 Street,2026-12-22,both,0.935
+2026-12-22,nyc-heat,55b078e24ca9,2700 block of Grand Concourse,2026-12-22,both,0.932
+2026-12-22,nyc-heat,5b41aab19f1f,4300 block of Kepler Avenue,2026-12-22,rule,0.888
+2026-12-22,nyc-heat,5e0c6e453c36,81-00 block of 134 Street,2026-12-22,both,0.985
+2026-12-22,nyc-heat,714cfee9141a,30-00 block of 34 Street,2026-12-22,both,0.950
+2026-12-22,nyc-heat,71ce3f05609a,200 block of Bonner Place,2026-12-22,model,0.903
+2026-12-22,nyc-heat,780dcd1822d9,1900 block of East Tremont Avenue,2026-12-22,model,0.914
+2026-12-22,nyc-heat,78455741c911,65-00 block of 99 Street,2026-12-22,both,0.952
+2026-12-22,nyc-heat,7c02838a0bb5,1600 block of Williamsbridge Road,2026-12-22,both,0.941
+2026-12-22,nyc-heat,7f977f93cc57,1900 block of Clove Road,2026-12-22,both,0.976
+2026-12-22,nyc-heat,81cb806a12c5,3000 block of Park Avenue,2026-12-22,both,0.909
+2026-12-22,nyc-heat,830f0fa3b082,88-00 block of 168 Street,2026-12-22,both,0.952
+2026-12-22,nyc-heat,86902910650d,100 block of Mount Hope Place,2026-12-22,both,0.912
+2026-12-22,nyc-heat,87473b0c2444,500 block of Audubon Avenue,2026-12-22,both,0.954
+2026-12-22,nyc-heat,89d20895cbd3,2900 block of Briggs Avenue,2026-12-22,model,0.912
+2026-12-22,nyc-heat,913717585e43,112-00 block of 167 Street,2026-12-22,both,0.931
+2026-12-22,nyc-heat,91d20d2c5d5f,1100 block of Lebanon Street,2026-12-22,both,0.908
+2026-12-22,nyc-heat,9a08b54d801b,34-00 block of 76 Street,2026-12-22,both,0.977
+2026-12-22,nyc-heat,9c5e09f069fc,2300 block of Webster Avenue,2026-12-22,model,0.914
+2026-12-22,nyc-heat,a6b7ed340e7b,300 block of Stuyvesant Avenue,2026-12-22,rule,0.874
+2026-12-22,nyc-heat,b1b52513155a,300 block of Edgecombe Avenue,2026-12-22,rule,0.900
+2026-12-22,nyc-heat,b45f63327809,25-00 block of Steinway Street,2026-12-22,both,0.920
+2026-12-22,nyc-heat,b530c6b97b4e,8300 block of Bay Parkway,2026-12-22,both,0.949
+2026-12-22,nyc-heat,c0ac9b6abfd4,1300 block of Ocean Avenue,2026-12-22,both,0.956
+2026-12-22,nyc-heat,c21547f51038,100 block of East 59 Street,2026-12-22,both,0.925
+2026-12-22,nyc-heat,c2b46c19f2c9,800 block of Boynton Avenue,2026-12-22,both,0.933
+2026-12-22,nyc-heat,ce3aea9904d6,600 block of Water Street,2026-12-22,both,0.953
+2026-12-22,nyc-heat,d75a290c361a,300 block of Fort Washington Avenue,2026-12-22,both,0.973
+2026-12-22,nyc-heat,dd809f07a187,500 block of New York Avenue,2026-12-22,both,0.964
+2026-12-22,nyc-heat,df0eb68469c5,37-00 block of 72 Street,2026-12-22,rule,0.877
+2026-12-22,nyc-heat,ec51c1d7588f,200 block of Gates Avenue,2026-12-22,both,0.937
+2026-12-22,nyc-heat,f5dab100aea9,0 block of Seaman Avenue,2026-12-22,model,0.906
+2026-12-22,nyc-heat,f7bfbe03bc5a,800 block of Hart Street,2026-12-22,model,0.909
+2026-12-22,nyc-heat,f84ab90e976e,400 block of West 187 Street,2026-12-22,rule,0.886

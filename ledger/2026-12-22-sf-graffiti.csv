@@ -1,0 +1,27 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-22,sf-graffiti,05aa2cddd1f2,600 block of 4th St,2026-12-22,rule,0.179
+2026-12-22,sf-graffiti,11e6a40a0607,100 block of Carl St,2026-12-22,both,0.320
+2026-12-22,sf-graffiti,19abc28a1a3b,2600 block of Geary Blvd,2026-12-22,model,0.431
+2026-12-22,sf-graffiti,1f358f2d88f7,300 block of Townsend St,2026-12-22,rule,0.166
+2026-12-22,sf-graffiti,21cf9f5be373,900 block of Stanyan St,2026-12-22,both,0.527
+2026-12-22,sf-graffiti,2397645777db,1400 block of Stockton St,2026-12-22,model,0.302
+2026-12-22,sf-graffiti,328c590f2f2d,300 block of Broderick St,2026-12-22,model,0.289
+2026-12-22,sf-graffiti,37b8ba0d0816,Ashbury St & Oak St,2026-12-22,rule,0.124
+2026-12-22,sf-graffiti,42da4a9219e1,22nd St & Kansas St,2026-12-22,model,0.238
+2026-12-22,sf-graffiti,4e4066903e7e,Clarendon Ave & Laguna Honda Blvd,2026-12-22,rule,0.162
+2026-12-22,sf-graffiti,5805e101ba3a,1200 block of Potrero Ave,2026-12-22,both,0.320
+2026-12-22,sf-graffiti,5e069cc64af8,400 block of Castro St,2026-12-22,rule,0.166
+2026-12-22,sf-graffiti,7f23edae81e2,700 block of Jackson St,2026-12-22,rule,0.133
+2026-12-22,sf-graffiti,a111d31e02c7,1900 block of Page St,2026-12-22,model,0.281
+2026-12-22,sf-graffiti,a32abd33a02d,2400 block of Market St,2026-12-22,rule,0.183
+2026-12-22,sf-graffiti,aad5ef832db0,Buchanan St & Linden St,2026-12-22,both,0.312
+2026-12-22,sf-graffiti,bb5c22875175,2400 block of Market St,2026-12-22,rule,0.173
+2026-12-22,sf-graffiti,c0b880ec1499,1900 block of Mission St,2026-12-22,model,0.245
+2026-12-22,sf-graffiti,ccfa933cbf7a,0 block of 30th St,2026-12-22,model,0.254
+2026-12-22,sf-graffiti,d6b7592f4e7c,1000 block of Bay St,2026-12-22,both,0.342
+2026-12-22,sf-graffiti,e3a380c079d0,200 block of Potrero Ave,2026-12-22,model,0.400
+2026-12-22,sf-graffiti,e6bb01427ca4,0 block of Carl St,2026-12-22,model,0.296
+2026-12-22,sf-graffiti,e85684a0eaf2,Cole St & Haight St,2026-12-22,both,0.370
+2026-12-22,sf-graffiti,f2411b1ccc25,300 block of Fillmore St,2026-12-22,rule,0.181
+2026-12-22,sf-graffiti,f410bd4c47f2,500 block of 4th St,2026-12-22,model,0.239
+2026-12-22,sf-graffiti,fd92f182d062,700 block of 3rd St,2026-12-22,rule,0.176

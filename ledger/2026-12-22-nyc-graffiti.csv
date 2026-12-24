@@ -1,0 +1,6 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-22,nyc-graffiti,0ce731e252c5,900 block of Flushing Avenue,2026-12-22,model,0.129
+2026-12-22,nyc-graffiti,23e55e208722,200 block of Roebling Street,2026-12-22,both,0.093
+2026-12-22,nyc-graffiti,b88396fa2496,100 block of Jules Drive,2026-12-22,rule,0.068
+2026-12-22,nyc-graffiti,bb4513219303,8700 block of 17 Avenue,2026-12-22,model,0.117
+2026-12-22,nyc-graffiti,eddda59201ef,800 block of West 181 Street,2026-12-22,rule,0.069

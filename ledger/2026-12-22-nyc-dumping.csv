@@ -1,0 +1,14 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-22,nyc-dumping,13348e85e22a,200 block of Bedford Avenue,2026-12-22,rule,0.135
+2026-12-22,nyc-dumping,266e2513ec67,98-00 block of 211 Street,2026-12-22,both,0.819
+2026-12-22,nyc-dumping,312d8a2eec73,1800 block of Sedgwick Avenue,2026-12-22,model,0.368
+2026-12-22,nyc-dumping,3736aed530fc,700 block of Swinton Avenue,2026-12-22,both,0.379
+2026-12-22,nyc-dumping,6b8dd74e5d90,300 block of 49 Street,2026-12-22,model,0.258
+2026-12-22,nyc-dumping,7b948962ce9b,100 block of Taaffe Place,2026-12-22,rule,0.176
+2026-12-22,nyc-dumping,7f5ed4ceb2f3,42-00 block of Broadway,2026-12-22,rule,0.185
+2026-12-22,nyc-dumping,98e2c3ec3d44,100 block of East Burnside Avenue,2026-12-22,model,0.188
+2026-12-22,nyc-dumping,b47971b13013,100 block of Hope Street,2026-12-22,rule,0.187
+2026-12-22,nyc-dumping,b7cb7eb08739,45-00 block of 43 Avenue,2026-12-22,both,0.326
+2026-12-22,nyc-dumping,b8d00a557541,3300 block of Barker Avenue,2026-12-22,both,0.337
+2026-12-22,nyc-dumping,d4e02103d866,500 block of Wortman Avenue,2026-12-22,both,0.275
+2026-12-22,nyc-dumping,d61edb6d7c3b,300 block of East 83 Street,2026-12-22,model,0.192

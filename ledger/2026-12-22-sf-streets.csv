@@ -1,0 +1,97 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-22,sf-streets,026dacced48e,0 block of Lilac St,2026-12-22,both,0.897
+2026-12-22,sf-streets,078af2261953,800 block of Sutter St,2026-12-22,model,0.903
+2026-12-22,sf-streets,0c0509263afe,500 block of Broadway,2026-12-22,both,0.887
+2026-12-22,sf-streets,0c3330dddf86,1100 block of Market St,2026-12-22,model,0.890
+2026-12-22,sf-streets,0cc6dfe3fbe6,Taber Pl & 3rd St,2026-12-22,both,0.969
+2026-12-22,sf-streets,0d2523c2fb7c,700 block of Ellis St,2026-12-22,model,0.849
+2026-12-22,sf-streets,0ff30cd3a98e,Lincoln Way & Funston Ave,2026-12-22,both,0.880
+2026-12-22,sf-streets,1081b16e1a8e,1300 block of Stockton St,2026-12-22,both,0.967
+2026-12-22,sf-streets,11fa0e2c0e44,800 block of Geary St,2026-12-22,model,0.899
+2026-12-22,sf-streets,1259face82c2,1400 block of Newhall St,2026-12-22,both,0.935
+2026-12-22,sf-streets,148221503d86,Keith St & Oakdale Ave,2026-12-22,rule,0.808
+2026-12-22,sf-streets,154fda21cda8,600 block of Hayes St,2026-12-22,rule,0.722
+2026-12-22,sf-streets,15b95b63912c,Mason St & Pine St,2026-12-22,both,0.938
+2026-12-22,sf-streets,16aa991c06c5,0 block of Bartlett St,2026-12-22,both,0.965
+2026-12-22,sf-streets,17a4b1c84a0e,3100 block of 21st St,2026-12-22,both,0.981
+2026-12-22,sf-streets,1f49fca44ff9,La Salle Ave & Newhall St,2026-12-22,rule,0.651
+2026-12-22,sf-streets,23041cf2aff9,0 block of Bartlett St,2026-12-22,both,0.988
+2026-12-22,sf-streets,25ae70048476,Newcomb Ave & Newhall St,2026-12-22,both,0.866
+2026-12-22,sf-streets,26d91fb1532a,Newhall St & Newcomb Ave,2026-12-22,rule,0.791
+2026-12-22,sf-streets,282614c6bc1e,3000 block of 16th St,2026-12-22,both,0.955
+2026-12-22,sf-streets,2a87a93e7435,0 block of Olive St,2026-12-22,model,0.881
+2026-12-22,sf-streets,2d14604aae3e,Brazil Ave & Paris St,2026-12-22,both,0.940
+2026-12-22,sf-streets,2e8661ba3a32,300 block of San Carlos St,2026-12-22,both,0.887
+2026-12-22,sf-streets,364cc3b3c559,100 block of Helena St,2026-12-22,rule,0.752
+2026-12-22,sf-streets,39050f49d817,Hyde St & Pacific Ave,2026-12-22,both,0.981
+2026-12-22,sf-streets,3bb2e045a279,500 block of Baker St,2026-12-22,both,0.863
+2026-12-22,sf-streets,3e152fd67a7a,24th St & Osage Aly,2026-12-22,both,0.941
+2026-12-22,sf-streets,3eeedb5180bb,100 block of Olive St,2026-12-22,both,0.885
+2026-12-22,sf-streets,41635df3b23f,1100 block of Market St,2026-12-22,model,0.912
+2026-12-22,sf-streets,45f4c8c92b37,1800 block of Folsom St,2026-12-22,rule,0.758
+2026-12-22,sf-streets,47a80535c3e0,100 block of Cedar St,2026-12-22,rule,0.840
+2026-12-22,sf-streets,4b9efb565cb0,1900 block of Mission St,2026-12-22,model,0.853
+2026-12-22,sf-streets,4dc8f9bad16e,Hyde St & Ellis St,2026-12-22,both,0.941
+2026-12-22,sf-streets,5044a31befb9,600 block of Ellis St,2026-12-22,both,0.905
+2026-12-22,sf-streets,5078711a384b,1200 block of Market St,2026-12-22,model,0.874
+2026-12-22,sf-streets,52a021116984,200 block of San Carlos St,2026-12-22,both,0.894
+2026-12-22,sf-streets,53cb96dd82eb,500 block of Ellis St,2026-12-22,both,0.902
+2026-12-22,sf-streets,55687a5d32a9,1700 block of Geneva Ave,2026-12-22,both,0.903
+2026-12-22,sf-streets,57d308354dfb,Geary Blvd & Lyon St,2026-12-22,both,0.862
+2026-12-22,sf-streets,58a6ceddfc23,400 block of Leavenworth St,2026-12-22,both,0.881
+2026-12-22,sf-streets,58d3066fb166,100 block of Eddy St,2026-12-22,both,0.976
+2026-12-22,sf-streets,5cc320a3389b,22nd St & Bartlett St,2026-12-22,both,0.986
+2026-12-22,sf-streets,5e7777b047b7,0 block of Albion St,2026-12-22,both,0.935
+2026-12-22,sf-streets,6237724971df,200 block of Taylor St,2026-12-22,both,0.977
+2026-12-22,sf-streets,652c6bc05c67,3200 block of 23rd St,2026-12-22,both,0.983
+2026-12-22,sf-streets,6647060173b8,4100 block of 18th St,2026-12-22,both,0.935
+2026-12-22,sf-streets,678f7a0dca62,200 block of Graystone Ter,2026-12-22,both,0.891
+2026-12-22,sf-streets,6dcbddb58fed,Elm St & Polk St,2026-12-22,both,0.879
+2026-12-22,sf-streets,76284ab9be63,100 block of Fern St,2026-12-22,both,0.933
+2026-12-22,sf-streets,7abd6b59c620,San Carlos St & 19th St,2026-12-22,both,0.957
+2026-12-22,sf-streets,7d34cfbf0bd2,6th St & Natoma St,2026-12-22,both,0.855
+2026-12-22,sf-streets,816e3dc930c4,500 block of Hyde St,2026-12-22,both,0.963
+2026-12-22,sf-streets,840116fc3f4d,100 block of Hemlock St,2026-12-22,both,0.889
+2026-12-22,sf-streets,84fb75255618,500 block of Jessie St,2026-12-22,both,0.946
+2026-12-22,sf-streets,881c5813130d,700 block of Leavenworth St,2026-12-22,both,0.874
+2026-12-22,sf-streets,8a3a261cac87,3600 block of 16th St,2026-12-22,both,0.975
+2026-12-22,sf-streets,8a8d3a6e4a35,400 block of Gough St,2026-12-22,both,0.985
+2026-12-22,sf-streets,8ae8ca1c34e2,900 block of Market St,2026-12-22,both,0.925
+2026-12-22,sf-streets,8aeb20e34d6b,1100 block of Sutter St,2026-12-22,both,0.974
+2026-12-22,sf-streets,8f9b06711643,0 block of Masonic Ave,2026-12-22,both,0.911
+2026-12-22,sf-streets,92b8f897ebfe,3400 block of 19th St,2026-12-22,both,0.951
+2026-12-22,sf-streets,942c600dd9f9,0 block of Russia Ave,2026-12-22,model,0.853
+2026-12-22,sf-streets,9589b7b7a115,0 block of Tiffany Ave,2026-12-22,both,0.867
+2026-12-22,sf-streets,96084e8d7f3e,0 block of Rondel Pl,2026-12-22,both,0.878
+2026-12-22,sf-streets,9870fc5694d6,100 block of Clara St,2026-12-22,both,0.944
+2026-12-22,sf-streets,9a3cf5f9eea8,Clayton St & Frederick St,2026-12-22,both,0.933
+2026-12-22,sf-streets,a1284f2596e2,1600 block of 15th St,2026-12-22,rule,0.787
+2026-12-22,sf-streets,a221157cd59d,3300 block of 23rd St,2026-12-22,rule,0.835
+2026-12-22,sf-streets,a44d5434f83d,200 block of Larkin St,2026-12-22,both,0.986
+2026-12-22,sf-streets,a9cabafd60e9,0 block of Memory Ln,2026-12-22,both,0.975
+2026-12-22,sf-streets,a9fec5516e78,800 block of Jones St,2026-12-22,both,0.944
+2026-12-22,sf-streets,ab3ccd52b959,1100 block of Sanchez St,2026-12-22,both,0.986
+2026-12-22,sf-streets,ad74eace0acb,700 block of Taylor St,2026-12-22,both,0.909
+2026-12-22,sf-streets,b29c9d11a0a5,200 block of Franklin St,2026-12-22,both,0.970
+2026-12-22,sf-streets,b695fb8405bf,1000 block of Mission St,2026-12-22,both,0.937
+2026-12-22,sf-streets,b7419e47c494,1900 block of Mission St,2026-12-22,model,0.878
+2026-12-22,sf-streets,bdfc7aac6043,1100 block of Mission St,2026-12-22,both,0.845
+2026-12-22,sf-streets,bedf14176d84,400 block of Shotwell St,2026-12-22,both,0.938
+2026-12-22,sf-streets,bfb0772ca420,100 block of Capp St,2026-12-22,both,0.852
+2026-12-22,sf-streets,c0ae93da1a69,0 block of Olive St,2026-12-22,both,0.880
+2026-12-22,sf-streets,c874ac8b293a,1200 block of Mission St,2026-12-22,both,0.947
+2026-12-22,sf-streets,c99a7caf490f,900 block of Market St,2026-12-22,model,0.920
+2026-12-22,sf-streets,cf20946ed186,100 block of Hyde St,2026-12-22,both,0.920
+2026-12-22,sf-streets,d0aaa2a0e5c4,0 block of Hoff St,2026-12-22,both,0.878
+2026-12-22,sf-streets,d4acc27dea50,1400 block of Phelps St,2026-12-22,rule,0.820
+2026-12-22,sf-streets,d81b4b408ff0,1700 block of 15th St,2026-12-22,rule,0.789
+2026-12-22,sf-streets,d90f1d613f35,1100 block of Market St,2026-12-22,both,0.932
+2026-12-22,sf-streets,dcd4bb756d41,2100 block of Market St,2026-12-22,both,0.973
+2026-12-22,sf-streets,ded648ce61e5,100 block of Taylor St,2026-12-22,both,0.923
+2026-12-22,sf-streets,ebc31d01b35a,500 block of Van Ness Ave,2026-12-22,both,0.920
+2026-12-22,sf-streets,f56fb116bb8a,600 block of Mcallister St,2026-12-22,both,0.980
+2026-12-22,sf-streets,f5eeeff06f88,18th St & Diamond St,2026-12-22,both,0.935
+2026-12-22,sf-streets,f94114569379,1600 block of 15th St,2026-12-22,rule,0.789
+2026-12-22,sf-streets,fb50f5f76c79,300 block of San Carlos St,2026-12-22,both,0.964
+2026-12-22,sf-streets,fd6cc7195505,100 block of Austin St,2026-12-22,model,0.912
+2026-12-22,sf-streets,fec11e4aaa7e,3600 block of Mission St,2026-12-22,both,0.961

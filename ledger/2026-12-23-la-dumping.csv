@@ -1,0 +1,167 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-23,la-dumping,01efc828c5f3,300 block of W 17th St,2026-12-23,rule,0.384
+2026-12-23,la-dumping,03b95be9a32a,15200 block of Sherman Way,2026-12-23,rule,0.588
+2026-12-23,la-dumping,0448bf2b43c8,300 block of W 69th St,2026-12-23,both,0.729
+2026-12-23,la-dumping,04728f4262c1,7300 block of Corbin Ave,2026-12-23,both,0.754
+2026-12-23,la-dumping,055ee8ac2114,1200 block of W 7th St,2026-12-23,rule,0.550
+2026-12-23,la-dumping,063dd0188668,14300 block of Addison St,2026-12-23,both,0.839
+2026-12-23,la-dumping,07038dc0429c,7000 block of Avalon Blvd,2026-12-23,both,0.838
+2026-12-23,la-dumping,0a780ef9d882,4700 block of N Willis Ave,2026-12-23,rule,0.551
+2026-12-23,la-dumping,0be12220a2bd,6700 block of Brynhurst Ave,2026-12-23,model,0.696
+2026-12-23,la-dumping,0e056166949e,900 block of Fedora St,2026-12-23,both,0.851
+2026-12-23,la-dumping,0f4b1684d0d8,1500 block of Barry Ave,2026-12-23,both,0.644
+2026-12-23,la-dumping,12467c7b212a,200 block of S Carondelet St,2026-12-23,model,0.680
+2026-12-23,la-dumping,1275e083775a,7300 block of S Broadway,2026-12-23,both,0.655
+2026-12-23,la-dumping,15af59dda913,3400 block of Mclaughlin Ave,2026-12-23,model,0.716
+2026-12-23,la-dumping,15fa88adf074,1100 block of N Kingsley Dr,2026-12-23,model,0.692
+2026-12-23,la-dumping,17a952784f56,17800 block of Saticoy St,2026-12-23,both,0.897
+2026-12-23,la-dumping,19ea7b88ff17,17900 block of W Sherman Way,2026-12-23,both,0.879
+2026-12-23,la-dumping,19f7c9cdf6a9,400 block of Veteran Ave,2026-12-23,rule,0.562
+2026-12-23,la-dumping,1aab5f898a1d,700 block of N Bunker Hill Ave,2026-12-23,rule,0.348
+2026-12-23,la-dumping,1f53ea30e7ac,7600 block of Laurel Canyon Blvd,2026-12-23,both,0.812
+2026-12-23,la-dumping,1f694affefa9,8600 block of Glenoaks Blvd,2026-12-23,both,0.618
+2026-12-23,la-dumping,22a8eb84646e,17900 block of W Sherman Way,2026-12-23,both,0.702
+2026-12-23,la-dumping,235fe1f710df,5200 block of Hollywood Blvd,2026-12-23,model,0.683
+2026-12-23,la-dumping,23c3b19c7560,300 block of S Westlake Ave,2026-12-23,model,0.593
+2026-12-23,la-dumping,241dfe8285eb,900 block of W 22nd St,2026-12-23,both,0.800
+2026-12-23,la-dumping,25f380712902,7100 block of Hayvenhurst Ave,2026-12-23,rule,0.358
+2026-12-23,la-dumping,2769da4ec456,1100 block of S Hoover St,2026-12-23,model,0.721
+2026-12-23,la-dumping,27ff0da17208,400 block of Hartford Ave,2026-12-23,model,0.603
+2026-12-23,la-dumping,28477013febb,200 block of S Carondelet St,2026-12-23,rule,0.479
+2026-12-23,la-dumping,2c7c26dd003a,17000 block of Vanowen St,2026-12-23,both,0.755
+2026-12-23,la-dumping,2d08a67a6278,700 block of S Westmoreland Ave,2026-12-23,both,0.640
+2026-12-23,la-dumping,2e65ccd846d8,11900 block of Walnut Ln,2026-12-23,rule,0.527
+2026-12-23,la-dumping,2fac8329ad24,200 block of S La Fayette Park Pl,2026-12-23,rule,0.545
+2026-12-23,la-dumping,300e96a69c06,7200 block of Jamieson Ave,2026-12-23,both,0.765
+2026-12-23,la-dumping,301d921f24bb,200 block of S Union Ave,2026-12-23,both,0.808
+2026-12-23,la-dumping,328c5e7ebdd7,100 block of N Reno St,2026-12-23,rule,0.410
+2026-12-23,la-dumping,34c2310b1f00,1400 block of Brockton Ave,2026-12-23,both,0.859
+2026-12-23,la-dumping,368122149a39,600 block of E 42nd St,2026-12-23,both,0.604
+2026-12-23,la-dumping,385ba214c06a,2900 block of W 7th St,2026-12-23,rule,0.586
+2026-12-23,la-dumping,38c89ac32f43,1500 block of Barry Ave,2026-12-23,both,0.778
+2026-12-23,la-dumping,395276cc3d36,300 block of W 69th St,2026-12-23,rule,0.569
+2026-12-23,la-dumping,39e8ac9cdfc6,1100 block of S Westmoreland Ave,2026-12-23,rule,0.544
+2026-12-23,la-dumping,3a4cc3caff77,1000 block of E 27th St,2026-12-23,both,0.794
+2026-12-23,la-dumping,3afcbe975f6d,2600 block of W Bellevue Ave,2026-12-23,both,0.652
+2026-12-23,la-dumping,3c2571884109,800 block of E 54th St,2026-12-23,model,0.651
+2026-12-23,la-dumping,3cb3712cc47c,300 block of E 36th St,2026-12-23,rule,0.327
+2026-12-23,la-dumping,3cce72c609ba,4100 block of Arch Dr,2026-12-23,both,0.720
+2026-12-23,la-dumping,3d86b1c570f7,15100 block of Greenleaf St,2026-12-23,rule,0.378
+2026-12-23,la-dumping,3e13c63fc843,17300 block of Cantlay St,2026-12-23,both,0.873
+2026-12-23,la-dumping,3fec51bec5b5,7600 block of Densmore Ave,2026-12-23,both,0.705
+2026-12-23,la-dumping,3fee5282cb43,12800 block of Moorpark St,2026-12-23,both,0.869
+2026-12-23,la-dumping,40651a6b7273,5300 block of Russell Ave,2026-12-23,model,0.784
+2026-12-23,la-dumping,41eefbd7374e,16000 block of Sherman Way,2026-12-23,both,0.724
+2026-12-23,la-dumping,428f4fecb0d4,200 block of E 62nd St,2026-12-23,rule,0.357
+2026-12-23,la-dumping,433be42db29f,7500 block of Haskell Ave,2026-12-23,model,0.634
+2026-12-23,la-dumping,44b62e47865a,14300 block of Chandler Blvd,2026-12-23,both,0.794
+2026-12-23,la-dumping,459e998fd6f4,2500 block of W 3rd St,2026-12-23,model,0.680
+2026-12-23,la-dumping,45b9b705094f,300 block of S Reno St,2026-12-23,both,0.691
+2026-12-23,la-dumping,480ff55eed7d,16800 block of Kingsbury St,2026-12-23,rule,0.574
+2026-12-23,la-dumping,486f5ae27647,10300 block of Lindley Ave,2026-12-23,both,0.843
+2026-12-23,la-dumping,49a3149a769b,13200 block of Oxnard St,2026-12-23,model,0.709
+2026-12-23,la-dumping,4cb3649dce5e,7600 block of Yarmouth Ave,2026-12-23,both,0.728
+2026-12-23,la-dumping,4edef06baa08,4600 block of Vista Del Monte Ave,2026-12-23,both,0.709
+2026-12-23,la-dumping,4f476d26ca98,15800 block of Sherman Way,2026-12-23,both,0.825
+2026-12-23,la-dumping,4fccbca80df7,7400 block of Haskell Ave,2026-12-23,both,0.644
+2026-12-23,la-dumping,50f23707abad,2500 block of W 2nd St,2026-12-23,both,0.910
+2026-12-23,la-dumping,57ce6045a107,100 block of W 50th St,2026-12-23,both,0.754
+2026-12-23,la-dumping,5853e27b81a1,1000 block of E 49th St,2026-12-23,rule,0.579
+2026-12-23,la-dumping,59e90be4b7aa,1700 block of Armacost Ave,2026-12-23,both,0.695
+2026-12-23,la-dumping,5d4fbc2b38fe,400 block of W 21st St,2026-12-23,both,0.773
+2026-12-23,la-dumping,5d705f4a5897,200 block of W Florence Ave,2026-12-23,both,0.694
+2026-12-23,la-dumping,60034a7f1163,17800 block of Sherman Way,2026-12-23,both,0.705
+2026-12-23,la-dumping,62b698e25b98,1000 block of E 10th St,2026-12-23,both,0.833
+2026-12-23,la-dumping,682c320ef406,4300 block of Sepulveda Blvd,2026-12-23,both,0.793
+2026-12-23,la-dumping,6966308e287d,2300 block of Moss Ave,2026-12-23,rule,0.438
+2026-12-23,la-dumping,6ab38950e841,3100 block of N Verdugo Pl,2026-12-23,rule,0.513
+2026-12-23,la-dumping,6d1be7017a0d,4800 block of S Van Ness Ave,2026-12-23,both,0.806
+2026-12-23,la-dumping,6e30083ac7e4,900 block of S Westmoreland Ave,2026-12-23,both,0.744
+2026-12-23,la-dumping,726919b93d64,16900 block of Blackhawk St,2026-12-23,both,0.764
+2026-12-23,la-dumping,76c3c28bf991,200 block of S Kenmore Ave,2026-12-23,model,0.726
+2026-12-23,la-dumping,7714576129f1,7800 block of Topanga Canyon Blvd,2026-12-23,both,0.880
+2026-12-23,la-dumping,782b74e572de,700 block of N Hill Pl,2026-12-23,both,0.737
+2026-12-23,la-dumping,7a928bc52edc,500 block of W 20th St,2026-12-23,rule,0.569
+2026-12-23,la-dumping,7b80054af57f,4100 block of Arch Dr,2026-12-23,both,0.724
+2026-12-23,la-dumping,7c5ef212758a,1700 block of N Mariposa Ave,2026-12-23,both,0.688
+2026-12-23,la-dumping,7e51663f51bf,1800 block of Greenfield Ave,2026-12-23,both,0.737
+2026-12-23,la-dumping,7fa54a3793ac,6900 block of Lennox Ave,2026-12-23,both,0.912
+2026-12-23,la-dumping,824e04aabb61,16300 block of S Ainsworth St,2026-12-23,both,0.772
+2026-12-23,la-dumping,82884b2ef6e1,2300 block of Griffin Ave,2026-12-23,model,0.658
+2026-12-23,la-dumping,82b5658e83cf,7400 block of Haskell Ave,2026-12-23,both,0.722
+2026-12-23,la-dumping,8396b4a68fae,700 block of N La Fayette Park Pl,2026-12-23,both,0.715
+2026-12-23,la-dumping,842f3d3dc6be,900 block of W Kensington Rd,2026-12-23,rule,0.446
+2026-12-23,la-dumping,85338b364eb4,4800 block of S Central Ave,2026-12-23,model,0.641
+2026-12-23,la-dumping,8545965c5089,9800 block of Canby Ave,2026-12-23,both,0.724
+2026-12-23,la-dumping,86a33f4b3513,100 block of S Carondelet St,2026-12-23,both,0.596
+2026-12-23,la-dumping,86f8dfa866da,4100 block of Arch Dr,2026-12-23,both,0.708
+2026-12-23,la-dumping,895e298c4bb6,1300 block of W 5th St,2026-12-23,both,0.594
+2026-12-23,la-dumping,8a2b7ac283e3,300 block of W 47th Pl,2026-12-23,both,0.684
+2026-12-23,la-dumping,8a87b23415cd,8100 block of S Hoover St,2026-12-23,model,0.611
+2026-12-23,la-dumping,8b02d4d7bc78,17900 block of W Sherman Way,2026-12-23,both,0.962
+2026-12-23,la-dumping,8c12d6dc2d9f,12500 block of Van Nuys Blvd,2026-12-23,both,0.730
+2026-12-23,la-dumping,8d438ca18b4c,7000 block of Woodley Ave,2026-12-23,both,0.598
+2026-12-23,la-dumping,8da15a765e37,7800 block of S Avalon Blvd,2026-12-23,both,0.857
+2026-12-23,la-dumping,90e5ec3a8dd7,1000 block of W 25th St,2026-12-23,both,0.771
+2026-12-23,la-dumping,91c1eff93d93,300 block of Witmer St,2026-12-23,model,0.676
+2026-12-23,la-dumping,92a84987ce0c,1300 block of E 48th Pl,2026-12-23,rule,0.275
+2026-12-23,la-dumping,93e51b121057,300 block of Loma Dr,2026-12-23,both,0.876
+2026-12-23,la-dumping,94c0bafdc2c9,8900 block of W Fenwick St,2026-12-23,both,0.889
+2026-12-23,la-dumping,950fb4a61931,17400 block of Vanowen St,2026-12-23,both,0.608
+2026-12-23,la-dumping,9613289c785f,1400 block of Wellesley Ave,2026-12-23,rule,0.570
+2026-12-23,la-dumping,98629ea7acc4,6600 block of Variel Ave,2026-12-23,both,0.927
+2026-12-23,la-dumping,98a69ecf8142,7400 block of Haskell Ave,2026-12-23,both,0.634
+2026-12-23,la-dumping,9d61981d3737,4200 block of Laurel Canyon Blvd,2026-12-23,model,0.616
+2026-12-23,la-dumping,9fb2f77136c7,11100 block of W Vanowen St,2026-12-23,both,0.601
+2026-12-23,la-dumping,a583042a31d9,700 block of Gayley Ave,2026-12-23,both,0.678
+2026-12-23,la-dumping,a5d1f6c2d05f,5000 block of Laurel Canyon Blvd,2026-12-23,both,0.661
+2026-12-23,la-dumping,a7f60f04c26c,300 block of Columbia Ave,2026-12-23,both,0.879
+2026-12-23,la-dumping,addbd4cc8918,5500 block of Cahuenga Blvd,2026-12-23,both,0.708
+2026-12-23,la-dumping,b007727bf600,1400 block of S Lorena St,2026-12-23,rule,0.569
+2026-12-23,la-dumping,b3eb301711b0,11900 block of Kling St,2026-12-23,both,0.817
+2026-12-23,la-dumping,b3fced92efe5,7200 block of Haskell Ave,2026-12-23,both,0.846
+2026-12-23,la-dumping,b4ff609f182f,15900 block of Sherman Way,2026-12-23,both,0.629
+2026-12-23,la-dumping,b526feaac026,1800 block of S Pacific Ave,2026-12-23,both,0.857
+2026-12-23,la-dumping,b76665795432,5200 block of Kester Ave,2026-12-23,both,0.830
+2026-12-23,la-dumping,b7827081dc03,7400 block of Jamieson Ave,2026-12-23,rule,0.533
+2026-12-23,la-dumping,bb2f88159050,6500 block of Avalon Blvd,2026-12-23,both,0.928
+2026-12-23,la-dumping,bc10392eb9b0,17900 block of W Sherman Way,2026-12-23,both,0.856
+2026-12-23,la-dumping,bc8d26f51caf,600 block of E 42nd St,2026-12-23,both,0.679
+2026-12-23,la-dumping,bd9b2f829813,10800 block of Ashton Ave,2026-12-23,both,0.759
+2026-12-23,la-dumping,be14b6ade33d,200 block of N Fremont Ave,2026-12-23,rule,0.517
+2026-12-23,la-dumping,be4e7add9f09,14600 block of Blythe St,2026-12-23,both,0.726
+2026-12-23,la-dumping,c0fb6186dcbc,4200 block of Colfax Ave,2026-12-23,model,0.651
+2026-12-23,la-dumping,c18111281ffd,11000 block of Aqua Vista St,2026-12-23,both,0.846
+2026-12-23,la-dumping,c265df017346,12400 block of Texas Ave,2026-12-23,model,0.655
+2026-12-23,la-dumping,c330deeaf111,5300 block of Fountain Ave,2026-12-23,rule,0.538
+2026-12-23,la-dumping,c9bec6989f41,1200 block of E Adams Blvd,2026-12-23,both,0.664
+2026-12-23,la-dumping,ca52c066f07f,7600 block of Balboa Blvd,2026-12-23,rule,0.552
+2026-12-23,la-dumping,ce244c9c90d2,1100 block of E 20th St,2026-12-23,both,0.718
+2026-12-23,la-dumping,d0e84ca89351,4100 block of Arch Dr,2026-12-23,both,0.846
+2026-12-23,la-dumping,d34a6d0e8ceb,16700 block of Devonshire St,2026-12-23,both,0.651
+2026-12-23,la-dumping,d3f22f9dbe4d,400 block of S Grand View St,2026-12-23,rule,0.461
+2026-12-23,la-dumping,d62342efc391,200 block of N Main St,2026-12-23,both,0.590
+2026-12-23,la-dumping,d66e69595411,16500 block of W Archwood St,2026-12-23,model,0.594
+2026-12-23,la-dumping,d84ede683da0,6800 block of Forbes Ave,2026-12-23,model,0.824
+2026-12-23,la-dumping,d9c71c852f29,200 block of N Burlington Ave,2026-12-23,both,0.593
+2026-12-23,la-dumping,db861cac4035,11800 block of Wicks St,2026-12-23,rule,0.485
+2026-12-23,la-dumping,dc0c174d4316,1400 block of Brockton Ave,2026-12-23,both,0.815
+2026-12-23,la-dumping,ddc0131cf4de,1100 block of Sunvue Pl,2026-12-23,both,0.745
+2026-12-23,la-dumping,e43d5bc87912,300 block of Witmer St,2026-12-23,model,0.621
+2026-12-23,la-dumping,e491c37f4033,9100 block of Sunland Blvd,2026-12-23,model,0.637
+2026-12-23,la-dumping,e5e37848ba4a,7300 block of Haskell Ave,2026-12-23,both,0.893
+2026-12-23,la-dumping,e729d1903875,200 block of S Coronado St,2026-12-23,model,0.726
+2026-12-23,la-dumping,e910d3f2b10e,17900 block of Roscoe Blvd,2026-12-23,both,0.662
+2026-12-23,la-dumping,e9937509e3f9,4300 block of Morgan Ave,2026-12-23,model,0.685
+2026-12-23,la-dumping,ead90c20ba7d,2100 block of S Cabrillo Ave,2026-12-23,rule,0.541
+2026-12-23,la-dumping,ecbb9c657736,3100 block of Geneva St,2026-12-23,model,0.625
+2026-12-23,la-dumping,ed677c297500,1800 block of Holmby Ave,2026-12-23,both,0.736
+2026-12-23,la-dumping,ef5c0c356aac,1000 block of E 54th St,2026-12-23,both,0.621
+2026-12-23,la-dumping,f31a3846e3c6,3200 block of S Barrington Ave,2026-12-23,model,0.623
+2026-12-23,la-dumping,f4b492132345,1600 block of Barry Ave,2026-12-23,both,0.742
+2026-12-23,la-dumping,f52dcf027307,2000 block of W Miramar St,2026-12-23,model,0.723
+2026-12-23,la-dumping,f56accc7c8a1,300 block of N Mariposa Ave,2026-12-23,model,0.636
+2026-12-23,la-dumping,f58a0f145989,4600 block of Coldwater Canyon Ave,2026-12-23,model,0.647
+2026-12-23,la-dumping,f877775a1a1f,15700 block of Vanowen St,2026-12-23,model,0.676
+2026-12-23,la-dumping,fbd4622a8948,15600 block of Cohasset St,2026-12-23,rule,0.558
+2026-12-23,la-dumping,ff0a9b136b82,3000 block of Verdugo Rd,2026-12-23,model,0.691

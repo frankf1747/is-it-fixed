@@ -1,0 +1,10 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-23,chi-dumping,21de74905755,7200 block of S Morgan St,2026-12-23,model,0.070
+2026-12-23,chi-dumping,350e73e21000,5900 block of N Winthrop Ave,2026-12-23,model,0.141
+2026-12-23,chi-dumping,40d7f7f0ef3a,600 block of N Homan Ave,2026-12-23,rule,0.057
+2026-12-23,chi-dumping,62fa41e6bf3f,5500 block of N Kenmore Ave,2026-12-23,both,0.830
+2026-12-23,chi-dumping,ae1d246a61ac,4900 block of W Quincy St,2026-12-23,both,0.184
+2026-12-23,chi-dumping,b0619279e3fa,3000 block of W Madison St,2026-12-23,model,0.123
+2026-12-23,chi-dumping,e1de65e3170d,3000 block of W Polk St,2026-12-23,rule,0.058
+2026-12-23,chi-dumping,ee59f74b6c94,3900 block of W 83rd Pl,2026-12-23,rule,0.057
+2026-12-23,chi-dumping,f77853af97f4,3900 block of W Jackson Blvd,2026-12-23,both,0.115
