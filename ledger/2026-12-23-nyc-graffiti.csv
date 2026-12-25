@@ -1,0 +1,4 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-23,nyc-graffiti,1a0afe3d0435,1700 block of Village Lane,2026-12-23,both,0.252
+2026-12-23,nyc-graffiti,5c80a63bf52b,2000 block of 2 Avenue,2026-12-23,rule,0.067
+2026-12-23,nyc-graffiti,f002a70c8645,100 block of East 28 Street,2026-12-23,model,0.112

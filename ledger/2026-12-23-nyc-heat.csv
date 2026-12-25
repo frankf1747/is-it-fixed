@@ -1,0 +1,65 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-23,nyc-heat,0a1a8f3536cb,3000 block of Valentine Avenue,2026-12-23,model,0.928
+2026-12-23,nyc-heat,0b2ca4de3e1f,45-00 block of Colden Street,2026-12-23,both,0.982
+2026-12-23,nyc-heat,0cd3503d8071,500 block of West 160 Street,2026-12-23,both,0.943
+2026-12-23,nyc-heat,10320cfb1318,100 block of East Mosholu Parkway South,2026-12-23,model,0.930
+2026-12-23,nyc-heat,14a5f2a212a5,38-00 block of Bowne Street,2026-12-23,both,0.928
+2026-12-23,nyc-heat,18235065c191,3000 block of Brighton 5 Street,2026-12-23,both,0.954
+2026-12-23,nyc-heat,18daee8e11a0,1200 block of Stratford Avenue,2026-12-23,both,0.942
+2026-12-23,nyc-heat,19049bea1a07,400 block of Schenectady Avenue,2026-12-23,both,0.944
+2026-12-23,nyc-heat,1d275d2b9d3e,1300 block of Amsterdam Avenue,2026-12-23,both,0.984
+2026-12-23,nyc-heat,21285cceaf51,1900 block of Grand Concourse,2026-12-23,model,0.940
+2026-12-23,nyc-heat,246fd449d3a8,1400 block of Metropolitan Avenue,2026-12-23,both,0.976
+2026-12-23,nyc-heat,258c6366132a,14-00 block of Gateway Boulevard,2026-12-23,both,0.961
+2026-12-23,nyc-heat,26415741da50,500 block of Lincoln Place,2026-12-23,both,0.960
+2026-12-23,nyc-heat,28ebfdb32364,600 block of East 231 Street,2026-12-23,rule,0.910
+2026-12-23,nyc-heat,2e5450e98be0,70-00 block of 66 Street,2026-12-23,both,0.948
+2026-12-23,nyc-heat,31a8ab158e38,43-00 block of Kissena Boulevard,2026-12-23,both,0.979
+2026-12-23,nyc-heat,3c1af3fd9cc3,700 block of Empire Boulevard,2026-12-23,model,0.935
+2026-12-23,nyc-heat,3f1837ce0356,89-00 block of 209 Street,2026-12-23,both,0.933
+2026-12-23,nyc-heat,3f6587ef301f,1800 block of Crotona Avenue,2026-12-23,both,0.976
+2026-12-23,nyc-heat,41e68e24824c,300 block of East 201 Street,2026-12-23,both,0.980
+2026-12-23,nyc-heat,47b4d1a28aa3,4700 block of 12 Avenue,2026-12-23,both,0.931
+2026-12-23,nyc-heat,484744dd44cb,1300 block of St Marks Avenue,2026-12-23,both,0.921
+2026-12-23,nyc-heat,4861c3351aaf,1800 block of Morris Avenue,2026-12-23,both,0.940
+2026-12-23,nyc-heat,4c634cf6ae27,37-00 block of 80 Street,2026-12-23,model,0.921
+2026-12-23,nyc-heat,51f9a50c7682,500 block of Emerald Street,2026-12-23,both,0.992
+2026-12-23,nyc-heat,58918d056735,600 block of West 184 Street,2026-12-23,both,0.990
+2026-12-23,nyc-heat,5e7c72906879,600 block of West 182 Street,2026-12-23,both,0.950
+2026-12-23,nyc-heat,5fab06ce949d,400 block of East 77 Street,2026-12-23,rule,0.892
+2026-12-23,nyc-heat,6444498cada3,72-00 block of 41 Avenue,2026-12-23,both,0.994
+2026-12-23,nyc-heat,64c40ecfc260,1100 block of Nelson Avenue,2026-12-23,both,0.946
+2026-12-23,nyc-heat,6ddbedb6819a,200 block of West 104 Street,2026-12-23,both,0.975
+2026-12-23,nyc-heat,6e7930aef9f1,3500 block of Rochambeau Avenue,2026-12-23,model,0.920
+2026-12-23,nyc-heat,72124ecbcb2a,1600 block of Ocean Parkway,2026-12-23,rule,0.890
+2026-12-23,nyc-heat,722dccb293ed,0 block of Ross Street,2026-12-23,rule,0.880
+2026-12-23,nyc-heat,7585e2d81532,1400 block of Metropolitan Avenue,2026-12-23,both,0.976
+2026-12-23,nyc-heat,7d77fe2e0b65,700 block of Gerard Avenue,2026-12-23,both,0.971
+2026-12-23,nyc-heat,81fa359e5f08,2300 block of Grand Avenue,2026-12-23,both,0.950
+2026-12-23,nyc-heat,88b989d68643,700 block of West End Avenue,2026-12-23,both,0.961
+2026-12-23,nyc-heat,9083aaeb3e4d,300 block of Ocean Avenue,2026-12-23,both,0.955
+2026-12-23,nyc-heat,929e4c225067,100 block of Linden Boulevard,2026-12-23,model,0.927
+2026-12-23,nyc-heat,94f5b9ffd65b,800 block of East 149 Street,2026-12-23,both,0.960
+2026-12-23,nyc-heat,9937ce9dc5ae,400 block of Kingston Avenue,2026-12-23,both,0.954
+2026-12-23,nyc-heat,9a173e2e3e78,900 block of Grand Concourse,2026-12-23,both,0.947
+2026-12-23,nyc-heat,a385f7c4e72b,2000 block of Prospect Avenue,2026-12-23,both,0.964
+2026-12-23,nyc-heat,a3c7a4edfb58,900 block of East 12 Street,2026-12-23,both,0.941
+2026-12-23,nyc-heat,a59e42b2f24b,200 block of East 21 Street,2026-12-23,both,0.948
+2026-12-23,nyc-heat,ab9c85ebe599,0 block of West 137 Street,2026-12-23,rule,0.907
+2026-12-23,nyc-heat,b7f4252b9090,4300 block of Broadway,2026-12-23,both,0.930
+2026-12-23,nyc-heat,bf213c7b6f71,1500 block of Mace Avenue,2026-12-23,both,0.946
+2026-12-23,nyc-heat,c02a0f3556c7,2600 block of Grandconcourse,2026-12-23,rule,0.881
+2026-12-23,nyc-heat,c2c97e893026,144-00 block of 35 Avenue,2026-12-23,rule,0.912
+2026-12-23,nyc-heat,c5a497608742,300 block of West 51 Street,2026-12-23,both,0.944
+2026-12-23,nyc-heat,ce7464425a23,1700 block of Grand Concourse,2026-12-23,both,0.968
+2026-12-23,nyc-heat,d161ed48cbab,700 block of Lincoln Avenue,2026-12-23,both,0.957
+2026-12-23,nyc-heat,d42c6415d1f7,100 block of West 132 Street,2026-12-23,both,0.965
+2026-12-23,nyc-heat,d442bbf07533,700 block of Washington Avenue,2026-12-23,both,0.965
+2026-12-23,nyc-heat,d7b8ea9d23bf,200 block of Sherman Avenue,2026-12-23,both,0.926
+2026-12-23,nyc-heat,d9c0f0852cfb,200 block of West 148 Street,2026-12-23,both,0.948
+2026-12-23,nyc-heat,db89e13d5384,2800 block of Roebling Avenue,2026-12-23,both,0.944
+2026-12-23,nyc-heat,dbe33519f2a8,200 block of Cabrini Boulevard,2026-12-23,both,0.942
+2026-12-23,nyc-heat,de1eda4f9da2,100 block of West 133 Street,2026-12-23,both,0.952
+2026-12-23,nyc-heat,eb065427bbc4,800 block of Saratoga Avenue,2026-12-23,rule,0.874
+2026-12-23,nyc-heat,f10ee12ad716,400 block of West 57 Street,2026-12-23,both,0.923
+2026-12-23,nyc-heat,faa974fbd547,1600 block of Metropolitan Avenue,2026-12-23,model,0.935

@@ -1,0 +1,12 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-23,nyc-dumping,0acea32ce1a0,217-00 block of Hempstead Avenue,2026-12-23,model,0.185
+2026-12-23,nyc-dumping,1c4126e24c37,400 block of 74 Street,2026-12-23,rule,0.127
+2026-12-23,nyc-dumping,2f5f832139d1,100 block of Grand Street,2026-12-23,both,0.183
+2026-12-23,nyc-dumping,3a18a8b1eb4d,3400 block of Bedford Avenue,2026-12-23,both,0.187
+2026-12-23,nyc-dumping,4b38a78de626,300 block of Warren Street,2026-12-23,both,0.189
+2026-12-23,nyc-dumping,736327d953e7,200 block of Street,2026-12-23,both,0.172
+2026-12-23,nyc-dumping,a786c12df2f3,100 block of West 50 Street,2026-12-23,rule,0.134
+2026-12-23,nyc-dumping,aa27ced7526e,1400 block of Flatbush Avenue,2026-12-23,both,0.176
+2026-12-23,nyc-dumping,d0e5b8e70752,5600 block of Fort Hamilton Parkway,2026-12-23,model,0.186
+2026-12-23,nyc-dumping,dbeb73e4b1dd,102-00 block of 87 Avenue,2026-12-23,both,0.277
+2026-12-23,nyc-dumping,fd3a234675c0,117-00 block of Farmers Boulevard,2026-12-23,both,0.465
