@@ -1,0 +1,118 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-24,nyc-heat,00f42c0a731e,1000 block of Ocean Parkway,2026-12-24,both,0.946
+2026-12-24,nyc-heat,02325e1b7acb,1800 block of Dorchester Road,2026-12-24,both,0.991
+2026-12-24,nyc-heat,0300540fbd65,3600 block of Henry Hudson Parkway,2026-12-24,both,0.958
+2026-12-24,nyc-heat,072d964fb517,100 block of Glen Street,2026-12-24,both,0.938
+2026-12-24,nyc-heat,0e36793d2a3e,800 block of Riverside Drive,2026-12-24,both,0.955
+2026-12-24,nyc-heat,1576d356d7c7,100 block of West 133 Street,2026-12-24,both,0.957
+2026-12-24,nyc-heat,15d88218d1e8,300 block of 86 Street,2026-12-24,both,0.973
+2026-12-24,nyc-heat,18f2c3f82ebe,1500 block of Amsterdam Avenue,2026-12-24,model,0.919
+2026-12-24,nyc-heat,1eb0a8bc7eff,500 block of Chauncey Street,2026-12-24,both,0.929
+2026-12-24,nyc-heat,20f0ce5025e5,4700 block of Avenue D,2026-12-24,model,0.933
+2026-12-24,nyc-heat,210de90f30f0,0 block of Metropolitan Oval,2026-12-24,model,0.913
+2026-12-24,nyc-heat,24b01a889734,500 block of Barbey Street,2026-12-24,both,0.916
+2026-12-24,nyc-heat,24f79a8e0118,100 block of Ralph Avenue,2026-12-24,rule,0.890
+2026-12-24,nyc-heat,25cf67d2bd10,700 block of Seagirt Avenue,2026-12-24,both,0.931
+2026-12-24,nyc-heat,27e6187b5d9e,0 block of Marble Hill Avenue,2026-12-24,both,0.961
+2026-12-24,nyc-heat,2889af93950a,200 block of West 146 Street,2026-12-24,rule,0.875
+2026-12-24,nyc-heat,2f7b6e29e478,1700 block of East 8 Street,2026-12-24,both,0.944
+2026-12-24,nyc-heat,31840372fec8,3000 block of Heath Avenue,2026-12-24,model,0.950
+2026-12-24,nyc-heat,365b329a0438,94-00 block of 66 Avenue,2026-12-24,both,0.927
+2026-12-24,nyc-heat,36a305528e2f,148-00 block of 90 Avenue,2026-12-24,both,0.974
+2026-12-24,nyc-heat,39300f34520d,200 block of Linden Street,2026-12-24,both,0.950
+2026-12-24,nyc-heat,397494f6d7ca,0 block of Bay 29 Street,2026-12-24,rule,0.903
+2026-12-24,nyc-heat,3e93f466a78a,300 block of East 105 Street,2026-12-24,both,0.931
+2026-12-24,nyc-heat,3f1ded4b9c9f,600 block of Riverside Drive,2026-12-24,both,0.976
+2026-12-24,nyc-heat,4027a9212f70,0 block of Mount Hope Place,2026-12-24,both,0.943
+2026-12-24,nyc-heat,409cb2404163,3200 block of Seymour Avenue,2026-12-24,rule,0.887
+2026-12-24,nyc-heat,43776aaeedd0,0 block of Barrow Street,2026-12-24,both,0.967
+2026-12-24,nyc-heat,44af9153314f,3800 block of Bronx Boulevard,2026-12-24,both,0.917
+2026-12-24,nyc-heat,4682b83b934c,1200 block of Arnow Avenue,2026-12-24,model,0.909
+2026-12-24,nyc-heat,46e7f06b074e,100 block of Ross Street,2026-12-24,model,0.906
+2026-12-24,nyc-heat,48ca3350b35e,1500 block of Ocean Avenue,2026-12-24,both,0.982
+2026-12-24,nyc-heat,4ab429e6c032,700 block of West 180 Street,2026-12-24,both,0.910
+2026-12-24,nyc-heat,4b03c1ab74dc,1400 block of East Avenue,2026-12-24,both,0.987
+2026-12-24,nyc-heat,500f0deb64d0,0 block of Eagle Street,2026-12-24,both,0.965
+2026-12-24,nyc-heat,5042fe52e7e0,4200 block of Park Avenue,2026-12-24,model,0.914
+2026-12-24,nyc-heat,51cb20236cbb,0 block of Van Cortlandt Avenue East,2026-12-24,both,0.960
+2026-12-24,nyc-heat,553403e423d5,1200 block of Shakespeare Avenue,2026-12-24,both,0.984
+2026-12-24,nyc-heat,562c52e43af4,500 block of West 170 Street,2026-12-24,rule,0.883
+2026-12-24,nyc-heat,56d4bb8b5c8a,34-00 block of 73 Street,2026-12-24,both,0.929
+2026-12-24,nyc-heat,57c9f5a26c3c,0 block of Rutgers Slip,2026-12-24,both,0.957
+2026-12-24,nyc-heat,5809c084bcba,1100 block of Gerard Avenue,2026-12-24,both,0.908
+2026-12-24,nyc-heat,584e39360a2e,400 block of West 154 Street,2026-12-24,both,0.964
+2026-12-24,nyc-heat,59f335c9fb30,1200 block of 5 Avenue,2026-12-24,both,0.913
+2026-12-24,nyc-heat,5b9ac7e169b8,800 block of Gerard Avenue,2026-12-24,both,0.966
+2026-12-24,nyc-heat,5f1c48746582,1800 block of Archer Street,2026-12-24,both,0.935
+2026-12-24,nyc-heat,60555f655582,500 block of West 164 Street,2026-12-24,both,0.924
+2026-12-24,nyc-heat,60cdb241b6f6,500 block of West 186 Street,2026-12-24,both,0.978
+2026-12-24,nyc-heat,6536016363a7,116-00 block of 14 Road,2026-12-24,model,0.931
+2026-12-24,nyc-heat,6c134770ca7c,100 block of Union Street,2026-12-24,both,0.966
+2026-12-24,nyc-heat,6c7ed3f7c97b,1900 block of Andrews Avenue,2026-12-24,rule,0.898
+2026-12-24,nyc-heat,6d5bb0ad3eba,200 block of West 146 Street,2026-12-24,both,0.931
+2026-12-24,nyc-heat,6e4c7f1937c6,2800 block of Foster Avenue,2026-12-24,both,0.917
+2026-12-24,nyc-heat,6e62283d2b1e,3300 block of Broadway,2026-12-24,both,0.983
+2026-12-24,nyc-heat,7245776ee7d5,200 block of East Mosholu Parkway North,2026-12-24,both,0.942
+2026-12-24,nyc-heat,7668eec9a60b,200 block of West 114 Street,2026-12-24,both,0.981
+2026-12-24,nyc-heat,7bd40a511dd0,4000 block of Paulding Avenue,2026-12-24,rule,0.861
+2026-12-24,nyc-heat,7c5b82cffe19,0 block of Arden Street,2026-12-24,both,0.952
+2026-12-24,nyc-heat,7df0f5cffd87,600 block of West 183 Street,2026-12-24,both,0.944
+2026-12-24,nyc-heat,7e7fa4c7cd9e,1600 block of Rockaway Parkway,2026-12-24,both,0.960
+2026-12-24,nyc-heat,7edc6203d9ad,200 block of East 25 Street,2026-12-24,rule,0.884
+2026-12-24,nyc-heat,7fbfd7f883d3,2000 block of Webster Avenue,2026-12-24,both,0.981
+2026-12-24,nyc-heat,85a264ef7ec7,16-00 block of Bell Boulevard,2026-12-24,both,0.968
+2026-12-24,nyc-heat,89c114163d4b,100 block of Erasmus Street,2026-12-24,both,0.948
+2026-12-24,nyc-heat,8b72ca6ad2bb,400 block of West 160 Street,2026-12-24,rule,0.871
+2026-12-24,nyc-heat,8e43e534d86a,0 block of East 21 Street,2026-12-24,both,0.972
+2026-12-24,nyc-heat,8e75a37f637b,500 block of Flatbush Avenue,2026-12-24,both,0.947
+2026-12-24,nyc-heat,90439272f5b4,900 block of Prospect Place,2026-12-24,both,0.971
+2026-12-24,nyc-heat,93032d6dde48,1000 block of Neill Avenue,2026-12-24,both,0.941
+2026-12-24,nyc-heat,952f6d79a868,2300 block of Webster Avenue,2026-12-24,rule,0.905
+2026-12-24,nyc-heat,95c66db95654,200 block of Seaman Avenue,2026-12-24,both,0.944
+2026-12-24,nyc-heat,95f5bfb2a055,0 block of West Tremont Avenue,2026-12-24,both,0.945
+2026-12-24,nyc-heat,9714ae77fb81,500 block of Fulton Street,2026-12-24,both,0.908
+2026-12-24,nyc-heat,9888c5a33944,200 block of East Tremont Avenue,2026-12-24,rule,0.832
+2026-12-24,nyc-heat,99420d293933,1500 block of Metropolitan Avenue,2026-12-24,both,0.966
+2026-12-24,nyc-heat,9adbba8cf096,2900 block of West 27 Street,2026-12-24,both,0.949
+2026-12-24,nyc-heat,9d4d9946c247,0 block of West 135 Street,2026-12-24,model,0.936
+2026-12-24,nyc-heat,9d5f4f4399ad,8000 block of New Utrecht Avenue,2026-12-24,both,0.971
+2026-12-24,nyc-heat,9e144e4a98d9,3100 block of Sedgwick Avenue,2026-12-24,both,0.961
+2026-12-24,nyc-heat,a1a6564d8507,1700 block of Carroll Street,2026-12-24,model,0.923
+2026-12-24,nyc-heat,a23b754f1e2a,100 block of West 118 Street,2026-12-24,both,0.952
+2026-12-24,nyc-heat,a2e9cabcafeb,900 block of Saratoga Avenue,2026-12-24,rule,0.886
+2026-12-24,nyc-heat,a5f0969a2c52,1200 block of Longfellow Avenue,2026-12-24,both,0.946
+2026-12-24,nyc-heat,ad128f294a51,1500 block of Undercliff Avenue,2026-12-24,model,0.912
+2026-12-24,nyc-heat,b36ef2bf5767,500 block of Seminary Row,2026-12-24,both,0.906
+2026-12-24,nyc-heat,b39be1ec39f7,25-00 block of Steinway Street,2026-12-24,model,0.917
+2026-12-24,nyc-heat,b45427e06237,500 block of West 172 Street,2026-12-24,model,0.922
+2026-12-24,nyc-heat,bb0c1880dbf3,200 block of West 141 Street,2026-12-24,both,0.972
+2026-12-24,nyc-heat,bbbfaf49e14d,400 block of Ocean Avenue,2026-12-24,both,0.922
+2026-12-24,nyc-heat,bbfed6c9b2c3,100 block of Beach 19 Street,2026-12-24,model,0.905
+2026-12-24,nyc-heat,bc2ae4b5dd56,2000 block of 8 Avenue,2026-12-24,both,0.955
+2026-12-24,nyc-heat,bcb82f2f181b,800 block of Penfield Street,2026-12-24,both,0.925
+2026-12-24,nyc-heat,c54799332f4f,1200 block of Ocean Parkway,2026-12-24,both,0.938
+2026-12-24,nyc-heat,c700dbb79d9a,200 block of East 149 Street,2026-12-24,both,0.932
+2026-12-24,nyc-heat,ca0c2282edbf,400 block of West 48 Street,2026-12-24,both,0.923
+2026-12-24,nyc-heat,ca179c72a42e,200 block of West 58 Street,2026-12-24,both,0.935
+2026-12-24,nyc-heat,cc34e8ac2665,200 block of West 17 Street,2026-12-24,both,0.942
+2026-12-24,nyc-heat,cd986fd64565,2800 block of Marion Avenue,2026-12-24,model,0.910
+2026-12-24,nyc-heat,cf41bc79a7f7,200 block of Lenox Road,2026-12-24,both,0.946
+2026-12-24,nyc-heat,d0d64d5d7297,8700 block of 21 Avenue,2026-12-24,both,0.951
+2026-12-24,nyc-heat,d1fde1ac77fe,2000 block of Honeywell Avenue,2026-12-24,both,0.921
+2026-12-24,nyc-heat,d545869cc3b3,1000 block of Sterling Place,2026-12-24,both,0.975
+2026-12-24,nyc-heat,d76e30d6f016,1200 block of Evergreen Avenue,2026-12-24,both,0.990
+2026-12-24,nyc-heat,d9a8a7088b39,300 block of Maple Street,2026-12-24,both,0.939
+2026-12-24,nyc-heat,dcadf56f3a28,78-00 block of 35 Avenue,2026-12-24,both,0.976
+2026-12-24,nyc-heat,e0c09d64362c,300 block of West 54 Street,2026-12-24,both,0.967
+2026-12-24,nyc-heat,e566a77125cb,200 block of Linden Boulevard,2026-12-24,both,0.963
+2026-12-24,nyc-heat,e5bba0f1385e,2800 block of Kings Highway,2026-12-24,both,0.966
+2026-12-24,nyc-heat,e5f0faafc9c2,3100 block of Kingsbridge Terrace,2026-12-24,both,0.920
+2026-12-24,nyc-heat,e7250b3fafdf,1100 block of College Avenue,2026-12-24,both,0.945
+2026-12-24,nyc-heat,ea246e7d5d1e,200 block of East 119 Street,2026-12-24,rule,0.894
+2026-12-24,nyc-heat,eb130f4d6cf3,100 block of East 21 Street,2026-12-24,both,0.976
+2026-12-24,nyc-heat,eb8acfeb574d,98-00 block of 57 Avenue,2026-12-24,both,0.933
+2026-12-24,nyc-heat,ecf8a335432f,500 block of West 150 Street,2026-12-24,rule,0.887
+2026-12-24,nyc-heat,eea53760aea7,147-00 block of 72 Road,2026-12-24,both,0.917
+2026-12-24,nyc-heat,f1fc995bb4f8,300 block of St Johns Place,2026-12-24,rule,0.898
+2026-12-24,nyc-heat,f32aba5dabc0,200 block of Lenox Road,2026-12-24,both,0.937
+2026-12-24,nyc-heat,f55de05fae9e,600 block of West 151 Street,2026-12-24,both,0.944

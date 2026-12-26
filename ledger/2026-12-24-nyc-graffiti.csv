@@ -1,0 +1,6 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-24,nyc-graffiti,2af1bae7b8ac,100 block of East 23 Street,2026-12-24,both,0.170
+2026-12-24,nyc-graffiti,60a4501e3871,2800 block of Grand Concourse,2026-12-24,model,0.121
+2026-12-24,nyc-graffiti,62ef3ba597b6,100 block of Lexington Avenue,2026-12-24,model,0.170
+2026-12-24,nyc-graffiti,67c4742bff82,600 block of West 46 Street,2026-12-24,rule,0.064
+2026-12-24,nyc-graffiti,765246837d3f,100 block of East 29 Street,2026-12-24,rule,0.062

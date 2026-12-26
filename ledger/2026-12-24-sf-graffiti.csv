@@ -1,0 +1,11 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-24,sf-graffiti,063db1d01d15,3500 block of 19th St,2026-12-24,model,0.227
+2026-12-24,sf-graffiti,19abc28a1a3b,2600 block of Geary Blvd,2026-12-24,model,0.457
+2026-12-24,sf-graffiti,3d679a985978,1700 block of Post St,2026-12-24,rule,0.165
+2026-12-24,sf-graffiti,47ae67f111d7,1600 block of Polk St,2026-12-24,rule,0.136
+2026-12-24,sf-graffiti,54b2047feb91,100 block of Fillmore St,2026-12-24,both,0.396
+2026-12-24,sf-graffiti,61d70e3828a6,1100 block of Leavenworth St,2026-12-24,both,0.213
+2026-12-24,sf-graffiti,b028e5fe9045,3300 block of 22nd St,2026-12-24,both,0.264
+2026-12-24,sf-graffiti,c978883aded7,3900 block of Market St,2026-12-24,both,0.215
+2026-12-24,sf-graffiti,cfdc72387123,1100 block of Masonic Ave,2026-12-24,both,0.255
+2026-12-24,sf-graffiti,fc1951967d1c,800 block of Mission Bay Dr,2026-12-24,both,0.184
