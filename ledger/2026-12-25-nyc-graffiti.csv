@@ -1,0 +1,6 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-25,nyc-graffiti,299232cf81d5,0 block of New York Avenue,2026-12-25,model,0.076
+2026-12-25,nyc-graffiti,39bf45c184a1,600 block of Grand Avenue,2026-12-25,both,0.134
+2026-12-25,nyc-graffiti,96c369a80855,0 block of Thompson Street,2026-12-25,rule,0.076
+2026-12-25,nyc-graffiti,a090f179e2f0,100 block of East 27 Street,2026-12-25,rule,0.062
+2026-12-25,nyc-graffiti,b91cf13dc78b,300 block of 2 Avenue,2026-12-25,model,0.111

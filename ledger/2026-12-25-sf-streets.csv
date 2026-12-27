@@ -1,0 +1,25 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-25,sf-streets,0a732b25ddc3,0 block of Octavia St,2026-12-25,both,0.963
+2026-12-25,sf-streets,0fee102ea3a6,1000 block of Natoma St,2026-12-25,rule,0.739
+2026-12-25,sf-streets,25ae70048476,Newcomb Ave & Newhall St,2026-12-25,both,0.898
+2026-12-25,sf-streets,2e07358beb05,1400 block of Alabama St,2026-12-25,model,0.884
+2026-12-25,sf-streets,3644bb4c2e70,0 block of Grove St,2026-12-25,both,0.925
+2026-12-25,sf-streets,3b3ebccb207a,200 block of 8th St,2026-12-25,both,0.905
+2026-12-25,sf-streets,3c240b2de87b,0 block of 4th St,2026-12-25,rule,0.740
+2026-12-25,sf-streets,500547108c37,0 block of Hoff St,2026-12-25,both,0.932
+2026-12-25,sf-streets,5212a543ead9,600 block of Hyde St,2026-12-25,both,0.949
+2026-12-25,sf-streets,58681fc58aaa,100 block of Harriet St,2026-12-25,both,0.930
+2026-12-25,sf-streets,619645ae9bc6,3200 block of 17th St,2026-12-25,model,0.854
+2026-12-25,sf-streets,62fb18983346,500 block of Sawyer St,2026-12-25,model,0.881
+2026-12-25,sf-streets,659c62bf4248,Cedar St & Polk St,2026-12-25,both,0.927
+2026-12-25,sf-streets,663e1a263af3,700 block of Eddy St,2026-12-25,both,0.909
+2026-12-25,sf-streets,7fa73e0c0fd6,300 block of Mcallister St,2026-12-25,both,0.973
+2026-12-25,sf-streets,a2561c6feaba,0 block of Brannan St,2026-12-25,rule,0.804
+2026-12-25,sf-streets,a650b43dead5,700 block of Sutter St,2026-12-25,both,0.851
+2026-12-25,sf-streets,bbaca8587096,600 block of Hyde St,2026-12-25,model,0.857
+2026-12-25,sf-streets,c373097898cd,700 block of Hyde St,2026-12-25,model,0.861
+2026-12-25,sf-streets,c3ef0dd12d47,500 block of Beale St,2026-12-25,rule,0.738
+2026-12-25,sf-streets,ca355119d221,0 block of Hoff St,2026-12-25,both,0.899
+2026-12-25,sf-streets,d3126023f5a6,100 block of Larkin St,2026-12-25,both,0.992
+2026-12-25,sf-streets,ee6868634af8,3200 block of 21st St,2026-12-25,both,0.837
+2026-12-25,sf-streets,ffe68d4cc2e4,Brady St & Colton St,2026-12-25,rule,0.718
