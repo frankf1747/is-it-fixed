@@ -1,0 +1,39 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-26,nyc-heat,087ca17e39f9,0 block of 74 Street,2026-12-26,both,0.904
+2026-12-26,nyc-heat,09e9cc653921,700 block of West 170 Street,2026-12-26,both,0.946
+2026-12-26,nyc-heat,0e06458658d7,300 block of East 28 Street,2026-12-26,both,0.911
+2026-12-26,nyc-heat,1d28eda641c8,3800 block of Sedgwick Avenue,2026-12-26,model,0.932
+2026-12-26,nyc-heat,1ec44c22fcce,0 block of West 128 Street,2026-12-26,both,0.960
+2026-12-26,nyc-heat,20e69c0ca3f4,800 block of Morrison Avenue,2026-12-26,both,0.965
+2026-12-26,nyc-heat,24319a50ff4e,23-00 block of 31 Road,2026-12-26,rule,0.862
+2026-12-26,nyc-heat,2fd1e8a5176a,90-00 block of 149 Street,2026-12-26,both,0.947
+2026-12-26,nyc-heat,4689d429b81b,1400 block of Watson Avenue,2026-12-26,rule,0.882
+2026-12-26,nyc-heat,4a516986883c,3600 block of Bedford Avenue,2026-12-26,both,0.931
+2026-12-26,nyc-heat,585ef0a696cb,500 block of West 133 Street,2026-12-26,both,0.937
+2026-12-26,nyc-heat,5e13b8ec68d4,400 block of Sheffield Avenue,2026-12-26,both,0.918
+2026-12-26,nyc-heat,5ea066681949,0 block of Elliot Place,2026-12-26,both,0.911
+2026-12-26,nyc-heat,62d98585b05e,900 block of Westchester Avenue,2026-12-26,both,0.941
+2026-12-26,nyc-heat,64fee50bca91,1900 block of East Tremont Avenue,2026-12-26,both,0.963
+2026-12-26,nyc-heat,707055054c63,2000 block of Hughes Avenue,2026-12-26,both,0.972
+2026-12-26,nyc-heat,786269c00834,400 block of Grand Concourse,2026-12-26,model,0.923
+2026-12-26,nyc-heat,7b92ca763495,400 block of East 17 Street,2026-12-26,both,0.923
+2026-12-26,nyc-heat,824bfa481d30,100 block of Gelston Avenue,2026-12-26,both,0.952
+2026-12-26,nyc-heat,913717585e43,112-00 block of 167 Street,2026-12-26,both,0.927
+2026-12-26,nyc-heat,932651f2c857,2000 block of Anthony Avenue,2026-12-26,both,0.919
+2026-12-26,nyc-heat,9c02df7efa29,92-00 block of 165 Street,2026-12-26,both,0.921
+2026-12-26,nyc-heat,9f6f3776bc49,300 block of East 148 Street,2026-12-26,both,0.926
+2026-12-26,nyc-heat,a05eef7ae748,98-00 block of 67 Avenue,2026-12-26,model,0.902
+2026-12-26,nyc-heat,a15318043592,2000 block of Grand Avenue,2026-12-26,model,0.925
+2026-12-26,nyc-heat,acf3431d46d3,34-00 block of 41 Street,2026-12-26,both,0.967
+2026-12-26,nyc-heat,b3734621194c,43-00 block of 165 Street,2026-12-26,both,0.920
+2026-12-26,nyc-heat,b498e778910e,100 block of Central Avenue,2026-12-26,rule,0.849
+2026-12-26,nyc-heat,b6c318f48097,300 block of East 22 Street,2026-12-26,both,0.903
+2026-12-26,nyc-heat,ba8072a386f0,3100 block of Godwin Terrace,2026-12-26,both,0.945
+2026-12-26,nyc-heat,ba8076e3b323,600 block of Riverside Drive,2026-12-26,rule,0.901
+2026-12-26,nyc-heat,bb6ed4350ec9,147-00 block of 95 Avenue,2026-12-26,both,0.965
+2026-12-26,nyc-heat,d7c368f11ee7,800 block of Victory Boulevard,2026-12-26,both,0.967
+2026-12-26,nyc-heat,d99475c6f6a1,400 block of East 34 Street,2026-12-26,both,0.988
+2026-12-26,nyc-heat,e72d42a800a8,100 block of Brightwater Court,2026-12-26,both,0.977
+2026-12-26,nyc-heat,f50eae9f0861,700 block of Eldert Lane,2026-12-26,both,0.977
+2026-12-26,nyc-heat,f82e28feec9a,1100 block of Glenmore Avenue,2026-12-26,both,0.997
+2026-12-26,nyc-heat,f89a07896083,4400 block of Broadway,2026-12-26,both,0.928
