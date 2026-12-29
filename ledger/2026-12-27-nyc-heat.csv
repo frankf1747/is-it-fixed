@@ -1,0 +1,60 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-27,nyc-heat,031aad9d26fe,123-00 block of 83 Avenue,2026-12-27,model,0.909
+2026-12-27,nyc-heat,067dab33474b,51-00 block of Beach Channel Drive,2026-12-27,both,0.895
+2026-12-27,nyc-heat,0708067d9bbb,1700 block of Caton Avenue,2026-12-27,model,0.901
+2026-12-27,nyc-heat,07c1e75cd620,200 block of Putnam Avenue,2026-12-27,both,0.969
+2026-12-27,nyc-heat,0ea5461e144a,119-00 block of Metropolitan Avenue,2026-12-27,both,0.917
+2026-12-27,nyc-heat,159f43e5777c,100 block of East 77 Street,2026-12-27,model,0.889
+2026-12-27,nyc-heat,178ea58d00cd,500 block of Bristol Street,2026-12-27,both,0.928
+2026-12-27,nyc-heat,1ae11ef13458,98-00 block of Horace Harding Expressway,2026-12-27,both,0.919
+2026-12-27,nyc-heat,2405f7c19a30,22-00 block of Dix Avenue,2026-12-27,both,0.888
+2026-12-27,nyc-heat,2e81059f25e5,142-00 block of Franklin Avenue,2026-12-27,rule,0.870
+2026-12-27,nyc-heat,323d56782721,300 block of Montgomery Street,2026-12-27,model,0.893
+2026-12-27,nyc-heat,33a9562395fc,2800 block of Claflin Avenue,2026-12-27,both,0.951
+2026-12-27,nyc-heat,34134a7aea4d,44-00 block of Colden Street,2026-12-27,both,0.907
+2026-12-27,nyc-heat,36a305528e2f,148-00 block of 90 Avenue,2026-12-27,both,0.964
+2026-12-27,nyc-heat,3add2ba343d8,1000 block of Freeman Street,2026-12-27,rule,0.830
+2026-12-27,nyc-heat,446068286ee8,100 block of East 103 Street,2026-12-27,model,0.897
+2026-12-27,nyc-heat,48ca3350b35e,1500 block of Ocean Avenue,2026-12-27,both,0.963
+2026-12-27,nyc-heat,538cf3171ae3,300 block of East 74 Street,2026-12-27,model,0.889
+2026-12-27,nyc-heat,560258afe560,1000 block of Bryant Avenue,2026-12-27,model,0.888
+2026-12-27,nyc-heat,5f3739e042b8,41-00 block of 51 Street,2026-12-27,both,0.955
+2026-12-27,nyc-heat,609a3939598c,500 block of West 123 Street,2026-12-27,rule,0.880
+2026-12-27,nyc-heat,6a955b7b9ac8,0 block of East 96 Street,2026-12-27,rule,0.853
+2026-12-27,nyc-heat,6dd4d7c5301c,1400 block of Park Avenue,2026-12-27,rule,0.885
+2026-12-27,nyc-heat,6df22e9ba0e2,59-00 block of Queens Boulevard,2026-12-27,both,0.951
+2026-12-27,nyc-heat,7100e27e6cf3,172-00 block of Highland Avenue,2026-12-27,both,0.911
+2026-12-27,nyc-heat,78455741c911,65-00 block of 99 Street,2026-12-27,both,0.942
+2026-12-27,nyc-heat,7c426375ab35,500 block of West 174 Street,2026-12-27,both,0.895
+2026-12-27,nyc-heat,89198d42c59e,500 block of West 159 Street,2026-12-27,rule,0.886
+2026-12-27,nyc-heat,89341e4a1309,2000 block of Webster Avenue,2026-12-27,model,0.889
+2026-12-27,nyc-heat,89a35e475247,1400 block of Townsend Avenue,2026-12-27,both,0.921
+2026-12-27,nyc-heat,996fa6330903,1600 block of Andrews Avenue South,2026-12-27,rule,0.873
+2026-12-27,nyc-heat,9f46a6d3414d,31-00 block of 33 Street,2026-12-27,both,0.932
+2026-12-27,nyc-heat,b10d4e48a717,1600 block of West 2 Street,2026-12-27,both,0.923
+2026-12-27,nyc-heat,b2b9211dec9c,500 block of East 170 Street,2026-12-27,both,0.989
+2026-12-27,nyc-heat,b52c29e6a424,0 block of West 118 Street,2026-12-27,both,0.927
+2026-12-27,nyc-heat,b7e44a142f1e,35-00 block of 84 Street,2026-12-27,model,0.910
+2026-12-27,nyc-heat,be8522313ce2,111-00 block of 76 Drive,2026-12-27,both,0.919
+2026-12-27,nyc-heat,c21547f51038,100 block of East 59 Street,2026-12-27,both,0.898
+2026-12-27,nyc-heat,d23ba982bb13,2900 block of Bainbridge Avenue,2026-12-27,both,0.936
+2026-12-27,nyc-heat,d307a1cbc87d,1000 block of Sherman Avenue,2026-12-27,both,0.909
+2026-12-27,nyc-heat,d4b66317a9b6,3500 block of Perry Avenue,2026-12-27,model,0.898
+2026-12-27,nyc-heat,dd809f07a187,500 block of New York Avenue,2026-12-27,both,0.937
+2026-12-27,nyc-heat,e2d645009c44,1800 block of 85 Street,2026-12-27,both,0.919
+2026-12-27,nyc-heat,e36f6e5c1d71,0 block of West 129 Street,2026-12-27,both,0.905
+2026-12-27,nyc-heat,e3f121dc9920,2200 block of Creston Avenue,2026-12-27,model,0.906
+2026-12-27,nyc-heat,e4d3081a82c9,0 block of Metropolitan Oval,2026-12-27,both,0.980
+2026-12-27,nyc-heat,e7e22e03031e,600 block of East 26 Street,2026-12-27,both,0.933
+2026-12-27,nyc-heat,e7fad5c6aa36,3400 block of Cortelyou Road,2026-12-27,model,0.904
+2026-12-27,nyc-heat,e8ef2be4013c,1700 block of 68 Street,2026-12-27,rule,0.878
+2026-12-27,nyc-heat,ead3148be8a4,500 block of Ovington Avenue,2026-12-27,both,0.954
+2026-12-27,nyc-heat,ebd0fcbece7f,100 block of Martense Street,2026-12-27,both,0.915
+2026-12-27,nyc-heat,ef739446a6c0,1500 block of Boone Avenue,2026-12-27,both,0.924
+2026-12-27,nyc-heat,f17c895a0e23,2400 block of Davidson Avenue,2026-12-27,both,0.924
+2026-12-27,nyc-heat,f188bc802b3c,25-00 block of 38 Street,2026-12-27,rule,0.841
+2026-12-27,nyc-heat,f69d4a3684c3,800 block of Saint Johns Place,2026-12-27,rule,0.853
+2026-12-27,nyc-heat,f6b6423fd99e,0 block of Wadsworth Terrace,2026-12-27,both,0.913
+2026-12-27,nyc-heat,f84ab90e976e,400 block of West 187 Street,2026-12-27,rule,0.847
+2026-12-27,nyc-heat,fcc9cc116a5a,0 block of Richman Plaza,2026-12-27,both,0.929
+2026-12-27,nyc-heat,ffedb7197c45,1900 block of 1 Avenue,2026-12-27,rule,0.854
