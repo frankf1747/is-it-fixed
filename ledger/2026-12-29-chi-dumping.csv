@@ -1,0 +1,7 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-29,chi-dumping,0049208dd327,5200 block of W Ainslie St,2026-12-29,rule,0.064
+2026-12-29,chi-dumping,4917fc3092b4,400 block of W 27th St,2026-12-29,both,0.148
+2026-12-29,chi-dumping,6dd3f2eb612f,10800 block of S Eggleston Ave,2026-12-29,both,0.163
+2026-12-29,chi-dumping,7e2cf3165388,1100 block of S Independence Blvd,2026-12-29,model,0.171
+2026-12-29,chi-dumping,a4794c9f91e3,8600 block of S Wabash Ave,2026-12-29,rule,0.054
+2026-12-29,chi-dumping,c43707c7e8de,1500 block of S Millard Ave,2026-12-29,model,0.234

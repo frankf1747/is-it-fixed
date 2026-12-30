@@ -1,0 +1,72 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-28,nyc-heat,00f490d9c838,500 block of East 189 Street,2026-12-28,rule,0.845
+2026-12-28,nyc-heat,0202d2a04f88,200 block of Buffalo Avenue,2026-12-28,rule,0.876
+2026-12-28,nyc-heat,0f2c274d5288,7200 block of Shore Road,2026-12-28,both,0.897
+2026-12-28,nyc-heat,132a7e9d62e9,1400 block of Amsterdam Avenue,2026-12-28,model,0.888
+2026-12-28,nyc-heat,20f0ce5025e5,4700 block of Avenue D,2026-12-28,model,0.911
+2026-12-28,nyc-heat,293e5e1957a0,137-00 block of 45 Avenue,2026-12-28,both,0.949
+2026-12-28,nyc-heat,293ebf13c149,1600 block of Avenue T,2026-12-28,model,0.897
+2026-12-28,nyc-heat,2b229ae03e82,700 block of St Marks Avenue,2026-12-28,both,0.945
+2026-12-28,nyc-heat,37b0cf3a8870,500 block of Main Street,2026-12-28,model,0.879
+2026-12-28,nyc-heat,41e68e24824c,300 block of East 201 Street,2026-12-28,both,0.960
+2026-12-28,nyc-heat,4200f3a97c53,1300 block of Fulton Street,2026-12-28,model,0.901
+2026-12-28,nyc-heat,48dab20d8a97,500 block of West 190 Street,2026-12-28,both,0.891
+2026-12-28,nyc-heat,4b5eec5ea699,200 block of Cabrini Boulevard,2026-12-28,both,0.902
+2026-12-28,nyc-heat,4bb9c8a13c81,1700 block of University Avenue,2026-12-28,both,0.973
+2026-12-28,nyc-heat,5416963ff5c9,150-00 block of 88 Avenue,2026-12-28,both,0.974
+2026-12-28,nyc-heat,56693cca6ce2,1800 block of East 13 Street,2026-12-28,both,0.917
+2026-12-28,nyc-heat,5e4cac2fad3b,100 block of West Kingsbridge Road,2026-12-28,both,0.955
+2026-12-28,nyc-heat,5e9e40e2752d,103-00 block of 68 Drive,2026-12-28,both,0.970
+2026-12-28,nyc-heat,5f15931b7bc3,42-00 block of Ketcham Street,2026-12-28,both,0.949
+2026-12-28,nyc-heat,5f3bf44fc48a,100 block of Jefferson Avenue,2026-12-28,model,0.905
+2026-12-28,nyc-heat,6444498cada3,72-00 block of 41 Avenue,2026-12-28,both,0.991
+2026-12-28,nyc-heat,64ace8b0e790,147-00 block of Archer Avenue,2026-12-28,both,0.984
+2026-12-28,nyc-heat,65e37b36fe15,1600 block of East 13 Street,2026-12-28,both,0.971
+2026-12-28,nyc-heat,666d32371a35,149-00 block of Hookcreek Boulevard,2026-12-28,rule,0.862
+2026-12-28,nyc-heat,67857d7741b3,500 block of West 122 Street,2026-12-28,rule,0.876
+2026-12-28,nyc-heat,6ddbedb6819a,200 block of West 104 Street,2026-12-28,both,0.960
+2026-12-28,nyc-heat,6e62283d2b1e,3300 block of Broadway,2026-12-28,both,0.973
+2026-12-28,nyc-heat,74696a1a5a10,6900 block of Ridge Boulevard,2026-12-28,both,0.972
+2026-12-28,nyc-heat,750c6f12cfae,105-00 block of 62 Road,2026-12-28,both,0.907
+2026-12-28,nyc-heat,79815efc65ad,0 block of Pinehurst Avenue,2026-12-28,both,0.906
+2026-12-28,nyc-heat,7c5b82cffe19,0 block of Arden Street,2026-12-28,both,0.959
+2026-12-28,nyc-heat,8e43e534d86a,0 block of East 21 Street,2026-12-28,both,0.942
+2026-12-28,nyc-heat,8f4748b20ac1,84-00 block of 153 Avenue,2026-12-28,both,0.951
+2026-12-28,nyc-heat,90439272f5b4,900 block of Prospect Place,2026-12-28,both,0.971
+2026-12-28,nyc-heat,912384425e92,0 block of Bay 19 Street,2026-12-28,rule,0.876
+2026-12-28,nyc-heat,92465b67006b,8500 block of Avenue N,2026-12-28,both,0.921
+2026-12-28,nyc-heat,93d071e78f6b,89-00 block of 34 Avenue,2026-12-28,both,0.930
+2026-12-28,nyc-heat,9481a70057fb,100 block of West 168 Street,2026-12-28,rule,0.849
+2026-12-28,nyc-heat,94e04822346e,1900 block of East Tremont Avenue,2026-12-28,both,0.941
+2026-12-28,nyc-heat,95e8c891e558,2000 block of Grand Concourse,2026-12-28,both,0.895
+2026-12-28,nyc-heat,96ed2ce5b899,3300 block of Webster Avenue,2026-12-28,model,0.909
+2026-12-28,nyc-heat,99420d293933,1500 block of Metropolitan Avenue,2026-12-28,both,0.951
+2026-12-28,nyc-heat,9adbba8cf096,2900 block of West 27 Street,2026-12-28,both,0.920
+2026-12-28,nyc-heat,9e33c8141ed8,1000 block of Avenue St John,2026-12-28,rule,0.871
+2026-12-28,nyc-heat,a18fc8ca234d,0 block of Baxter Street,2026-12-28,both,0.932
+2026-12-28,nyc-heat,a3c7a4edfb58,900 block of East 12 Street,2026-12-28,both,0.899
+2026-12-28,nyc-heat,a4769a2c723b,2400 block of Morris Avenue,2026-12-28,both,0.949
+2026-12-28,nyc-heat,a7fbfb5af690,6100 block of Broadway,2026-12-28,both,0.921
+2026-12-28,nyc-heat,af010f819730,0 block of East 35 Street,2026-12-28,rule,0.876
+2026-12-28,nyc-heat,b2b20538e695,2200 block of 5 Avenue,2026-12-28,rule,0.866
+2026-12-28,nyc-heat,b3ebee0df55d,1000 block of Atlantic Avenue,2026-12-28,both,0.937
+2026-12-28,nyc-heat,b5fb788bb7a1,94-00 block of 66 Avenue,2026-12-28,both,0.926
+2026-12-28,nyc-heat,bad6c87d92d6,200 block of East 56 Street,2026-12-28,both,0.919
+2026-12-28,nyc-heat,bb322c2cbaea,1600 block of Canarsie Road,2026-12-28,model,0.878
+2026-12-28,nyc-heat,bb731e9c3cdf,2000 block of Surf Avenue,2026-12-28,both,0.983
+2026-12-28,nyc-heat,c54799332f4f,1200 block of Ocean Parkway,2026-12-28,both,0.922
+2026-12-28,nyc-heat,c6a70356d7f3,56-00 block of 94 Street,2026-12-28,model,0.883
+2026-12-28,nyc-heat,c6fa8543cd18,2500 block of Briggs Avenue,2026-12-28,rule,0.859
+2026-12-28,nyc-heat,cecba8070c60,41-00 block of 42 Street,2026-12-28,both,0.912
+2026-12-28,nyc-heat,d38728af9e5a,32-00 block of 37 Street,2026-12-28,model,0.901
+2026-12-28,nyc-heat,d442bbf07533,700 block of Washington Avenue,2026-12-28,both,0.963
+2026-12-28,nyc-heat,d50b1359133c,200 block of West 147 Street,2026-12-28,both,0.901
+2026-12-28,nyc-heat,d663dba8763e,61-00 block of Woodbine Street,2026-12-28,rule,0.828
+2026-12-28,nyc-heat,dcadf56f3a28,78-00 block of 35 Avenue,2026-12-28,both,0.964
+2026-12-28,nyc-heat,e32fc1f64d0c,2200 block of Westchester Avenue,2026-12-28,both,0.889
+2026-12-28,nyc-heat,e3f9a9accce4,500 block of West 212 Street,2026-12-28,both,0.939
+2026-12-28,nyc-heat,e566a77125cb,200 block of Linden Boulevard,2026-12-28,both,0.961
+2026-12-28,nyc-heat,f26359ab9ce6,600 block of West 161 Street,2026-12-28,rule,0.836
+2026-12-28,nyc-heat,faa974fbd547,1600 block of Metropolitan Avenue,2026-12-28,model,0.893
+2026-12-28,nyc-heat,fb0af2bf8465,109-00 block of Merrick Boulevard,2026-12-28,model,0.895
+2026-12-28,nyc-heat,fbf3795d0463,700 block of Fairmount Place,2026-12-28,both,0.884

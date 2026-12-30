@@ -1,0 +1,69 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-28,sf-streets,06d0b5cb2115,100 block of Guerrero St,2026-12-28,both,0.931
+2026-12-28,sf-streets,10cc74e25d32,0 block of Hemlock St,2026-12-28,both,0.878
+2026-12-28,sf-streets,143f3cb15ad6,Hyde St & Bush St,2026-12-28,both,0.856
+2026-12-28,sf-streets,17a4b1c84a0e,3100 block of 21st St,2026-12-28,both,0.979
+2026-12-28,sf-streets,18611743d82f,100 block of Caledonia St,2026-12-28,model,0.935
+2026-12-28,sf-streets,1fdcbc645bfa,Visitacion Ave & Britton St,2026-12-28,both,0.897
+2026-12-28,sf-streets,2559bb5a831c,500 block of Hyde St,2026-12-28,both,0.956
+2026-12-28,sf-streets,2a1f56ad82b9,800 block of Mission St,2026-12-28,rule,0.782
+2026-12-28,sf-streets,2c68315ce018,2300 block of Market St,2026-12-28,both,0.981
+2026-12-28,sf-streets,2d3a4b6412b6,100 block of San Carlos St,2026-12-28,both,0.948
+2026-12-28,sf-streets,2e8661ba3a32,300 block of San Carlos St,2026-12-28,both,0.912
+2026-12-28,sf-streets,37684ef49e98,200 block of Lexington St,2026-12-28,both,0.983
+2026-12-28,sf-streets,3983e63786f8,800 block of Clayton St,2026-12-28,rule,0.825
+2026-12-28,sf-streets,3ad564614f9e,1600 block of Cesar Chavez St,2026-12-28,rule,0.545
+2026-12-28,sf-streets,3f415f42db40,1300 block of Vermont St,2026-12-28,model,0.863
+2026-12-28,sf-streets,4f2c794388c6,100 block of 6th St,2026-12-28,both,0.928
+2026-12-28,sf-streets,52a021116984,200 block of San Carlos St,2026-12-28,both,0.897
+2026-12-28,sf-streets,55687a5d32a9,1700 block of Geneva Ave,2026-12-28,both,0.908
+2026-12-28,sf-streets,58d3066fb166,100 block of Eddy St,2026-12-28,both,0.977
+2026-12-28,sf-streets,5b22814bd3a7,100 block of Austin St,2026-12-28,model,0.856
+2026-12-28,sf-streets,5e7bcaf73fef,100 block of Bartlett St,2026-12-28,rule,0.811
+2026-12-28,sf-streets,63eb26744640,500 block of Hyde St,2026-12-28,model,0.866
+2026-12-28,sf-streets,6426a4674b80,500 block of Hyde St,2026-12-28,both,0.889
+2026-12-28,sf-streets,654a1717f497,600 block of Ofarrell St,2026-12-28,both,0.979
+2026-12-28,sf-streets,659c62bf4248,Cedar St & Polk St,2026-12-28,both,0.960
+2026-12-28,sf-streets,67f8eaf0e4aa,300 block of Turk St,2026-12-28,both,0.887
+2026-12-28,sf-streets,6cbe805e605c,300 block of Lexington St,2026-12-28,both,0.951
+2026-12-28,sf-streets,73a62f4f1162,800 block of Geary St,2026-12-28,both,0.925
+2026-12-28,sf-streets,74af7b3b080c,100 block of Otis St,2026-12-28,rule,0.785
+2026-12-28,sf-streets,75b7f54ffb09,2000 block of Mission St,2026-12-28,rule,0.742
+2026-12-28,sf-streets,7abd6b59c620,San Carlos St & 19th St,2026-12-28,both,0.949
+2026-12-28,sf-streets,7c57e2c91f31,500 block of Polk St,2026-12-28,both,0.927
+2026-12-28,sf-streets,859963c37b4c,300 block of Turk St,2026-12-28,both,0.865
+2026-12-28,sf-streets,8a3a261cac87,3600 block of 16th St,2026-12-28,both,0.968
+2026-12-28,sf-streets,8b387016be71,1600 block of California St,2026-12-28,model,0.866
+2026-12-28,sf-streets,8d8283982dce,100 block of Hyde St,2026-12-28,both,0.890
+2026-12-28,sf-streets,9135d37d99ad,500 block of Castro St,2026-12-28,both,0.985
+2026-12-28,sf-streets,91cb5fc47066,1600 block of 15th St,2026-12-28,both,0.923
+2026-12-28,sf-streets,9b6e689ca83f,300 block of Turk St,2026-12-28,both,0.906
+2026-12-28,sf-streets,9bde10b519f8,100 block of Polk St,2026-12-28,both,0.855
+2026-12-28,sf-streets,a7cffe3c56ba,0 block of Fern St,2026-12-28,both,0.886
+2026-12-28,sf-streets,a9cabafd60e9,0 block of Memory Ln,2026-12-28,both,0.975
+2026-12-28,sf-streets,ab3ccd52b959,1100 block of Sanchez St,2026-12-28,both,0.985
+2026-12-28,sf-streets,b4a794300aa7,200 block of Lexington St,2026-12-28,model,0.909
+2026-12-28,sf-streets,bb411514ee3e,500 block of Ellis St,2026-12-28,rule,0.835
+2026-12-28,sf-streets,bbab6f5ac320,600 block of Laguna St,2026-12-28,both,0.854
+2026-12-28,sf-streets,bccfcef33a6d,300 block of Ellis St,2026-12-28,both,0.929
+2026-12-28,sf-streets,c257c26eeede,0 block of Ervine St,2026-12-28,rule,0.687
+2026-12-28,sf-streets,c51c5bdb117e,Silver Ave & Dartmouth St,2026-12-28,model,0.864
+2026-12-28,sf-streets,c5c330d518fb,900 block of Market St,2026-12-28,model,0.892
+2026-12-28,sf-streets,c6759fc4e97d,500 block of Larkin St,2026-12-28,model,0.861
+2026-12-28,sf-streets,c7d27c378043,100 block of 7th St,2026-12-28,both,0.935
+2026-12-28,sf-streets,d0473771bbcb,300 block of Turk St,2026-12-28,model,0.870
+2026-12-28,sf-streets,d1d36623aaa6,500 block of Valencia St,2026-12-28,both,0.898
+2026-12-28,sf-streets,d3126023f5a6,100 block of Larkin St,2026-12-28,both,0.990
+2026-12-28,sf-streets,d96fe297c040,1200 block of Bush St,2026-12-28,both,0.972
+2026-12-28,sf-streets,dcce4f4319e1,500 block of Ofarrell St,2026-12-28,both,0.930
+2026-12-28,sf-streets,e5e0902ab40a,300 block of Ellis St,2026-12-28,both,0.987
+2026-12-28,sf-streets,eb61c0270afb,400 block of Castro St,2026-12-28,model,0.923
+2026-12-28,sf-streets,ed99c21eb09f,3900 block of 17th St,2026-12-28,both,0.880
+2026-12-28,sf-streets,ef0faea80067,3500 block of 26th St,2026-12-28,rule,0.789
+2026-12-28,sf-streets,f03dceed7fc3,3100 block of 25th St,2026-12-28,rule,0.803
+2026-12-28,sf-streets,f39d17f0ef7e,500 block of Visitacion Ave,2026-12-28,model,0.868
+2026-12-28,sf-streets,f50ff826ae12,400 block of Jones St,2026-12-28,both,0.952
+2026-12-28,sf-streets,f6ef817390df,3200 block of 18th St,2026-12-28,rule,0.769
+2026-12-28,sf-streets,fb50f5f76c79,300 block of San Carlos St,2026-12-28,both,0.954
+2026-12-28,sf-streets,fec11e4aaa7e,3600 block of Mission St,2026-12-28,both,0.971
+2026-12-28,sf-streets,feec64593c24,Laguna St & Linden St,2026-12-28,rule,0.816
