@@ -17,6 +17,7 @@ class City:
     lng_f: str
     note_f: str
     zip_f: str | None = None
+    by_month: bool = False  # too slow to answer for the whole window at once
 
 
 @dataclass(frozen=True)
@@ -37,7 +38,7 @@ CITIES = {
              "resolution_description", "incident_zip"),
         City("la", "Los Angeles", "data.lacity.org", (), "casenumber",
              "createddate", "closeddate", "locator_gis_returned_address",
-             "geolocation__latitude__s", "geolocation__longitude__s", "resolution_code__c"),
+             "geolocation__latitude__s", "geolocation__longitude__s", "resolution_code__c", by_month=True),
         City("chi", "Chicago", "data.cityofchicago.org", ("v6vf-nfxy",), "sr_number",
              "created_date", "closed_date", "street_address", "latitude", "longitude", "status"),
         City("sf", "San Francisco", "data.sf.gov", ("vw6y-z8j6",), "service_request_id",

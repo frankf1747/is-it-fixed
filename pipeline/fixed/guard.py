@@ -9,7 +9,7 @@ from statistics import median
 from .clean import Report
 
 MAX_AGE_DAYS = 4
-DROP = 0.3  # Chicago graffiti fell to 37% of usual in Thanksgiving week, a renamed category to almost nothing
+DROP = 0.3  # of the quietest of the last four weeks. Chicago graffiti fell to 37% of usual in Thanksgiving week, a renamed category to almost nothing
 UNKNOWN = 0.5  # share of familiar addresses, against the usual
 MIN_FAMILIAR = 40  # familiar addresses a week should have before their absence means something
 WEEKS = 4
@@ -58,8 +58,8 @@ def check(reports: list[Report], as_of: date, today: date) -> str | None:
     counts = Counter({day: len(places) for day, places in by_day.items()})
     weeks = [_week(as_of, ago) for ago in range(WEEKS + 1)]
     volume = [sum(n for day, n in counts.items() if first <= day <= last) for first, last in weeks]
-    usual = median(volume[1:])
-    if usual >= MIN_USUAL and volume[0] < DROP * usual:
+    # Against the quietest recent week: a holiday after a busy month is a big drop, a renamed category is nearly nothing.
+    if median(volume[1:]) >= MIN_USUAL and volume[0] < DROP * min(volume[1:]):
         return "Reports dropped suddenly"
     known = [_known_share(by_day, first, last) for first, last in weeks]
     past = [share for share in known[1:] if share is not None]

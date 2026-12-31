@@ -58,3 +58,14 @@ def test_a_problem_that_rarely_repeats_is_not_judged_on_its_addresses():
 
 def test_a_thanksgiving_week_does_not_pause():
     assert check(reports(20, 60, 7) + reports(8, 6, 0), AS_OF, AS_OF) is None
+
+
+def test_a_holiday_week_after_a_busy_month_does_not_pause():
+    """New York potholes, December 28, 2026: 50 mapped reports, after weeks of 89, 218, 291 and 176."""
+    weeks = reports(13, 34, 28) + reports(31, 27, 21) + reports(41, 20, 14) + reports(25, 13, 7) + reports(7, 6, 0)
+    assert check(weeks, AS_OF, AS_OF) is None
+
+
+def test_a_renamed_category_pauses_even_after_a_quiet_week():
+    weeks = reports(41, 34, 14) + reports(13, 13, 7) + reports(3, 6, 0)
+    assert check(weeks, AS_OF, AS_OF) == "Reports dropped suddenly"

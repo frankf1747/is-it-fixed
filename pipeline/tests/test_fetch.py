@@ -1,6 +1,9 @@
+import json
+import re
 import urllib.error
+import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, timedelta
 from http.client import IncompleteRead
 
 import pytest
@@ -135,3 +138,84 @@ def test_a_connection_that_keeps_dropping_gives_up(monkeypatch, error):
     with pytest.raises(type(error)):
         fetch.get_json("https://example.test/a.json")
     assert len(tries) == fetch.TRIES
+
+
+def cases(first, last, closed_after=20):
+    """One case a day, each closed `closed_after` days later."""
+    days = [first + timedelta(days=n) for n in range((last - first).days + 1)]
+    return [{"id": str(d), "opened": f"{d}T09:30:00.000", "closed": f"{d + timedelta(days=closed_after)}T10:00:00.000"} for d in days]
+
+
+def answers(rows, asked, stall=()):
+    """A stand-in for Los Angeles: applies the date limits in the request, and can stall on chosen requests."""
+
+    def urlopen(request, timeout):
+        q = urllib.parse.parse_qs(urllib.parse.urlsplit(request.full_url).query)["$query"][0]
+        asked.append(q)
+        if len(asked) in stall:
+            raise TimeoutError("The read operation timed out")
+        after = re.findall(r"(createddate|closeddate)>='([\d-]+)'", q)
+        before = re.findall(r"createddate<'([\d-]+)'", q)
+        name = {"createddate": "opened", "closeddate": "closed"}
+        keep = []
+        for r in rows:
+            limits = [r[name[f]] >= d for f, d in after]
+            if " or " in q:  # (opened since or closed since), after any other limits
+                limits = [all(limits[:-2]), any(limits[-2:])]
+            if all(limits) and all(r["opened"] < d for d in before):
+                keep.append(r)
+        return Answer(keep)
+
+    return urlopen
+
+
+class Answer:
+    def __init__(self, rows):
+        self.rows = rows
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        return False
+
+    def read(self):
+        return json.dumps(self.rows).encode()
+
+
+SINCE, TODAY = date(2026, 6, 24), date(2026, 12, 21)
+
+
+def la(monkeypatch, rows, stall=()):
+    asked = []
+    monkeypatch.setattr(fetch, "fetch_la_catalog", lambda: CATALOG)
+    monkeypatch.setattr(fetch.time, "sleep", lambda _: None)
+    monkeypatch.setattr(fetch.urllib.request, "urlopen", answers(rows, asked, stall))
+    return fetch_series(series("la-dumping"), SINCE, TODAY), asked
+
+
+def test_los_angeles_is_asked_a_month_at_a_time_and_nothing_is_lost_or_doubled(monkeypatch):
+    rows = cases(date(2025, 11, 1), TODAY)
+    got, asked = la(monkeypatch, rows)
+    wanted = [r["id"] for r in rows if r["opened"] >= str(SINCE) or r["closed"] >= str(SINCE)]
+    assert sorted(r["id"] for r in got) == wanted
+    assert len(asked) == 13  # before this year, then January to December
+
+
+def test_a_very_old_case_that_closed_recently_is_kept(monkeypatch):
+    old = {"id": "old", "opened": "2025-03-02T09:00:00.000", "closed": "2026-12-01T09:00:00.000"}
+    assert la(monkeypatch, [old])[0] == [old]
+
+
+def test_only_the_month_that_stalled_is_asked_again(monkeypatch):
+    rows = cases(date(2026, 1, 1), TODAY)
+    got, asked = la(monkeypatch, rows, stall=(5, 6))
+    assert len(asked) == 15 and asked[4] == asked[5] == asked[6]
+    assert len({r["id"] for r in got}) == len(got)
+
+
+def test_other_cities_still_get_one_request(monkeypatch):
+    asked = []
+    monkeypatch.setattr(fetch, "get_json", lambda url: asked.append(url) or [])
+    fetch_series(series("nyc-heat"), SINCE, TODAY)
+    assert len(asked) == 1

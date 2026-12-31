@@ -10,12 +10,14 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from http.client import HTTPException
+from itertools import product
 from pathlib import Path
 
 from .series import CITIES, SERIES, City, Series
 
 PAGE = 50_000
 TRIES = 3
+MONTH = {"timeout": 30, "tries": 4}  # a month answers in seconds or stalls, so ask again sooner
 LA_CATALOG = "https://data.lacity.org/api/catalog/v1?" + urllib.parse.urlencode(
     {"domains": "data.lacity.org", "search_context": "data.lacity.org", "q": "MyLA311 Cases", "limit": 50}
 )
@@ -31,31 +33,41 @@ class Blocked(Exception):
     """The data site refused us. Stop, never work around it."""
 
 
-def get_json(url: str):
+def get_json(url: str, timeout: int = 55, tries: int = TRIES):
     request = urllib.request.Request(url, headers={"User-Agent": "is-it-fixed"})
-    for attempt in range(1, TRIES + 1):
+    for attempt in range(1, tries + 1):
         try:
-            with urllib.request.urlopen(request, timeout=55) as response:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
                 return json.loads(response.read())
         except urllib.error.HTTPError as error:
             if error.code in (403, 429):
                 raise Blocked(f"{urllib.parse.urlsplit(url).netloc} answered {error.code}") from error
-            if error.code < 500 or attempt == TRIES:
+            if error.code < 500 or attempt == tries:
                 raise
         except (OSError, HTTPException, json.JSONDecodeError):  # no answer, or one that broke off partway
-            if attempt == TRIES:
+            if attempt == tries:
                 raise
         time.sleep(2 * attempt)
 
 
-def build_query(city: City, series: Series, since: date, limit: int, offset: int) -> str:
+def months(since: date, today: date) -> list[tuple[date | None, date | None]]:
+    """Everything before the year `since` is in, then each month to today. The last one has no end."""
+    starts = [date(year, month, 1) for year in range(since.year, today.year + 1) for month in range(1, 13)]
+    starts = [None] + [start for start in starts if start <= today]
+    return list(zip(starts, starts[1:] + [None]))
+
+
+def build_query(city: City, series: Series, since: date, limit: int, offset: int,
+                opened: tuple[date | None, date | None] = (None, None)) -> str:
     fields = {
         "id": city.id_f, "opened": city.opened_f, "closed": city.closed_f, "address": city.address_f,
         "lat": city.lat_f, "lng": city.lng_f, "note": city.note_f, "zip": city.zip_f,
     }
     columns = ", ".join(f if f == name else f"{f} as {name}" for name, f in fields.items() if f)
+    first, end = opened
+    between = (f" and {city.opened_f}>='{first}'" if first else "") + (f" and {city.opened_f}<'{end}'" if end else "")
     return (
-        f"select {columns} where {series.where}"
+        f"select {columns} where {series.where}{between}"
         f" and ({city.opened_f}>='{since}' or {city.closed_f}>='{since}')"
         f" order by {city.id_f} limit {limit} offset {offset}"
     )
@@ -88,12 +100,14 @@ def fetch_la_catalog() -> list[dict]:
 def fetch_series(series: Series, since: date, today: date) -> list[dict]:
     city = CITIES[series.city]
     rows: list[dict] = []
-    for dataset in city.datasets or la_datasets(since, today, fetch_la_catalog()):
+    parts, patience = (months(since, today), MONTH) if city.by_month else ([(None, None)], {})
+    datasets = city.datasets or la_datasets(since, today, fetch_la_catalog())
+    for dataset, opened in product(datasets, parts):
         offset = 0
         while True:
-            query = build_query(city, series, since, PAGE, offset)
+            query = build_query(city, series, since, PAGE, offset, opened)
             url = f"https://{city.domain}/resource/{dataset}.json?" + urllib.parse.urlencode({"$query": query})
-            page = get_json(url)
+            page = get_json(url, **patience)
             rows += page
             if len(page) < PAGE:
                 break
