@@ -15,7 +15,7 @@ from .clean import Report, drop_floods
 from .episodes import end_of, merge, read
 from .forecast import (add_scores, busiest, forecast, known_on, new_scores, read_ledger, read_scores, still_waiting,
                        write_ledger)
-from .fetch import MissingDataset, fetch_all, get_json
+from .fetch import MissingDataset, OldCopy, fetch_all, get_json
 from .guard import HELD, check, read_held, write_held
 from .outcomes import without_duplicates
 from .series import CITIES, SERIES, Series
@@ -40,6 +40,8 @@ def why_not(error: Exception) -> str:
     """What a visitor needs to know, without technical detail."""
     if isinstance(error, MissingDataset):
         return "The city hasn't published this year's data yet"
+    if isinstance(error, OldCopy):
+        return "The city's data site only offered an old copy"
     return "The city's data site didn't answer"
 
 

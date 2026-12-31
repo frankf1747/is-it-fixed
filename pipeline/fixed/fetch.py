@@ -8,7 +8,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, datetime, timezone
+from email.utils import parsedate_to_datetime
 from http.client import HTTPException
 from itertools import product
 from pathlib import Path
@@ -18,6 +19,8 @@ from .series import CITIES, SERIES, City, Series
 PAGE = 50_000
 TRIES = 3
 MONTH = {"timeout": 30, "tries": 4}  # a month answers in seconds or stalls, so ask again sooner
+COPIES = 10  # times to ask before accepting that only an old copy is on offer
+OLD_HOURS = 12  # Chicago's copies are always an hour or two apart; New York's can be a day
 LA_CATALOG = "https://data.lacity.org/api/catalog/v1?" + urllib.parse.urlencode(
     {"domains": "data.lacity.org", "search_context": "data.lacity.org", "q": "MyLA311 Cases", "limit": 50}
 )
@@ -33,12 +36,33 @@ class Blocked(Exception):
     """The data site refused us. Stop, never work around it."""
 
 
+class OldCopy(Exception):
+    """The data site has newer data, but kept answering from an old copy."""
+
+
+def _is_old(headers) -> bool:
+    refreshed = headers.get("X-SODA2-Secondary-Last-Modified")
+    if headers.get("X-SODA2-Data-Out-Of-Date") != "true" or not refreshed:
+        return False
+    return (datetime.now(timezone.utc) - parsedate_to_datetime(refreshed)).total_seconds() > OLD_HOURS * 3600
+
+
 def get_json(url: str, timeout: int = 55, tries: int = TRIES):
+    """The answer from an up-to-date copy. The site picks a copy each time, so asking again usually finds one."""
+    for _ in range(COPIES):
+        data, old = _ask(url, timeout, tries)
+        if not old:
+            return data
+        time.sleep(3)
+    raise OldCopy(urllib.parse.urlsplit(url).netloc)
+
+
+def _ask(url: str, timeout: int, tries: int):
     request = urllib.request.Request(url, headers={"User-Agent": "is-it-fixed"})
     for attempt in range(1, tries + 1):
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
-                return json.loads(response.read())
+                return json.loads(response.read()), _is_old(response.headers)
         except urllib.error.HTTPError as error:
             if error.code in (403, 429):
                 raise Blocked(f"{urllib.parse.urlsplit(url).netloc} answered {error.code}") from error

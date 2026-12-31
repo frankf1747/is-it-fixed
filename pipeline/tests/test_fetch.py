@@ -3,7 +3,8 @@ import re
 import urllib.error
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
+from email.utils import format_datetime
 from http.client import IncompleteRead
 
 import pytest
@@ -104,6 +105,8 @@ def test_a_city_that_refused_us_is_not_asked_again_that_day(monkeypatch):
 class Drops:
     """An answer whose connection breaks while it is being read."""
 
+    headers = {}
+
     def __init__(self, error):
         self.error = error
 
@@ -170,8 +173,8 @@ def answers(rows, asked, stall=()):
 
 
 class Answer:
-    def __init__(self, rows):
-        self.rows = rows
+    def __init__(self, rows, headers=None):
+        self.rows, self.headers = rows, headers or {}
 
     def __enter__(self):
         return self
@@ -219,3 +222,36 @@ def test_other_cities_still_get_one_request(monkeypatch):
     monkeypatch.setattr(fetch, "get_json", lambda url: asked.append(url) or [])
     fetch_series(series("nyc-heat"), SINCE, TODAY)
     assert len(asked) == 1
+
+
+def copy(rows, hours, behind=True):
+    """An answer from a copy of the data last refreshed `hours` ago, which says whether a newer one exists."""
+    then = datetime.now(timezone.utc) - timedelta(hours=hours)
+    return Answer(rows, {"X-SODA2-Data-Out-Of-Date": str(behind).lower(),
+                         "X-SODA2-Secondary-Last-Modified": format_datetime(then, usegmt=True)})
+
+
+def ask(monkeypatch, *copies):
+    left = list(copies)
+    monkeypatch.setattr(fetch.urllib.request, "urlopen", lambda *_, **__: left.pop(0) if len(left) > 1 else left[0])
+    monkeypatch.setattr(fetch.time, "sleep", lambda _: None)
+    return fetch.get_json("https://example.test/a.json")
+
+
+def test_yesterdays_copy_is_asked_again(monkeypatch):
+    """New York answers from two copies, and one can be a day behind. That looked like reports had suddenly dropped."""
+    old, new = copy(["old"], 25), copy(["new"], 1, behind=False)
+    assert ask(monkeypatch, old, old, old, old, new) == ["new"]
+
+
+def test_a_copy_an_hour_behind_is_fine(monkeypatch):
+    assert ask(monkeypatch, copy(["an hour old"], 2)) == ["an hour old"]
+
+
+def test_the_newest_copy_is_fine_however_old_it_is(monkeypatch):
+    assert ask(monkeypatch, copy(["newest there is"], 90, behind=False)) == ["newest there is"]
+
+
+def test_only_ever_getting_an_old_copy_is_an_error(monkeypatch):
+    with pytest.raises(fetch.OldCopy):
+        ask(monkeypatch, copy(["old"], 25))
