@@ -1,0 +1,15 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-29,nyc-dumping,029de8879ae2,700 block of East 232 Street,2026-12-29,both,0.573
+2026-12-29,nyc-dumping,27c7f7a6caea,89-00 block of 80 Street,2026-12-29,both,0.621
+2026-12-29,nyc-dumping,37d89af9dcb8,1100 block of Shore Parkway,2026-12-29,model,0.244
+2026-12-29,nyc-dumping,3f1aaf0bef3c,0 block of Wyckoff Avenue,2026-12-29,both,0.182
+2026-12-29,nyc-dumping,5d9a58851fa3,102-00 block of 129 Street,2026-12-29,rule,0.070
+2026-12-29,nyc-dumping,5f19e21e395b,19-00 block of 41 Street,2026-12-29,model,0.254
+2026-12-29,nyc-dumping,69b0425c6fa3,33-00 block of 35 Avenue,2026-12-29,rule,0.064
+2026-12-29,nyc-dumping,6a01c660d076,120-00 block of 200 Street,2026-12-29,rule,0.133
+2026-12-29,nyc-dumping,80244856b383,900 block of Kings Highway,2026-12-29,both,0.181
+2026-12-29,nyc-dumping,a36875f10ea4,200 block of 2 Avenue,2026-12-29,model,0.185
+2026-12-29,nyc-dumping,a7d0e1c9a506,300 block of East 13 Street,2026-12-29,model,0.182
+2026-12-29,nyc-dumping,aa52d7d6df71,3000 block of West 21 Street,2026-12-29,rule,0.064
+2026-12-29,nyc-dumping,bda4bbc1878c,200 block of Bowery,2026-12-29,rule,0.129
+2026-12-29,nyc-dumping,c7cda963fb0b,113-00 block of Babbage Street,2026-12-29,model,0.299

@@ -1,0 +1,65 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-29,nyc-heat,096b3382e4db,1000 block of Grand Concourse,2026-12-29,both,0.944
+2026-12-29,nyc-heat,0a26df86a40d,1000 block of Elder Avenue,2026-12-29,both,0.991
+2026-12-29,nyc-heat,13f5fdd27402,1400 block of West Avenue,2026-12-29,model,0.901
+2026-12-29,nyc-heat,18daee8e11a0,1200 block of Stratford Avenue,2026-12-29,both,0.914
+2026-12-29,nyc-heat,1d275d2b9d3e,1300 block of Amsterdam Avenue,2026-12-29,both,0.971
+2026-12-29,nyc-heat,21441631f646,400 block of Audubon Avenue,2026-12-29,both,0.961
+2026-12-29,nyc-heat,2277b9551331,100 block of Clarkson Avenue,2026-12-29,both,0.892
+2026-12-29,nyc-heat,26c51dcb48a5,1400 block of Watson Avenue,2026-12-29,both,0.952
+2026-12-29,nyc-heat,29a2366fd9e3,1900 block of Park Avenue,2026-12-29,both,0.903
+2026-12-29,nyc-heat,2d381d8f7c59,0 block of Rockaway Parkway,2026-12-29,model,0.880
+2026-12-29,nyc-heat,32928762a984,900 block of Saint Marks Avenue,2026-12-29,rule,0.862
+2026-12-29,nyc-heat,3623535f64b6,158-00 block of Sanford Avenue,2026-12-29,both,0.942
+2026-12-29,nyc-heat,365ddbd3c477,1300 block of St Nicholas Avenue,2026-12-29,both,0.905
+2026-12-29,nyc-heat,389ce773199e,600 block of Remsen Avenue,2026-12-29,model,0.881
+2026-12-29,nyc-heat,3f06d19f86c9,1900 block of Walton Avenue,2026-12-29,both,0.941
+2026-12-29,nyc-heat,3f1df6ef165e,200 block of East 182 Street,2026-12-29,rule,0.869
+2026-12-29,nyc-heat,40f33e198a2b,200 block of West 111 Street,2026-12-29,both,0.928
+2026-12-29,nyc-heat,410c5d1ccb71,500 block of West 151 Street,2026-12-29,both,0.886
+2026-12-29,nyc-heat,417ff43a0cf2,159-00 block of Harlem River Drive,2026-12-29,both,0.945
+2026-12-29,nyc-heat,4c413436a68a,1700 block of Caton Avenue,2026-12-29,rule,0.869
+2026-12-29,nyc-heat,4cb855a18f13,600 block of West 136 Street,2026-12-29,both,0.902
+2026-12-29,nyc-heat,4d304fd87616,1300 block of Amsterdam Avenue,2026-12-29,both,0.974
+2026-12-29,nyc-heat,4f3963ebd4ba,3400 block of Gates Place,2026-12-29,model,0.900
+2026-12-29,nyc-heat,55496e04bd4c,0 block of East Mosholu Parkway North,2026-12-29,rule,0.871
+2026-12-29,nyc-heat,55666d16aa6d,2900 block of St Theresa Avenue,2026-12-29,both,0.875
+2026-12-29,nyc-heat,5b9ac7e169b8,800 block of Gerard Avenue,2026-12-29,both,0.930
+2026-12-29,nyc-heat,5bdd278e1d67,500 block of West 134 Street,2026-12-29,both,0.903
+2026-12-29,nyc-heat,5ea066681949,0 block of Elliot Place,2026-12-29,both,0.925
+2026-12-29,nyc-heat,60555f655582,500 block of West 164 Street,2026-12-29,rule,0.872
+2026-12-29,nyc-heat,6d5bb0ad3eba,200 block of West 146 Street,2026-12-29,both,0.892
+2026-12-29,nyc-heat,6f8b61a2a589,0 block of Post Avenue,2026-12-29,both,0.921
+2026-12-29,nyc-heat,777c6d2f4987,150-00 block of 88 Avenue,2026-12-29,model,0.890
+2026-12-29,nyc-heat,7cf54f862c64,1400 block of 43 Street,2026-12-29,both,0.936
+2026-12-29,nyc-heat,7edc6203d9ad,200 block of East 25 Street,2026-12-29,rule,0.843
+2026-12-29,nyc-heat,81fa359e5f08,2300 block of Grand Avenue,2026-12-29,both,0.911
+2026-12-29,nyc-heat,832687dfcce6,84-00 block of 118 Street,2026-12-29,both,0.982
+2026-12-29,nyc-heat,8c22d2157f57,1900 block of Ocean Avenue,2026-12-29,both,0.920
+2026-12-29,nyc-heat,8e888dd8e061,100 block of East 177 Street,2026-12-29,both,0.927
+2026-12-29,nyc-heat,8ebd0ff1c054,400 block of 61 Street,2026-12-29,both,0.922
+2026-12-29,nyc-heat,929e4c225067,100 block of Linden Boulevard,2026-12-29,both,0.912
+2026-12-29,nyc-heat,942a5803167a,2300 block of Creston Avenue,2026-12-29,both,0.919
+2026-12-29,nyc-heat,9e144e4a98d9,3100 block of Sedgwick Avenue,2026-12-29,both,0.911
+2026-12-29,nyc-heat,9e435ea0de89,1000 block of Woodycrest Avenue,2026-12-29,both,0.902
+2026-12-29,nyc-heat,a6f3f4af8db8,2100 block of Gleason Avenue,2026-12-29,rule,0.859
+2026-12-29,nyc-heat,ac2d5a454ee6,1000 block of Washington Avenue,2026-12-29,both,0.920
+2026-12-29,nyc-heat,b299f7fe90a2,500 block of Concord Avenue,2026-12-29,both,0.922
+2026-12-29,nyc-heat,b4a315301719,900 block of East 163 Street,2026-12-29,rule,0.779
+2026-12-29,nyc-heat,bbbfaf49e14d,400 block of Ocean Avenue,2026-12-29,both,0.899
+2026-12-29,nyc-heat,bec7fcda9467,1600 block of Stadium Avenue,2026-12-29,both,0.956
+2026-12-29,nyc-heat,c0ac9b6abfd4,1300 block of Ocean Avenue,2026-12-29,both,0.921
+2026-12-29,nyc-heat,c2c97e893026,144-00 block of 35 Avenue,2026-12-29,both,0.893
+2026-12-29,nyc-heat,c545cf71c707,3100 block of Waterbury Avenue,2026-12-29,model,0.884
+2026-12-29,nyc-heat,c7ce619cc2a2,100 block of East 172 Street,2026-12-29,both,0.937
+2026-12-29,nyc-heat,d1fde1ac77fe,2000 block of Honeywell Avenue,2026-12-29,both,0.881
+2026-12-29,nyc-heat,d76e30d6f016,1200 block of Evergreen Avenue,2026-12-29,both,0.974
+2026-12-29,nyc-heat,d8de2773f7bb,800 block of Bergen Street,2026-12-29,both,0.918
+2026-12-29,nyc-heat,ddac555319de,2100 block of Albemarle Road,2026-12-29,rule,0.848
+2026-12-29,nyc-heat,de4c60246966,800 block of Park Place,2026-12-29,model,0.885
+2026-12-29,nyc-heat,e26e6521e449,2300 block of 7 Avenue,2026-12-29,both,0.918
+2026-12-29,nyc-heat,eafd0a32d376,110-00 block of 62 Drive,2026-12-29,model,0.888
+2026-12-29,nyc-heat,ec3c892d0ac7,2200 block of Washington Avenue,2026-12-29,both,0.931
+2026-12-29,nyc-heat,eedae1da1865,200 block of Trantor Place,2026-12-29,both,0.975
+2026-12-29,nyc-heat,f5f635d003c7,1000 block of Summit Avenue,2026-12-29,model,0.896
+2026-12-29,nyc-heat,f7982826fd27,2000 block of Harrison Avenue,2026-12-29,both,0.935

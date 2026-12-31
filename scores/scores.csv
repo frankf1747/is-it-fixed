@@ -21,3 +21,7 @@ made_on,series,days,flagged_model,back_model,flagged_rule,back_rule,closed_all,b
 2026-12-22,chi-rats,7,13,0,13,1,127,3,0
 2026-12-22,la-dumping,7,149,55,149,54,1486,169,0
 2026-12-22,la-potholes,7,7,1,7,0,61,1,0
+2026-12-22,nyc-dumping,7,9,3,9,2,87,4,0
+2026-12-22,nyc-graffiti,7,3,0,3,0,54,1,0
+2026-12-22,nyc-heat,7,57,32,57,33,569,155,0
+2026-12-22,nyc-lights,7,2,0,2,0,63,0,0
