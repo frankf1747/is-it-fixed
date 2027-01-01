@@ -1,0 +1,14 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-31,chi-rats,31d440013c00,3100 block of N Broadway,2026-12-31,both,0.637
+2026-12-31,chi-rats,37a034a80ef9,3100 block of N Cambridge Ave,2026-12-31,model,0.653
+2026-12-31,chi-rats,463479555b52,3100 block of N Cambridge Ave,2026-12-31,both,0.752
+2026-12-31,chi-rats,472d88f3b419,5700 block of S Mayfield Ave,2026-12-31,rule,0.308
+2026-12-31,chi-rats,4ec58a366c7c,800 block of N Ridgeway Ave,2026-12-31,rule,0.373
+2026-12-31,chi-rats,4f5f7620d90f,2700 block of W Chase Ave,2026-12-31,both,0.636
+2026-12-31,chi-rats,8d081eb6ae0e,3400 block of S Racine Ave,2026-12-31,rule,0.440
+2026-12-31,chi-rats,90703d7e8e36,3700 block of N Racine Ave,2026-12-31,both,0.641
+2026-12-31,chi-rats,99b662fc3d92,5000 block of N Kimball Ave,2026-12-31,both,0.760
+2026-12-31,chi-rats,d346233c1377,3200 block of W Berwyn Ave,2026-12-31,model,0.602
+2026-12-31,chi-rats,da5af7a14b92,7000 block of W Henderson St,2026-12-31,both,0.672
+2026-12-31,chi-rats,ef02f01f5145,2800 block of S Archer Ave,2026-12-31,model,0.545
+2026-12-31,chi-rats,fffb620b0019,400 block of W 28th Pl,2026-12-31,both,0.545

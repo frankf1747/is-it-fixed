@@ -1,0 +1,78 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-30,nyc-heat,06c2f38b8916,0 block of West 139 Street,2026-12-30,rule,0.863
+2026-12-30,nyc-heat,0dea667e9338,200 block of Bennett Avenue,2026-12-30,both,0.926
+2026-12-30,nyc-heat,104bd40fbcdf,2700 block of Mill Avenue,2026-12-30,both,0.901
+2026-12-30,nyc-heat,147a644fcb5f,1400 block of Amsterdam Avenue,2026-12-30,both,0.917
+2026-12-30,nyc-heat,14c568f1f270,1500 block of Ocean Avenue,2026-12-30,model,0.892
+2026-12-30,nyc-heat,162a2caab22f,1800 block of Bathgate Avenue,2026-12-30,model,0.887
+2026-12-30,nyc-heat,1dac1e9e3a8c,2100 block of Beekman Place,2026-12-30,rule,0.878
+2026-12-30,nyc-heat,1e9f3195a8e6,108-00 block of 62 Drive,2026-12-30,both,0.941
+2026-12-30,nyc-heat,22c670be3fbe,1500 block of Grand Concourse,2026-12-30,both,0.971
+2026-12-30,nyc-heat,2405f7c19a30,22-00 block of Dix Avenue,2026-12-30,both,0.906
+2026-12-30,nyc-heat,25125c6f3b0a,23-00 block of 29 Avenue,2026-12-30,both,0.915
+2026-12-30,nyc-heat,25173071c2c4,2000 block of East 7 Street,2026-12-30,both,0.894
+2026-12-30,nyc-heat,30639b66730e,2500 block of Barker Avenue,2026-12-30,both,0.958
+2026-12-30,nyc-heat,3299d0f031d2,1600 block of White Plains Road,2026-12-30,both,0.913
+2026-12-30,nyc-heat,351ca4db0bfc,0 block of Pennsylvania Avenue,2026-12-30,both,0.956
+2026-12-30,nyc-heat,38607a62a716,14-00 block of New Haven Avenue,2026-12-30,both,0.916
+2026-12-30,nyc-heat,39394f75156a,1700 block of Albemarle Road,2026-12-30,both,0.919
+2026-12-30,nyc-heat,3bd5991fac71,0 block of Crown Street,2026-12-30,both,0.911
+2026-12-30,nyc-heat,3f6587ef301f,1800 block of Crotona Avenue,2026-12-30,both,0.960
+2026-12-30,nyc-heat,42f5903fcc68,600 block of West 144 Street,2026-12-30,rule,0.846
+2026-12-30,nyc-heat,460e65e4bc4c,100 block of Cooper Street,2026-12-30,rule,0.871
+2026-12-30,nyc-heat,484744dd44cb,1300 block of St Marks Avenue,2026-12-30,both,0.888
+2026-12-30,nyc-heat,4861c3351aaf,1800 block of Morris Avenue,2026-12-30,both,0.943
+2026-12-30,nyc-heat,4972a964a23e,400 block of West 162 Street,2026-12-30,both,0.906
+2026-12-30,nyc-heat,4b03c1ab74dc,1400 block of East Avenue,2026-12-30,both,0.978
+2026-12-30,nyc-heat,4e58eb6ca200,300 block of Martense Street,2026-12-30,both,0.982
+2026-12-30,nyc-heat,50171683570e,900 block of Lydig Avenue,2026-12-30,both,0.904
+2026-12-30,nyc-heat,5042fe52e7e0,4200 block of Park Avenue,2026-12-30,model,0.894
+2026-12-30,nyc-heat,561bda636903,1800 block of Ocean Avenue,2026-12-30,both,0.933
+2026-12-30,nyc-heat,56d4bb8b5c8a,34-00 block of 73 Street,2026-12-30,both,0.897
+2026-12-30,nyc-heat,5e7c72906879,600 block of West 182 Street,2026-12-30,both,0.946
+2026-12-30,nyc-heat,5e94a918d2bf,2400 block of Tiebout Avenue,2026-12-30,both,0.918
+2026-12-30,nyc-heat,5fcaf9f91e2d,400 block of Brooklyn Avenue,2026-12-30,both,0.938
+2026-12-30,nyc-heat,60dabf6ab7e1,500 block of West 235 Street,2026-12-30,both,0.929
+2026-12-30,nyc-heat,6beeec8b9b96,400 block of Schenectady Avenue,2026-12-30,rule,0.885
+2026-12-30,nyc-heat,6cbc0c1d54dd,66-00 block of Fresh Pond Road,2026-12-30,both,0.926
+2026-12-30,nyc-heat,6f96359f4234,400 block of St Marks Avenue,2026-12-30,both,0.989
+2026-12-30,nyc-heat,724276c3a86a,500 block of Sutter Avenue,2026-12-30,model,0.893
+2026-12-30,nyc-heat,7245776ee7d5,200 block of East Mosholu Parkway North,2026-12-30,both,0.910
+2026-12-30,nyc-heat,741090f54500,1200 block of Bronx River Avenue,2026-12-30,rule,0.869
+2026-12-30,nyc-heat,7b1363824398,39-00 block of Greenpoint Avenue,2026-12-30,rule,0.866
+2026-12-30,nyc-heat,7e7fa4c7cd9e,1600 block of Rockaway Parkway,2026-12-30,both,0.946
+2026-12-30,nyc-heat,8041e1bd2301,31-00 block of Crescent Street,2026-12-30,both,0.917
+2026-12-30,nyc-heat,83360d9433a9,2200 block of Newkirk Avenue,2026-12-30,both,0.938
+2026-12-30,nyc-heat,8d243d71e0c3,1500 block of Grand Concourse,2026-12-30,model,0.903
+2026-12-30,nyc-heat,9179e7e846fd,1800 block of Coney Island Avenue,2026-12-30,both,0.935
+2026-12-30,nyc-heat,93032d6dde48,1000 block of Neill Avenue,2026-12-30,both,0.894
+2026-12-30,nyc-heat,932651f2c857,2000 block of Anthony Avenue,2026-12-30,both,0.894
+2026-12-30,nyc-heat,9732489812a6,68-00 block of Yellowstone Boulevard,2026-12-30,both,0.971
+2026-12-30,nyc-heat,a1cda221f652,1700 block of Riverside Drive,2026-12-30,both,0.973
+2026-12-30,nyc-heat,a98641753a17,1800 block of Cedar Avenue,2026-12-30,both,0.957
+2026-12-30,nyc-heat,ab0e8998db5a,800 block of Morrison Avenue,2026-12-30,both,0.890
+2026-12-30,nyc-heat,ac365323c519,1400 block of Prospect Avenue,2026-12-30,both,0.958
+2026-12-30,nyc-heat,ad445ab9d31e,600 block of Riverside Drive,2026-12-30,both,0.956
+2026-12-30,nyc-heat,af3a191ef69a,0 block of Pinehurst Avenue,2026-12-30,both,0.950
+2026-12-30,nyc-heat,b202cbd19b9d,108-00 block of Astoria Boulevard,2026-12-30,both,0.957
+2026-12-30,nyc-heat,b34faecb51c8,1500 block of Metropolitan Avenue,2026-12-30,both,0.933
+2026-12-30,nyc-heat,b5346bcdc130,300 block of East 199 Street,2026-12-30,model,0.930
+2026-12-30,nyc-heat,b7f4252b9090,4300 block of Broadway,2026-12-30,model,0.889
+2026-12-30,nyc-heat,be39f7b41042,2500 block of 7 Avenue,2026-12-30,both,0.931
+2026-12-30,nyc-heat,c02a0f3556c7,2600 block of Grandconcourse,2026-12-30,rule,0.866
+2026-12-30,nyc-heat,c115b61c1bc3,1500 block of Metropolitan Avenue,2026-12-30,model,0.909
+2026-12-30,nyc-heat,c926d70e6a07,0 block of Wadsworth Terrace,2026-12-30,both,0.948
+2026-12-30,nyc-heat,d200d614de9e,200 block of West 146 Street,2026-12-30,model,0.904
+2026-12-30,nyc-heat,d958953ce688,1500 block of Unionport Road,2026-12-30,model,0.890
+2026-12-30,nyc-heat,d95a064f0242,1400 block of Metropolitan Avenue,2026-12-30,model,0.941
+2026-12-30,nyc-heat,dc421d591d53,89-00 block of 162 Street,2026-12-30,rule,0.886
+2026-12-30,nyc-heat,ddf60b0eeb5f,2500 block of Newkirk Avenue,2026-12-30,both,0.907
+2026-12-30,nyc-heat,df5f73852914,1400 block of Ocean Avenue,2026-12-30,rule,0.870
+2026-12-30,nyc-heat,e5bba0f1385e,2800 block of Kings Highway,2026-12-30,both,0.962
+2026-12-30,nyc-heat,e731a15b487b,159-00 block of Harlem River Drive,2026-12-30,both,0.955
+2026-12-30,nyc-heat,ec9be6f36124,83-00 block of 118 Street,2026-12-30,rule,0.883
+2026-12-30,nyc-heat,eded3634aec2,2100 block of Holland Avenue,2026-12-30,both,0.900
+2026-12-30,nyc-heat,ee172665040c,96-00 block of 66 Avenue,2026-12-30,both,0.960
+2026-12-30,nyc-heat,f3207b5968b6,1300 block of Lafayette Avenue,2026-12-30,both,0.980
+2026-12-30,nyc-heat,f3d88ec14d41,200 block of Stuyvesant Avenue,2026-12-30,both,0.912
+2026-12-30,nyc-heat,f55de05fae9e,600 block of West 151 Street,2026-12-30,both,0.952

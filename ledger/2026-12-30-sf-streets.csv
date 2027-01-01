@@ -1,0 +1,64 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-30,sf-streets,06a6cb8a697c,1600 block of Sacramento St,2026-12-30,both,0.853
+2026-12-30,sf-streets,07e97f41d259,California St & Leavenworth St,2026-12-30,both,0.943
+2026-12-30,sf-streets,0f2d6e4c7b34,100 block of Capp St,2026-12-30,both,0.890
+2026-12-30,sf-streets,1a4d8a560169,0 block of The Embarcadero,2026-12-30,both,0.845
+2026-12-30,sf-streets,220573bcaba4,0 block of Langton St,2026-12-30,rule,0.707
+2026-12-30,sf-streets,23041cf2aff9,0 block of Bartlett St,2026-12-30,both,0.987
+2026-12-30,sf-streets,24a4dcc0e474,3500 block of 16th St,2026-12-30,both,0.888
+2026-12-30,sf-streets,287951b326fd,0 block of Brady St,2026-12-30,both,0.852
+2026-12-30,sf-streets,2df5bf9e4a2c,6th St & Howard St,2026-12-30,both,0.912
+2026-12-30,sf-streets,33547b190469,400 block of Grove St,2026-12-30,both,0.946
+2026-12-30,sf-streets,3a85feadf0e7,3500 block of Jose Sarria Ct,2026-12-30,both,0.951
+2026-12-30,sf-streets,3b045c49299d,300 block of Mcallister St,2026-12-30,model,0.880
+2026-12-30,sf-streets,3b0cf9307cc1,3400 block of 19th St,2026-12-30,model,0.873
+2026-12-30,sf-streets,3c549e849d1d,0 block of Octavia St,2026-12-30,model,0.834
+2026-12-30,sf-streets,3f453a78c19d,200 block of Larkin St,2026-12-30,both,0.906
+2026-12-30,sf-streets,490861b75922,0 block of Albion St,2026-12-30,both,0.823
+2026-12-30,sf-streets,4e2afbdbafde,200 block of San Carlos St,2026-12-30,both,0.976
+2026-12-30,sf-streets,540ea5a2d8c8,500 block of Valencia St,2026-12-30,both,0.950
+2026-12-30,sf-streets,5b46ec2e2d41,2000 block of Market St,2026-12-30,rule,0.725
+2026-12-30,sf-streets,5cc320a3389b,22nd St & Bartlett St,2026-12-30,both,0.984
+2026-12-30,sf-streets,5da25c8b2d4b,100 block of San Carlos St,2026-12-30,model,0.833
+2026-12-30,sf-streets,62e2c1f4bbf5,1200 block of Fitzgerald Ave,2026-12-30,both,0.839
+2026-12-30,sf-streets,6dcbddb58fed,Elm St & Polk St,2026-12-30,both,0.886
+2026-12-30,sf-streets,75b7f54ffb09,2000 block of Mission St,2026-12-30,rule,0.803
+2026-12-30,sf-streets,78479023d648,1300 block of Minna St,2026-12-30,both,0.872
+2026-12-30,sf-streets,7abd6b59c620,San Carlos St & 19th St,2026-12-30,both,0.956
+2026-12-30,sf-streets,7ac03dbf06fe,Keith St & Underwood Ave,2026-12-30,both,0.862
+2026-12-30,sf-streets,7c2c825ceff4,200 block of 4th St,2026-12-30,model,0.831
+2026-12-30,sf-streets,7fa73e0c0fd6,300 block of Mcallister St,2026-12-30,both,0.964
+2026-12-30,sf-streets,80706e89f2aa,2100 block of Greenwich St,2026-12-30,model,0.888
+2026-12-30,sf-streets,84a52cf1c1e5,1300 block of Market St,2026-12-30,model,0.858
+2026-12-30,sf-streets,8c79c5fe1c7f,1400 block of California St,2026-12-30,both,0.874
+2026-12-30,sf-streets,9870fc5694d6,100 block of Clara St,2026-12-30,both,0.957
+2026-12-30,sf-streets,991b47cf836a,Cornwall St & 3rd Ave,2026-12-30,model,0.830
+2026-12-30,sf-streets,9fc074b843e8,600 block of Hyde St,2026-12-30,both,0.856
+2026-12-30,sf-streets,a10de18e4a7e,200 block of Church St,2026-12-30,rule,0.797
+2026-12-30,sf-streets,a44d5434f83d,200 block of Larkin St,2026-12-30,both,0.987
+2026-12-30,sf-streets,a4d4b4e79a3e,1400 block of Sacramento St,2026-12-30,both,0.886
+2026-12-30,sf-streets,a603a5632290,500 block of Grove St,2026-12-30,model,0.830
+2026-12-30,sf-streets,aa90562573b5,1800 block of Geary Blvd,2026-12-30,both,0.919
+2026-12-30,sf-streets,ae6fefed91ed,20th St & San Carlos St,2026-12-30,rule,0.809
+2026-12-30,sf-streets,af90109a8cec,0 block of Grove St,2026-12-30,both,0.979
+2026-12-30,sf-streets,b3b3adf1c908,0 block of Dr Carlton B Goodlett Pl,2026-12-30,both,0.881
+2026-12-30,sf-streets,b8f0fed3a04b,3200 block of Fillmore St,2026-12-30,both,0.957
+2026-12-30,sf-streets,ba78bf0fbf94,Latona St & Thornton Ave,2026-12-30,rule,0.650
+2026-12-30,sf-streets,bdf9b2b2c04a,200 block of San Carlos St,2026-12-30,rule,0.789
+2026-12-30,sf-streets,bedf14176d84,400 block of Shotwell St,2026-12-30,both,0.927
+2026-12-30,sf-streets,befe02fa7a0c,0 block of Cedar St,2026-12-30,model,0.923
+2026-12-30,sf-streets,c257c26eeede,0 block of Ervine St,2026-12-30,rule,0.561
+2026-12-30,sf-streets,ca3f2e592a73,300 block of Mcallister St,2026-12-30,both,0.964
+2026-12-30,sf-streets,d2398fdb39f1,Somerset St & Silver Ave,2026-12-30,both,0.870
+2026-12-30,sf-streets,d312ba4c36cb,1900 block of Visitacion Ave,2026-12-30,rule,0.466
+2026-12-30,sf-streets,d4acc27dea50,1400 block of Phelps St,2026-12-30,both,0.818
+2026-12-30,sf-streets,d7f9788b3352,0 block of Hyde St,2026-12-30,both,0.911
+2026-12-30,sf-streets,d83c5705c937,5700 block of California St,2026-12-30,rule,0.685
+2026-12-30,sf-streets,d90f1d613f35,1100 block of Market St,2026-12-30,both,0.926
+2026-12-30,sf-streets,de10ad16fed7,200 block of Lexington St,2026-12-30,both,0.875
+2026-12-30,sf-streets,e00ec536ebf2,Essex St & Harrison St,2026-12-30,rule,0.782
+2026-12-30,sf-streets,ea4ba179775c,700 block of Tehama St,2026-12-30,both,0.859
+2026-12-30,sf-streets,f32758eb3375,100 block of Larkin St,2026-12-30,model,0.858
+2026-12-30,sf-streets,f9ecc5be1b39,Grant Ave & Pacific Ave,2026-12-30,both,0.899
+2026-12-30,sf-streets,fac8f9a48bab,100 block of Lexington St,2026-12-30,both,0.874
+2026-12-30,sf-streets,fb50f5f76c79,300 block of San Carlos St,2026-12-30,both,0.956
