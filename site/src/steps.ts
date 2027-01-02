@@ -47,11 +47,7 @@ const ROUTINE = " Weekly means mostly on the same weekday, so it may be a routin
 /** A place that has gone quiet needs no such label. */
 const routine = (step: Step, place: Listed) => !!place.weekly && step !== "held";
 
-function why({ step, count, places }: StepList, asOf: string, quoted: Entry | undefined): string {
-  return told(step, count, asOf, quoted) + (places.some((p) => routine(step, p)) ? ROUTINE : "");
-}
-
-function told(step: Step, count: number, asOf: string, quoted: Entry | undefined): string {
+function why({ step, count }: StepList, asOf: string, quoted: Entry | undefined): string {
   if (step === "stuck") return `${many(count)} came back on ${day(asOf)} for at least the third time in a row.`;
   if (step === "check") return `Closed on ${day(asOf)}, and more likely than most to come back.${record(quoted)}`;
   return `${many(count)} reached 30 quiet days on ${day(asOf)}, after coming back at least three times.`;
@@ -63,9 +59,10 @@ export function stepsPanel(city: string, lists: StepList[], day0: string, asOf: 
   const picks = lists.find((l) => l.step === "check")?.places.map((p) => p.problem) ?? [];
   const most = [...picks].sort((a, b) => picks.filter((p) => p === b).length - picks.filter((p) => p === a).length)[0];
   const quoted = entries.length > 1 ? entries.find((e) => e.problem === most) : undefined;
+  const weekly = lists.find((l) => l.places.some((p) => routine(l.step, p))); // explained once, where it first appears
   const mixed = new Set(lists.flatMap((l) => l.places.map((p) => p.problem))).size > 1;
   return `<h2>What to do next</h2><div class="steps">${lists.map((list) => `<section class="places${mixed ? " mixed" : ""}">
-    <h3><i class="spot ${list.step}"></i>${TITLE[list.step]}</h3><p>${why(list, asOf, quoted)}</p>
+    <h3><i class="spot ${list.step}"></i>${TITLE[list.step]}</h3><p>${why(list, asOf, quoted)}${list === weekly ? ROUTINE : ""}</p>
     <div class="heads"><span>${COLUMN[list.step]}</span></div>
     <div><ul>${list.places.map((p) => `<li><a href="${linkTo({ city, problem: p.problem, place: slug(p.block, p.key) })}"><b>${safe(p.block)}${routine(list.step, p) ? ` <em>Weekly</em>` : ""}</b>
       <span>${number(p.n)}<span class="unseen"> ${list.step === "held" ? "returns before that" : "returns in a row"}</span></span>

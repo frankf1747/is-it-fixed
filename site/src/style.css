@@ -84,7 +84,7 @@ h1:has(.name) { font-size: var(--lede); font-weight: 400; line-height: 1.42; let
 .pair { display: grid; grid-template-columns: var(--names) minmax(0, 1fr) 52px; gap: 6px 0; align-items: center; }
 .pair span { color: var(--quiet); font-size: var(--small); }
 .pair i { height: 8px; width: var(--part); background: var(--c); }
-.pair b { font-weight: 400; text-align: right; font-variant-numeric: tabular-nums; }
+.pair b { font-weight: 400; text-align: right; }
 .foreseen .quiet { margin: 0; font-size: var(--small); }
 .rest { margin-top: 26px; }
 .proof, .foreseen { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
