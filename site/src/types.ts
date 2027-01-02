@@ -44,6 +44,8 @@ export interface Listed {
   lat: number;
   lng: number;
   n: number;
+  /** The weekday it mostly comes back on, 1 for Monday to 7 for Sunday. 0 for most places, none in older files. */
+  weekly?: number;
   spans: Span[];
 }
 
@@ -61,6 +63,8 @@ export interface PlacesFile {
   times: number[];
   open: number[];
   flag: number[];
+  /** As in Listed. */
+  weekly?: number[];
   /** Tells apart places on one block, in links. */
   key: string[];
   block: string[];
@@ -76,6 +80,8 @@ export interface RepeatsFile {
 
 export interface Score {
   days: number;
+  /** How many daily lists it adds up. */
+  lists?: number;
   flagged: number;
   back: number;
   ruleBack: number;

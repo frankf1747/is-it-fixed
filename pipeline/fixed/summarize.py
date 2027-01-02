@@ -167,14 +167,15 @@ def link_key(series: str, place: str) -> str:
 
 
 def places_file(series: Series, episodes: list[Episode], as_of: date, flagged: frozenset[str] = frozenset(),
-                spots: dict[str, tuple[float, float]] | None = None, always: frozenset[str] = frozenset()) -> dict:
+                spots: dict[str, tuple[float, float]] | None = None, always: frozenset[str] = frozenset(),
+                weekly: dict[str, int] = {}) -> dict:
     """A dot for every place where a problem closed or came back in the last 28 days, or is still waiting.
 
     `flagged` places get a ring. `always` holds the link keys of places that must be there because the page links to them.
     """
     day0 = as_of - timedelta(days=HISTORY_DAYS)
     recent = as_of - timedelta(days=WINDOW_DAYS - 1)
-    out = {"id": series.id, "day0": str(day0), "lat": [], "lng": [], "times": [], "open": [], "flag": [], "key": [], "block": [], "spans": []}
+    out = {"id": series.id, "day0": str(day0), "lat": [], "lng": [], "times": [], "open": [], "flag": [], "weekly": [], "key": [], "block": [], "spans": []}
     spots = spots or block_spots(episodes)
     for place, group in groupby(episodes, key=lambda e: e.place):
         history = list(group)
@@ -186,7 +187,7 @@ def places_file(series: Series, episodes: list[Episode], as_of: date, flagged: f
         if not (times or closed or waiting or key in always):
             continue
         lat, lng = spots[place]
-        row = {"lat": lat, "lng": lng, "times": times, "open": int(last.end is None), "flag": int(place in flagged),
+        row = {"lat": lat, "lng": lng, "times": times, "open": int(last.end is None), "flag": int(place in flagged), "weekly": weekly.get(place, 0),
                "key": key, "block": last.block, "spans": spans(history, day0)}
         for key, value in row.items():
             out[key].append(value)
@@ -233,7 +234,7 @@ def forecast_entry(series: Series, ours: Forecast, scores: list[dict], since: st
     recent = [s for s in scores if s["series"] == series.id and s["closed_all"]
               and 0 <= (as_of - date.fromisoformat(s["made_on"])).days - s["days"] < WINDOW_DAYS]
     days = max((s["days"] for s in recent), default=None)
-    total = Counter()
+    total, lists = Counter(), sum(s["days"] == days for s in recent)
     for s in recent:
         if s["days"] == days:
             total.update({k: v for k, v in s.items() if isinstance(v, int)})
@@ -243,7 +244,7 @@ def forecast_entry(series: Series, ours: Forecast, scores: list[dict], since: st
         "since": since,
         "test": {"base": round(ours.test.base, 3), "ours": round(getattr(ours.test, ours.mode), 3)},
         "score": {
-            "days": days, "flagged": total[f"flagged_{ours.mode}"], "back": total[f"back_{ours.mode}"],
+            "days": days, "lists": lists, "flagged": total[f"flagged_{ours.mode}"], "back": total[f"back_{ours.mode}"],
             "ruleBack": total["back_rule"], "baseRate": round(total["back_all"] / total["closed_all"], 3),
         } if days and total["closed_all"] else None,
     }

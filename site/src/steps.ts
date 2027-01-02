@@ -42,13 +42,22 @@ function record(entry: Entry | undefined): string {
     : ` In tests on past weeks, ${percent(f.test.ours)} of our ${picks} did, against ${percent(f.test.base)} of all closed.`;
 }
 
-function why({ step, count }: StepList, asOf: string, quoted: Entry | undefined): string {
+const ROUTINE = " Weekly means mostly on the same weekday, so it may be a routine, not a failed fix.";
+
+/** A place that has gone quiet needs no such label. */
+const routine = (step: Step, place: Listed) => !!place.weekly && step !== "held";
+
+function why({ step, count, places }: StepList, asOf: string, quoted: Entry | undefined): string {
+  return told(step, count, asOf, quoted) + (places.some((p) => routine(step, p)) ? ROUTINE : "");
+}
+
+function told(step: Step, count: number, asOf: string, quoted: Entry | undefined): string {
   if (step === "stuck") return `${many(count)} came back on ${day(asOf)} for at least the third time in a row.`;
   if (step === "check") return `Closed on ${day(asOf)}, and more likely than most to come back.${record(quoted)}`;
   return `${many(count)} reached 30 quiet days on ${day(asOf)}, after coming back at least three times.`;
 }
 
-/** The forecast's record is quoted for the problem most of its listed picks have. A problem's own page has a panel for that. */
+/** `entries` are the ones whose forecast may be quoted, which is for the problem most of its listed picks have. A problem's own page has a panel for that. */
 export function stepsPanel(city: string, lists: StepList[], day0: string, asOf: string, entries: Entry[]): string {
   if (!lists.length) return "";
   const picks = lists.find((l) => l.step === "check")?.places.map((p) => p.problem) ?? [];
@@ -58,7 +67,7 @@ export function stepsPanel(city: string, lists: StepList[], day0: string, asOf: 
   return `<h2>What to do next</h2><div class="steps">${lists.map((list) => `<section class="places${mixed ? " mixed" : ""}">
     <h3><i class="spot ${list.step}"></i>${TITLE[list.step]}</h3><p>${why(list, asOf, quoted)}</p>
     <div class="heads"><span>${COLUMN[list.step]}</span></div>
-    <div><ul>${list.places.map((p) => `<li><a href="${linkTo({ city, problem: p.problem, place: slug(p.block, p.key) })}"><b>${safe(p.block)}</b>
+    <div><ul>${list.places.map((p) => `<li><a href="${linkTo({ city, problem: p.problem, place: slug(p.block, p.key) })}"><b>${safe(p.block)}${routine(list.step, p) ? ` <em>Weekly</em>` : ""}</b>
       <span>${number(p.n)}<span class="unseen"> ${list.step === "held" ? "returns before that" : "returns in a row"}</span></span>
       ${mixed ? `<small>${named(city, p.problem).label}</small>` : ""}${strip(p.spans, day0, asOf, PROBLEMS[p.problem]!.color)}</a></li>`).join("")}</ul>
     ${months(day0, asOf)}</div></section>`).join("")}</div>`;

@@ -10,7 +10,8 @@ import { about, capital, day, FEW, headline, month, number, percent, RARELY_CLOS
 
 const WINDOW_DAYS = 28;
 
-type Spot = Pick<Place, "block" | "key" | "spans">;
+type Spot = Pick<Place, "block" | "key" | "spans" | "weekly">;
+const WEEKDAYS = ["", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"];
 const placeLink = (city: string, problem: string, { block, key }: Spot) => linkTo({ city, problem, place: slug(block, key) });
 
 export const caution = (problem: string) =>
@@ -50,6 +51,21 @@ export function totals(series: Entry[]): Total | null {
   return { cities, closed: sum((e) => e.closed![1]), back: sum((e) => e.closed![1] * e.share!) };
 }
 
+export interface Results { days: number; lists: number; flagged: number; back: number; chance: number }
+
+const ENOUGH = 200;
+
+/** How the places we flagged did, in every city together. `chance` is how many would have come back had we picked them at random. */
+export function results(series: Entry[]): Results | null {
+  const scores = series.flatMap((e) => (e.forecast?.mode !== "none" && e.forecast?.score?.flagged ? [e.forecast.score] : []));
+  const per = [...new Set(scores.map((s) => s.days))].map((days) => {
+    const same = scores.filter((s) => s.days === days), sum = (of: (s: (typeof same)[number]) => number) => Math.round(same.reduce((n, s) => n + of(s), 0));
+    return { days, lists: Math.max(...same.map((s) => s.lists ?? 0)), flagged: sum((s) => s.flagged), back: sum((s) => s.back), chance: sum((s) => s.flagged * s.baseRate) };
+  });
+  const [most] = per.sort((a, b) => b.flagged - a.flagged);
+  return most && most.flagged >= ENOUGH ? most : null;
+}
+
 const COUNT = ["", "one", "two", "three", "four"];
 const hundreds = (n: number) => number(Math.round(n / 100) * 100);
 
@@ -57,9 +73,29 @@ const hundreds = (n: number) => number(Math.round(n / 100) * 100);
 const large = (n: string, words: string) => `<span class="large"><b>${n}</b> <span>${words}</span></span>`;
 const partOf = (share: number, color: string) => `<span class="partof" style="--part:${(share * 100).toFixed(1)}%;--c:${color}" aria-hidden="true"></span>`;
 
-/** What a city opens on: the point, how much came back everywhere, the city's strongest number, and one address.
+const MANY_LISTS = 14;
+
+function oftener({ back, chance }: Results): string {
+  const ratio = back / Math.max(1, chance), n = Math.round(ratio);
+  if (ratio >= 1.75) return `It did, about ${n === 2 ? "twice" : `${COUNT[n] ?? n} times`} as often`;
+  return ratio >= 1.5 ? "It did, more often" : ratio > 1.1 ? "It did, a little more often" : "It came back no more often than the rest";
+}
+
+/** The forecast's results as two bars, the longer one full width. */
+function foreseen(r: Results | null): string {
+  if (!r) return "";
+  const shares = [r.back / r.flagged, r.chance / r.flagged], top = Math.max(...shares);
+  const row = (name: string, share: number, color: string) =>
+    `<span>${name}</span> <i style="--part:${((100 * share) / top).toFixed(1)}%;--c:${color}" aria-hidden="true"></i> <b>${percent(share)}</b>`;
+  const when = `within a ${r.days < 30 ? "week" : "month"} of closing: ${number(r.flagged)} picks${r.lists ? ` on ${number(r.lists)} daily lists` : ""}, each saved before the result was known.`;
+  return `<div class="rest foreseen"><h2>We flag what’s most likely to come back. ${oftener(r)}.</h2>
+    <p class="pair">${row("Flagged", shares[0]!, "var(--ink)")} ${row("At random", shares[1]!, "#b9b9b9")}</p>
+    <p class="quiet">${r.lists < MANY_LISTS ? `Early result, ${when}` : capital(when)}</p></div>`;
+}
+
+/** What a city opens on: the point, how much came back everywhere, the city's strongest number, how our forecast did, and one address.
     `entry` is missing when a city has nothing to show. */
-export function cityStory(city: string, entry: Entry | undefined, place: Listed | null | undefined, day0: string, asOf: string, total: Total | null): string {
+export function cityStory(city: string, entry: Entry | undefined, place: Listed | null | undefined, day0: string, asOf: string, total: Total | null, found: Results | null = null): string {
   const name = CITIES[city]!;
   const own = entry?.share
     ? `In ${name}, ${percent(entry.share)} of ${named(city, entry.problem).noun} ${total ? "did" : "came back within a month of being closed"}.`
@@ -69,6 +105,7 @@ export function cityStory(city: string, entry: Entry | undefined, place: Listed 
     ${partOf(total.back / total.closed, "var(--ink)")}<p>${own}</p>`
       : `${own}</h1>`}
     <p class="quiet">Any team that counts closed tickets, repairs or deliveries can miss the same thing.</p></div>
+    ${foreseen(found)}
     ${entry ? proof(city, entry.problem, place, day0, asOf) : ""}`;
 }
 
@@ -76,7 +113,7 @@ export function placeStory(city: string, problem: string, place: Spot, day0: str
   const { noun } = named(city, problem), { color } = PROBLEMS[problem]!;
   return `<div class="lead"><h1 id="headline"><span class="name">${safe(place.block)}</span> ${counts(city, problem, place, day0)}</h1>
     ${lanes(place.spans, day0, asOf, color)}</div>
-    <div class="rest"><p>${statusText(place.spans, day0, asOf)} ${caution(problem)}</p>
+    <div class="rest"><p>${statusText(place.spans, day0, asOf)} ${place.weekly ? `It mostly comes back on ${WEEKDAYS[place.weekly]}, so this may be a weekly routine, not a failed fix.` : caution(problem)}</p>
     ${tally(place.spans).closed ? `<h2>What the city said when it closed them</h2>
     <table><tbody>${whatTheySaid(place.spans).map(([code, n]) => `<tr><th scope="row">${said(code)}</th> <td>${number(n)}</td></tr>`).join("")}</tbody></table>` : ""}
     <p class="actions"><button type="button" class="share">Copy link</button> <a href="${linkTo({ city, problem })}">All ${noun} in ${CITIES[city]!}</a></p></div>`;

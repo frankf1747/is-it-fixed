@@ -1,6 +1,6 @@
 /** The panels under the map. */
 
-import { closedSentence, closedTitle, speedTitle, streakTitle } from "./findings";
+import { closedLead, closedTitle, speedTitle, streakTitle } from "./findings";
 import { said } from "./history";
 import { CITIES, colorOf, named, PROBLEMS } from "./problems";
 import { linkTo } from "./route";
@@ -52,18 +52,15 @@ const bar = (share: number, of: number, color: string) => `<div class="bar" aria
 const table = (heads: string[], rows: string[]) =>
   `<table><thead><tr>${heads.map((h) => (h ? `<th scope="col">${h}</th>` : "<td></td>")).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
 
-const cityOf = (file: SeriesFile) => CITIES[file.id.split("-")[0]!]!;
-
-/** What the city meant by "closed", and how often each kind came back. */
+/** What the city meant by "closed", and how often each kind came back. Empty where a city doesn't say. */
 export function reasonsPanel(problem: string, file: SeriesFile): string {
   const total = file.reasons.reduce((sum, r) => sum + r.closed, 0);
   if (!total) return "";
   const shown = file.reasons.filter((r) => r.closed >= 0.01 * total && (r.closed >= FEW || r.closed >= 0.05 * total));
-  if (shown.length < 2 || shown[0]!.closed > 0.97 * total)
-    return `<h3>What “closed” meant</h3><p>${cityOf(file)}’s records ${shown[0]?.code === "unsaid" ? "don’t say what was done" : "only say these were completed"}.</p>`;
-  const color = colorOf(problem, 0.45)!, sentence = closedSentence(problem, file.reasons);
-  return `<h3>${closedTitle(file.reasons)}</h3>${sentence && `<p>${sentence}</p>`}${table(["", "", "Closings", "Came back"], shown.map((r) => `<tr><th scope="row">${said(r.code)}</th><td class="wide">${bar(r.closed / total, shown[0]!.closed / total, color)}</td>
-    <td>${percent(r.closed / total)}</td><td>${r.closed < FEW ? `<span class="quiet">too few</span>` : percent(r.back / r.closed)}</td></tr>`))}`;
+  if (shown.length < 2 || shown[0]!.closed > 0.97 * total) return ""; // the city gives no reasons
+  const color = colorOf(problem, 0.45)!, sentence = closedLead(problem, file.reasons);
+  return `<h3>${closedTitle(file.reasons)}</h3>${sentence && `<p>${sentence}</p>`}${table(["", "Closings", "", "Came back"], shown.map((r) => `<tr><th scope="row">${said(r.code)}</th><td>${percent(r.closed / total)}</td><td class="wide">${r.closed < FEW ? "" : bar(r.back / r.closed, 1, color)}</td>
+    <td>${r.closed < FEW ? `<span class="quiet">too few</span>` : percent(r.back / r.closed)}</td></tr>`))}`;
 }
 
 const IN_A_ROW = ["Not yet", "Once", "Twice", "3 or more"];

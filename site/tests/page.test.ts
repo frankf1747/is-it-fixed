@@ -71,7 +71,8 @@ test("the neighborhood list shows percentages that match the counts beside them"
 
 test("what closed meant is shown with how often each kind came back", () => {
   const html = reasonsPanel("heat", file([], { reasons: [{ code: "done", closed: 60, back: 30 }, { code: "access", closed: 39, back: 13 }, { code: "moved", closed: 1, back: 1 }] }));
-  expect(plain(html)).toBe("60% were marked done In another 39%, no one could get in. Closings Came back Marked done 60% 50% Couldn’t get in or find it 39% 33%");
+  expect(plain(html)).toBe("Even “marked done” came back 50% of the time 60% were marked done. In another 39%, no one could get in. Closings Came back Marked done 60% 50% Couldn’t get in or find it 39% 33%");
+  expect(html).toMatch(/60%<\/td><td class="wide"><div class="bar" aria-hidden="true"><i style="width:50%/); // the bar shows what came back
   expect(html).not.toContain("Passed to someone else"); // one case says nothing
   const rare = reasonsPanel("heat", file([], { reasons: [{ code: "done", closed: 9000, back: 3000 }, { code: "nothing", closed: 3000, back: 900 }, { code: "moved", closed: 40, back: 9 }] }));
   expect(rare).not.toContain("Passed to someone else"); // it would read 0%
@@ -98,10 +99,9 @@ test("groups that would read the same say how long they took", () => {
   expect(took([0.6, 0.9, 1, 3.2])).toEqual(["14 hours", "22 hours", "1 day", "3.2 days"]);
 });
 
-test("a city that never says why gets a sentence, not a chart", () => {
-  expect(reasonsPanel("lights", file([], { id: "nyc-lights", reasons: [{ code: "unsaid", closed: 100, back: 9 }] }))).toContain("New York’s records don’t say what was done.");
-  expect(reasonsPanel("rats", file([], { id: "chi-rats", reasons: [{ code: "done", closed: 100, back: 9 }, { code: "unsaid", closed: 1, back: 0 }] })))
-    .toContain("Chicago’s records only say these were completed.");
+test("where a city gives no reasons there is nothing to show", () => {
+  expect(reasonsPanel("lights", file([], { id: "nyc-lights", reasons: [{ code: "unsaid", closed: 100, back: 9 }] }))).toBe("");
+  expect(reasonsPanel("rats", file([], { id: "chi-rats", reasons: [{ code: "done", closed: 100, back: 9 }, { code: "unsaid", closed: 1, back: 0 }] }))).toBe("");
 });
 
 test("the same problem in other cities shows how many get closed, beside how many come back", () => {

@@ -18,6 +18,7 @@ export interface Place {
   times: number;
   open: number;
   flag: number;
+  weekly?: number;
   key: string;
   block: string;
   spans: Span[];
@@ -27,7 +28,7 @@ export interface Place {
 export const QUIET = "#8a8d88";
 
 const at = (file: PlacesFile, i: number): Place => ({
-  lat: file.lat[i]!, lng: file.lng[i]!, times: file.times[i]!, open: file.open[i]!, flag: file.flag[i]!,
+  lat: file.lat[i]!, lng: file.lng[i]!, times: file.times[i]!, open: file.open[i]!, flag: file.flag[i]!, weekly: file.weekly?.[i] ?? 0,
   key: file.key[i]!, block: file.block[i]!, spans: file.spans[i]!,
 });
 

@@ -25,16 +25,18 @@ def _by_place(episodes: list[Episode]) -> Iterator[tuple[str, list[Episode], int
             yield place, history, sum(e.back for e in history)
 
 
-def _item(series: Series, place: str, history: list[Episode], n: int, spots: Spots, as_of: date) -> dict:
+def _item(series: Series, place: str, history: list[Episode], n: int, spots: Spots, as_of: date, weekly: dict[str, int]) -> dict:
     lat, lng = spots[place]
-    return {"block": history[-1].block, "key": link_key(series.id, place), "lat": lat, "lng": lng, "n": n,
+    return {"block": history[-1].block, "key": link_key(series.id, place), "lat": lat, "lng": lng, "n": n, "weekly": weekly.get(place, 0),
             "spans": spans(history, as_of - timedelta(days=HISTORY_DAYS))}
 
 
-def next_steps(series: Series, episodes: list[Episode], picks: frozenset[str], spots: Spots, as_of: date) -> dict:
+def next_steps(series: Series, episodes: list[Episode], picks: frozenset[str], spots: Spots, as_of: date,
+               weekly: dict[str, int] = {}) -> dict:
     """`stuck` came back on `as_of`, again. `check` was closed that day and we expect it back. `held` reached 30 quiet days.
 
     `n` is what each list is ordered by: returns in a row, or for `held`, all returns before it held.
+    `weekly` places keep their row, with a label: see routine.py.
     """
     found: dict[str, list[tuple[int, int, str, list[Episode]]]] = {"stuck": [], "check": [], "held": []}
     for place, history, times in _by_place(episodes):
@@ -51,21 +53,33 @@ def next_steps(series: Series, episodes: list[Episode], picks: frozenset[str], s
         for n, _, place, history in sorted(rows, key=lambda r: (-r[0], -r[1], r[2])):
             if len(places) < SHOWN and history[-1].block not in named:  # two rows with one name would look like a mistake
                 named.add(history[-1].block)
-                places.append(_item(series, place, history, n, spots, as_of))
+                places.append(_item(series, place, history, n, spots, as_of, weekly))
         lists[kind] = {"count": len(rows), "places": places}
     return lists
 
 
-def proof(series: Series, episodes: list[Episode], spots: Spots, as_of: date) -> dict | None:
-    """One address that shows what "came back" means: a long history, and back again on `as_of` if any was."""
+NEARBY = 0.005  # degrees, about 500 meters
+
+
+def _near(a: tuple[float, float], b: tuple[float, float]) -> bool:
+    return abs(a[0] - b[0]) < NEARBY and abs(a[1] - b[1]) < NEARBY
+
+
+def proof(series: Series, episodes: list[Episode], spots: Spots, as_of: date, weekly: dict[str, int] = {}) -> dict | None:
+    """One address that shows what "came back" means: a long history, and back again on `as_of` if any was.
+
+    Never a `weekly` one or its neighbor. That may be a routine, such as a pickup route, which proves nothing about fixes.
+    """
     often = [(times, place, history) for place, history, times in _by_place(episodes)
              if times >= IN_A_ROW and history[-1].back and (as_of - history[-1].start.date()).days < WINDOW_DAYS]
+    regular = [spots[place] for place in weekly]
+    often = [row for row in often if not any(_near(spots[row[1]], spot) for spot in regular)]
     today = [row for row in often if row[2][-1].start.date() == as_of]
     best = sorted(today or often, key=lambda r: (-r[0], r[1]))[:TURNS]
     if not best:
         return None
     times, place, history = best[as_of.toordinal() % len(best)]
-    return _item(series, place, history, times, spots, as_of)
+    return _item(series, place, history, times, spots, as_of, weekly)
 
 
 def front(entries: list[dict], proofs: dict[str, dict | None]) -> dict | None:

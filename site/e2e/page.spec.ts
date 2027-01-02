@@ -9,7 +9,8 @@ test("the opening page makes its point, proves it, says why, and says what to do
   await expect(page.locator("#story")).toContainText("In New York, 60% of no‑heat problems did.");
   await expect(page.locator("#story .proof a")).toHaveAttribute("href", `#nyc/heat/${lead}`);
   await expect(page.locator("#story .strip i").first()).toBeAttached();
-  await expect(page.locator("#meaning")).toContainText("Only 40% were marked done");
+  await expect(page.locator("#meaning h3")).toHaveText("Even “marked done” came back 60% of the time");
+  await expect(page.locator("#meaning")).toContainText("Only 40% were marked done.");
   await expect(page.locator("#meaning")).toContainText("In another 51%");
   await expect(page.locator("#streaks")).toContainText("After each return, another was more likely");
   await expect(page.locator("#speed")).toContainText("Closing faster barely helped");
@@ -19,6 +20,23 @@ test("the opening page makes its point, proves it, says why, and says what to do
   await expect(page.locator("#areas tbody tr")).toHaveCount(5);
   await page.getByRole("button", { name: /^Show all/ }).click();
   expect(await page.locator("#areas tbody tr").count()).toBeGreaterThan(5);
+});
+
+test("the opening shows how the forecast did, once there are enough results", async ({ page }) => {
+  await offline(page);
+  const data = JSON.parse(fixture("index.json"));
+  data.series.find((s: { id: string }) => s.id === "nyc-heat").forecast.score = { days: 7, lists: 4, flagged: 1194, back: 473, ruleBack: 470, baseRate: 0.13 };
+  await page.route("**/data/index.json", (r) => r.fulfill({ json: data }));
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    await expect(page.locator(".foreseen h2")).toHaveText("We flag what’s most likely to come back. It did, about three times as often.");
+    const [ours, chance] = await Promise.all([0, 1].map((i) => page.locator(".foreseen i").nth(i).boundingBox()));
+    expect(ours!.width / chance!.width).toBeCloseTo(0.396 / 0.13, 0);
+    await expect(page.locator("#next li")).toHaveCount(12);
+    await expect(page.locator("#next")).not.toContainText("of our picks"); // said once, at the top
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
 });
 
 test("the page says who made it and leads back to the rest of their work", async ({ page }) => {

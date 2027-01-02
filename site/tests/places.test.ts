@@ -26,7 +26,7 @@ test("on the opening map every dot wears its problem's color", () => {
 
 test("a dot leads back to its own place, even when two share a corner", () => {
   expect(placeAt(file, { lat: 40.2, lng: -73.2, times: 3 })?.key).toBe("ccccc");
-  expect(placeAt(file, { lat: 40.2, lng: -73.2, times: 1 })).toEqual({ lat: 40.2, lng: -73.2, times: 1, open: 0, flag: 1, key: "bbbbb", block: "2 B St", spans: [[1, 2, 1, 0]] });
+  expect(placeAt(file, { lat: 40.2, lng: -73.2, times: 1 })).toEqual({ lat: 40.2, lng: -73.2, times: 1, open: 0, flag: 1, weekly: 0, key: "bbbbb", block: "2 B St", spans: [[1, 2, 1, 0]] });
   expect(placeAt(file, { lat: 1, lng: 1, times: 1 })).toBeUndefined();
 });
 

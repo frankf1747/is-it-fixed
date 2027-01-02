@@ -54,3 +54,10 @@ test("a place that held is shown with the returns before it", () => {
 test("city text can never become part of the lists' code", () => {
   expect(panel([entry("heat")], [file("heat", { stuck: { count: 1, places: [place("<img src=x>", 3)] } })])).not.toContain("<img");
 });
+
+test("a place that comes back weekly is labeled, and the list says what that means once", () => {
+  const list = (weekly: number) => plain(panel([entry("dumping")], [file("dumping", { stuck: { count: 2, places: [{ ...place("A St", 9), weekly }, place("B St", 8)] } })]));
+  expect(list(3)).toContain("third time in a row. Weekly means mostly on the same weekday, so it may be a routine, not a failed fix. In a row A St Weekly 9 returns in a row B St 8");
+  expect(list(0)).not.toContain("eekly");
+  expect(plain(panel([entry("dumping")], [file("dumping", { held: { count: 1, places: [{ ...place("A St", 9), weekly: 3 }] } })]))).not.toContain("eekly"); // it stopped
+});

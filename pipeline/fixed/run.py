@@ -18,6 +18,7 @@ from .forecast import (add_scores, busiest, forecast, known_on, new_scores, read
 from .fetch import MissingDataset, OldCopy, fetch_all, get_json
 from .guard import HELD, check, read_held, write_held
 from .outcomes import without_duplicates
+from .routine import weekly
 from .series import CITIES, SERIES, Series
 from .steps import front, lead_city, next_steps, proof
 from .summarize import HISTORY_DAYS, block_spots, forecast_entry, numbers, places_file, repeats_file, series_file
@@ -71,10 +72,11 @@ def _measure(series: Series, reports: list[Report], areas: AreaIndex, as_of: dat
     summary = series_file(series, episodes, areas, as_of, busiest(waiting, areas.find))
     since = min((r["made_on"] for r in lists), default=None)
     picks = frozenset(e.place for e in waiting if e.end and e.end.date() == as_of)
-    summary["next"] = next_steps(series, episodes, picks, spots, as_of)
-    summary["proof"] = proof(series, episodes, spots, as_of)
+    routines = weekly(episodes, as_of - timedelta(days=HISTORY_DAYS))
+    summary["next"] = next_steps(series, episodes, picks, spots, as_of, routines)
+    summary["proof"] = proof(series, episodes, spots, as_of, routines)
     linked = [p for found in summary["next"].values() for p in found["places"]] + [summary["proof"] or {}]
-    dots = places_file(series, episodes, as_of, frozenset(e.place for e in waiting), spots, frozenset(p["key"] for p in linked if p))
+    dots = places_file(series, episodes, as_of, frozenset(e.place for e in waiting), spots, frozenset(p["key"] for p in linked if p), routines)
     return {
         "summary": summary, "dots": dots,
         "list": make, "scored": scored,

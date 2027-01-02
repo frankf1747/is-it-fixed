@@ -23,7 +23,7 @@ def test_before_the_first_score_the_test_on_past_weeks_is_shown():
 def test_early_scores_are_used_until_a_final_one_exists():
     early = [due("2026-12-10", 7, 10, 4, 3, 100, 20), due("2026-12-11", 7, 10, 6, 6, 100, 30), due("2026-12-11", 7, 9, 9, 9, 9, 9, "la-dumping")]
     assert forecast_entry(HEAT, OURS, early, "2026-12-10", D)["score"] == {
-        "days": 7, "flagged": 20, "back": 10, "ruleBack": 9, "baseRate": 0.25}
+        "days": 7, "lists": 2, "flagged": 20, "back": 10, "ruleBack": 9, "baseRate": 0.25}
     final = early + [due("2026-11-15", 30, 48, 41, 38, 476, 243)]
     assert forecast_entry(HEAT, OURS, final, "2026-11-15", D)["score"]["days"] == 30
 

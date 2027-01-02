@@ -1,12 +1,19 @@
 import { expect, test } from "vitest";
-import { closedSentence, closedTitle, speedTitle, streakTitle } from "../src/findings";
+import { closedLead, closedSentence, closedTitle, speedTitle, streakTitle } from "../src/findings";
 
 const heat = [{ code: "done", closed: 5759, back: 3444 }, { code: "access", closed: 3414, back: 1823 }, { code: "warm", closed: 2800, back: 1700 },
   { code: "nothing", closed: 1185, back: 740 }, { code: "violation", closed: 746, back: 492 }, { code: "unsaid", closed: 639, back: 515 }];
 
-test("the title says how few closings were marked done", () => {
-  expect(closedTitle(heat)).toBe("Only 40% were marked done");
-  expect(closedTitle([{ code: "done", closed: 68, back: 1 }, { code: "nothing", closed: 32, back: 1 }])).toBe("68% were marked done");
+test("the title says how often even finished work came back, and the sentence under it how much was finished", () => {
+  expect(closedTitle(heat)).toBe("Even “marked done” came back 60% of the time");
+  expect(closedLead("heat", heat)).toBe("Only 40% were marked done. In another 51%, no one could get in, inspectors found no violation, or it was too warm for the heat law to apply.");
+});
+
+test("where finished work mostly holds, the title is how much was finished", () => {
+  const few = [{ code: "done", closed: 68, back: 1 }, { code: "nothing", closed: 32, back: 1 }];
+  expect(closedTitle(few)).toBe("68% were marked done");
+  expect(closedLead("dumping", few)).toBe("In another 32%, crews found nothing there.");
+  expect(closedTitle([{ code: "done", closed: 9, back: 9 }, { code: "nothing", closed: 91, back: 1 }])).toBe("Only 9% were marked done"); // nine cases prove nothing
   expect(closedTitle([{ code: "unsaid", closed: 90, back: 1 }, { code: "done", closed: 10, back: 1 }])).toBe("What “closed” meant"); // the city mostly doesn't say
 });
 

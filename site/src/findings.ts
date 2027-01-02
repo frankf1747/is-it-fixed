@@ -11,11 +11,26 @@ type Streak = NonNullable<SeriesFile["streaks"]>[number];
 const share = (closed: number, of: Reason[]) => closed / Math.max(1, of.reduce((sum, r) => sum + r.closed, 0));
 const closedAs = (code: string, reasons: Reason[]) => share(reasons.find((r) => r.code === code)?.closed ?? 0, reasons);
 
-export function closedTitle(reasons: Reason[]): string {
-  const done = closedAs("done", reasons);
-  if (closedAs("unsaid", reasons) > 0.5) return "What “closed” meant";
-  return `${done < 0.5 ? "Only " : ""}${percent(done)} were marked done`;
+const OFTEN = 0.25; // below this, most finished work held
+
+const howMuchDone = (reasons: Reason[]) => `${closedAs("done", reasons) < 0.5 ? "Only " : ""}${percent(closedAs("done", reasons))} were marked done`;
+const mostlyUnsaid = (reasons: Reason[]) => closedAs("unsaid", reasons) > 0.5;
+
+/** How often finished work came back. Null when that is too few cases, or too seldom, to be the point. */
+function doneCameBack(reasons: Reason[]): number | null {
+  const done = reasons.find((r) => r.code === "done");
+  return done && done.closed >= FEW && done.back >= OFTEN * done.closed && !mostlyUnsaid(reasons) ? done.back / done.closed : null;
 }
+
+export function closedTitle(reasons: Reason[]): string {
+  const back = doneCameBack(reasons);
+  if (back !== null) return `Even “marked done” came back ${percent(back)} of the time`;
+  return mostlyUnsaid(reasons) ? "What “closed” meant" : howMuchDone(reasons);
+}
+
+/** Under the title: how much was finished, unless the title says it, and why the rest was closed. */
+export const closedLead = (problem: string, reasons: Reason[]): string =>
+  [doneCameBack(reasons) === null ? "" : `${howMuchDone(reasons)}.`, closedSentence(problem, reasons)].filter(Boolean).join(" ");
 
 const WORTH_SAYING = 0.1;
 const TOO_SMALL = 0.02;

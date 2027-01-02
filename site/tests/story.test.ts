@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { areaStory, cityStory, placeStory, problemStory, totals } from "../src/story";
+import { areaStory, cityStory, placeStory, problemStory, results, totals } from "../src/story";
 import type { Entry, Listed, SeriesFile, Span } from "../src/types";
 
 const plain = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
@@ -96,4 +96,37 @@ test("a problem's story ends with one address, for today only", () => {
   expect(now).toContain("100 block of Larkin St No‑heat complaints at one address here were closed 3 times");
   expect(now.match(/different apartment/g)).toHaveLength(1);
   expect(plain(problemStory(entry, proven, 0))).not.toContain("Larkin");
+});
+
+const scored = (flagged: number, back: number, baseRate: number, more = {}) =>
+  ({ ...streets, forecast: { mode: "model", flagged: 9, since: "2026-12-20", test: { base: 0.2, ours: 0.5 }, score: { days: 7, lists: 4, flagged, back, ruleBack: back, baseRate, ...more } } }) as Entry;
+
+test("the forecast's results add up, each problem against its own usual rate", () => {
+  expect(results([scored(200, 120, 0.3), scored(400, 120, 0.1), { ...streets, forecast: null }])).toEqual({ days: 7, lists: 4, flagged: 600, back: 240, chance: 100 });
+  expect(results([scored(50, 20, 0.1)])).toBeNull(); // too few to say
+  expect(results([{ ...streets, forecast: null }])).toBeNull();
+});
+
+test("results after a week and after a month are never mixed", () => {
+  expect(results([scored(300, 90, 0.1), scored(500, 300, 0.2, { days: 30, lists: 20 })])).toMatchObject({ days: 30, lists: 20, flagged: 500 });
+});
+
+const opening = (r: ReturnType<typeof results>) => plain(cityStory("sf", streets, item, day0, "2026-12-20", four, r));
+
+test("the opening shows how the forecast did, before its one address", () => {
+  const text = opening({ days: 7, lists: 4, flagged: 1194, back: 473, chance: 156 });
+  expect(text).toMatch(/We flag what’s most likely to come back\. It did, about three times as often\. Flagged 40% At random 13% .*100 block of Larkin St/);
+  expect(text).toContain("Early result, within a week of closing: 1,194 picks on 4 daily lists, each saved before the result was known.");
+  expect(opening({ days: 30, lists: 28, flagged: 9000, back: 6000, chance: 3000 })).toContain("as often. Flagged 67% At random 33% Within a month of closing: 9,000 picks on 28 daily lists");
+});
+
+test("a forecast that does badly says so", () => {
+  expect(opening({ days: 7, lists: 20, flagged: 1000, back: 130, chance: 100 })).toContain("It did, a little more often.");
+  expect(opening({ days: 7, lists: 20, flagged: 1000, back: 100, chance: 100 })).toContain("It came back no more often than the rest.");
+  expect(opening(null)).not.toContain("flagged");
+});
+
+test("a place that comes back on one weekday says it may be a routine", () => {
+  expect(plain(placeStory("la", "dumping", { ...item, weekly: 3 }, day0, "2026-12-20"))).toContain("It mostly comes back on Wednesdays, so this may be a weekly routine, not a failed fix.");
+  expect(plain(placeStory("la", "dumping", item, day0, "2026-12-20"))).not.toContain("routine");
 });

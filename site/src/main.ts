@@ -11,7 +11,7 @@ import { linkTo, parse, slug, type Route } from "./route";
 import { setUpSearch } from "./finder";
 import { firstDay } from "./history";
 import { standouts } from "./standout";
-import { areaStory, cityStory, placeCard, placeStory, problemStory, totals } from "./story";
+import { areaStory, cityStory, placeCard, placeStory, problemStory, results, totals } from "./story";
 import { stepLists, stepsPanel } from "./steps";
 import { createTimeline } from "./timeline";
 import type { Entry, Listed, PlacesFile, SeriesFile } from "./types";
@@ -58,7 +58,8 @@ async function open() {
   const front = index.front[city];
   const main = only ?? here.find((e) => e.problem === front?.problem); // what the map is shaded by
   const asOf = entries.find((e) => e.status === "ok")?.asOf ?? withData[0]?.asOf ?? index.builtAt.slice(0, 10);
-  const opening = () => tell(cityStory(city, main, front?.place, firstDay(asOf), asOf, totals(index.series)), CITIES[city]);
+  const record = results(index.series);
+  const opening = () => tell(cityStory(city, main, front?.place, firstDay(asOf), asOf, totals(index.series), record), CITIES[city]);
 
   picker(city, problem);
   search.city(city, here.filter((e) => e.asOf).map((e) => e.id));
@@ -83,7 +84,7 @@ async function open() {
   put("streaks", file ? streaksPanel(main!.problem, file) : "");
   put("speed", file ? speedPanel(main!.problem, file) : "");
   const lists = stepLists(entries, files);
-  put("next", stepsPanel(city, lists, firstDay(asOf), asOf, entries));
+  put("next", stepsPanel(city, lists, firstDay(asOf), asOf, record ? [] : entries));
   put("elsewhere", only ? elsewhere(index.series.filter((e) => e.problem === problem), city) : "");
   put("forecast", only ? forecastPanel(only) : "");
   $("legend").hidden = $("timeline").hidden = !file;
