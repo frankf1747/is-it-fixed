@@ -1,0 +1,96 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-31,nyc-heat,0300540fbd65,3600 block of Henry Hudson Parkway,2026-12-31,both,0.965
+2026-12-31,nyc-heat,059749734d01,300 block of Clarkson Avenue,2026-12-31,both,0.892
+2026-12-31,nyc-heat,067dab33474b,51-00 block of Beach Channel Drive,2026-12-31,rule,0.844
+2026-12-31,nyc-heat,087c716699b8,1000 block of University Avenue,2026-12-31,rule,0.852
+2026-12-31,nyc-heat,0a0a4daff0b3,88-00 block of 164 Street,2026-12-31,both,0.964
+2026-12-31,nyc-heat,0ad1f06c7797,200 block of West 154 Street,2026-12-31,both,0.909
+2026-12-31,nyc-heat,10fbcf18650f,200 block of Ashford Street,2026-12-31,both,0.906
+2026-12-31,nyc-heat,15d88218d1e8,300 block of 86 Street,2026-12-31,both,0.975
+2026-12-31,nyc-heat,178ea58d00cd,500 block of Bristol Street,2026-12-31,both,0.916
+2026-12-31,nyc-heat,1ec44c22fcce,0 block of West 128 Street,2026-12-31,both,0.917
+2026-12-31,nyc-heat,20cda5d04576,500 block of West 176 Street,2026-12-31,rule,0.846
+2026-12-31,nyc-heat,21a97cf3b055,400 block of East 187 Street,2026-12-31,both,0.900
+2026-12-31,nyc-heat,246fd449d3a8,1400 block of Metropolitan Avenue,2026-12-31,both,0.961
+2026-12-31,nyc-heat,25925e7bcc34,200 block of East 94 Street,2026-12-31,both,0.950
+2026-12-31,nyc-heat,27161c0b2c20,8300 block of Bay Parkway,2026-12-31,model,0.899
+2026-12-31,nyc-heat,2c85489b4bf3,2500 block of 7 Avenue,2026-12-31,both,0.973
+2026-12-31,nyc-heat,2f406e7802d2,3400 block of 3 Avenue,2026-12-31,model,0.907
+2026-12-31,nyc-heat,2fd1e8a5176a,90-00 block of 149 Street,2026-12-31,both,0.945
+2026-12-31,nyc-heat,34134a7aea4d,44-00 block of Colden Street,2026-12-31,both,0.917
+2026-12-31,nyc-heat,344f63cedf53,1500 block of East 172 Street,2026-12-31,rule,0.844
+2026-12-31,nyc-heat,3483234e2090,200 block of West 51 Street,2026-12-31,rule,0.829
+2026-12-31,nyc-heat,3a7c38a9c09e,100 block of East 233 Street,2026-12-31,both,0.878
+2026-12-31,nyc-heat,3aa414760287,1900 block of Crotona Avenue,2026-12-31,model,0.893
+2026-12-31,nyc-heat,3cb107b45d2f,42-00 block of Union Street,2026-12-31,both,0.968
+2026-12-31,nyc-heat,3dc496ee73de,700 block of Grand Concourse,2026-12-31,both,0.970
+2026-12-31,nyc-heat,3e93f466a78a,300 block of East 105 Street,2026-12-31,both,0.910
+2026-12-31,nyc-heat,3efa79ae0de7,500 block of West 138 Street,2026-12-31,both,0.895
+2026-12-31,nyc-heat,423487989750,0 block of Vermilyea Avenue,2026-12-31,both,0.892
+2026-12-31,nyc-heat,45770ba4d522,500 block of Autumn Avenue,2026-12-31,both,0.922
+2026-12-31,nyc-heat,49501aba71de,2900 block of West 20 Street,2026-12-31,both,0.874
+2026-12-31,nyc-heat,4bfe2ad0f325,500 block of West 123 Street,2026-12-31,both,0.901
+2026-12-31,nyc-heat,4c034e86c2e2,100 block of East 163 Street,2026-12-31,both,0.976
+2026-12-31,nyc-heat,500f0deb64d0,0 block of Eagle Street,2026-12-31,both,0.916
+2026-12-31,nyc-heat,51cb20236cbb,0 block of Van Cortlandt Avenue East,2026-12-31,model,0.921
+2026-12-31,nyc-heat,5252541bb5a1,500 block of West 211 Street,2026-12-31,both,0.890
+2026-12-31,nyc-heat,56ca47d29009,400 block of Dean Street,2026-12-31,both,0.908
+2026-12-31,nyc-heat,57953a9cd54f,0 block of East 43 Street,2026-12-31,model,0.903
+2026-12-31,nyc-heat,58918d056735,600 block of West 184 Street,2026-12-31,both,0.958
+2026-12-31,nyc-heat,59f335c9fb30,1200 block of 5 Avenue,2026-12-31,rule,0.872
+2026-12-31,nyc-heat,5ac8700759a4,45-00 block of 39 Place,2026-12-31,model,0.891
+2026-12-31,nyc-heat,5b00994460e3,300 block of East 46 Street,2026-12-31,both,0.977
+2026-12-31,nyc-heat,5b41aab19f1f,4300 block of Kepler Avenue,2026-12-31,both,0.914
+2026-12-31,nyc-heat,66203816e529,144-00 block of Roosevelt Avenue,2026-12-31,both,0.902
+2026-12-31,nyc-heat,70182ce2eb18,1100 block of Fulton Street,2026-12-31,model,0.875
+2026-12-31,nyc-heat,72124ecbcb2a,1600 block of Ocean Parkway,2026-12-31,rule,0.846
+2026-12-31,nyc-heat,722dccb293ed,0 block of Ross Street,2026-12-31,both,0.883
+2026-12-31,nyc-heat,750893d81c31,500 block of East 98 Street,2026-12-31,model,0.876
+2026-12-31,nyc-heat,75d3d8f982d4,0 block of Sickles Street,2026-12-31,rule,0.867
+2026-12-31,nyc-heat,77012746f6a9,23-00 block of 94 Street,2026-12-31,model,0.890
+2026-12-31,nyc-heat,7c02838a0bb5,1600 block of Williamsbridge Road,2026-12-31,both,0.880
+2026-12-31,nyc-heat,7c4d496603ec,100 block of West 195 Street,2026-12-31,both,0.969
+2026-12-31,nyc-heat,7c8944fdb538,2700 block of University Avenue,2026-12-31,rule,0.842
+2026-12-31,nyc-heat,7c8be2a9e8fc,200 block of West 110 Street,2026-12-31,both,0.989
+2026-12-31,nyc-heat,7eb379b3a566,1200 block of Boston Road,2026-12-31,both,0.991
+2026-12-31,nyc-heat,81364ea4807b,700 block of Troy Avenue,2026-12-31,both,0.913
+2026-12-31,nyc-heat,81424c549b63,700 block of 9 Avenue,2026-12-31,rule,0.869
+2026-12-31,nyc-heat,89b0880e7133,200 block of East 37 Street,2026-12-31,both,0.946
+2026-12-31,nyc-heat,89c818686d4e,98-00 block of 67 Avenue,2026-12-31,both,0.976
+2026-12-31,nyc-heat,8f615a1bc19e,100 block of West 197 Street,2026-12-31,both,0.942
+2026-12-31,nyc-heat,9428b86d1c49,500 block of West 143 Street,2026-12-31,rule,0.854
+2026-12-31,nyc-heat,9adf56c9b34b,100 block of Fenimore Street,2026-12-31,both,0.923
+2026-12-31,nyc-heat,9f6f3776bc49,300 block of East 148 Street,2026-12-31,both,0.904
+2026-12-31,nyc-heat,a05fde4d7284,1800 block of Albemarle Road,2026-12-31,both,0.961
+2026-12-31,nyc-heat,a15318043592,2000 block of Grand Avenue,2026-12-31,both,0.909
+2026-12-31,nyc-heat,a4e128643f54,3000 block of Villa Avenue,2026-12-31,model,0.919
+2026-12-31,nyc-heat,a59e42b2f24b,200 block of East 21 Street,2026-12-31,model,0.907
+2026-12-31,nyc-heat,a8f9bd8eeaba,100 block of East 107 Street,2026-12-31,both,0.940
+2026-12-31,nyc-heat,a93fa8cc09de,98-00 block of 67 Avenue,2026-12-31,both,0.927
+2026-12-31,nyc-heat,ac72fd6477a6,1700 block of Seddon Street,2026-12-31,rule,0.866
+2026-12-31,nyc-heat,ad128f294a51,1500 block of Undercliff Avenue,2026-12-31,both,0.891
+2026-12-31,nyc-heat,ae54816c1ba9,41-00 block of 42 Street,2026-12-31,both,0.935
+2026-12-31,nyc-heat,b10d4e48a717,1600 block of West 2 Street,2026-12-31,both,0.914
+2026-12-31,nyc-heat,b11c1a7e7280,100 block of Franklin Street,2026-12-31,rule,0.835
+2026-12-31,nyc-heat,b498e778910e,100 block of Central Avenue,2026-12-31,rule,0.823
+2026-12-31,nyc-heat,ba402ce48879,2300 block of Tiebout Avenue,2026-12-31,both,0.987
+2026-12-31,nyc-heat,be37740dd25b,200 block of Harman Street,2026-12-31,rule,0.835
+2026-12-31,nyc-heat,be4501e805dc,1400 block of Jesup Avenue,2026-12-31,both,0.878
+2026-12-31,nyc-heat,ce595c36b7ff,600 block of Howard Avenue,2026-12-31,both,0.935
+2026-12-31,nyc-heat,d3291224d4f1,3000 block of Buhre Avenue,2026-12-31,model,0.884
+2026-12-31,nyc-heat,d9a8a7088b39,300 block of Maple Street,2026-12-31,both,0.947
+2026-12-31,nyc-heat,d9c0f0852cfb,200 block of West 148 Street,2026-12-31,both,0.917
+2026-12-31,nyc-heat,e0c09d64362c,300 block of West 54 Street,2026-12-31,both,0.917
+2026-12-31,nyc-heat,e192052ff0a8,1500 block of Park Place,2026-12-31,model,0.896
+2026-12-31,nyc-heat,e324fb371595,3400 block of Dekalb Avenue,2026-12-31,rule,0.841
+2026-12-31,nyc-heat,e5572a46f9a6,37-00 block of 97 Street,2026-12-31,both,0.911
+2026-12-31,nyc-heat,e7250b3fafdf,1100 block of College Avenue,2026-12-31,both,0.927
+2026-12-31,nyc-heat,eaaf4096205d,600 block of West 162 Street,2026-12-31,both,0.942
+2026-12-31,nyc-heat,ead3148be8a4,500 block of Ovington Avenue,2026-12-31,both,0.949
+2026-12-31,nyc-heat,ec2067a9a75c,150-00 block of 88 Avenue,2026-12-31,model,0.884
+2026-12-31,nyc-heat,ec51c1d7588f,200 block of Gates Avenue,2026-12-31,model,0.924
+2026-12-31,nyc-heat,f6d4d30f4fe0,600 block of Nereid Avenue,2026-12-31,both,0.877
+2026-12-31,nyc-heat,f90b1ed6d6f9,98-00 block of Horace Harding Expressway,2026-12-31,both,0.950
+2026-12-31,nyc-heat,f95d80b6eaeb,100 block of West 96 Street,2026-12-31,both,0.893
+2026-12-31,nyc-heat,f9a75fa41132,100 block of Linden Boulevard,2026-12-31,both,0.946
+2026-12-31,nyc-heat,fd9c022e8b62,3100 block of Wilkinson Avenue,2026-12-31,model,0.887
