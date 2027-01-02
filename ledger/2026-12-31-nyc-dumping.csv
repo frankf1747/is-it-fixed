@@ -1,0 +1,11 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-31,nyc-dumping,19d1aa6704dd,1700 block of Brooklyn Avenue,2026-12-31,model,0.239
+2026-12-31,nyc-dumping,266e2513ec67,98-00 block of 211 Street,2026-12-31,both,0.815
+2026-12-31,nyc-dumping,38a60eb0f0e9,1300 block of 55 Street,2026-12-31,rule,0.139
+2026-12-31,nyc-dumping,6e0a9f2c3954,200 block of Broome Street,2026-12-31,rule,0.187
+2026-12-31,nyc-dumping,86c041f2f35d,700 block of East 231 Street,2026-12-31,both,0.930
+2026-12-31,nyc-dumping,8c9f93c0396c,70-00 block of Rockaway Beach Boulevard,2026-12-31,rule,0.140
+2026-12-31,nyc-dumping,aa4963a38b6e,3200 block of Church Avenue,2026-12-31,both,0.568
+2026-12-31,nyc-dumping,d0e5b8e70752,5600 block of Fort Hamilton Parkway,2026-12-31,model,0.343
+2026-12-31,nyc-dumping,da6bc84a1a14,700 block of East 232 Street,2026-12-31,both,0.884
+2026-12-31,nyc-dumping,fb59fef4f228,400 block of Avenue M,2026-12-31,model,0.287

@@ -1,0 +1,63 @@
+made_on,series,place_id,block,closed_on,by,score
+2026-12-31,sf-streets,09c639a953dd,500 block of Faxon Ave,2026-12-31,both,0.879
+2026-12-31,sf-streets,0b5e06484d1a,100 block of Capp St,2026-12-31,both,0.901
+2026-12-31,sf-streets,0c0509263afe,500 block of Broadway,2026-12-31,both,0.894
+2026-12-31,sf-streets,0f3f6eeb2f42,600 block of Leavenworth St,2026-12-31,both,0.892
+2026-12-31,sf-streets,1081b16e1a8e,1300 block of Stockton St,2026-12-31,both,0.947
+2026-12-31,sf-streets,10cc74e25d32,0 block of Hemlock St,2026-12-31,both,0.889
+2026-12-31,sf-streets,12f006d2a384,0 block of Santa Clara Ave,2026-12-31,rule,0.815
+2026-12-31,sf-streets,15ac1e08e514,1900 block of Market St,2026-12-31,both,0.982
+2026-12-31,sf-streets,16aa991c06c5,0 block of Bartlett St,2026-12-31,both,0.958
+2026-12-31,sf-streets,19335b05e912,1900 block of Sutter St,2026-12-31,both,0.933
+2026-12-31,sf-streets,1a4d8a560169,0 block of The Embarcadero,2026-12-31,both,0.874
+2026-12-31,sf-streets,1ef7d8b85afc,700 block of San Jose Ave,2026-12-31,both,0.894
+2026-12-31,sf-streets,22d3e867c1bb,1200 block of Market St,2026-12-31,model,0.944
+2026-12-31,sf-streets,23041cf2aff9,0 block of Bartlett St,2026-12-31,both,0.988
+2026-12-31,sf-streets,2c68315ce018,2300 block of Market St,2026-12-31,both,0.980
+2026-12-31,sf-streets,2d3a4b6412b6,100 block of San Carlos St,2026-12-31,both,0.951
+2026-12-31,sf-streets,2de37c6bec5f,600 block of Folsom St,2026-12-31,rule,0.676
+2026-12-31,sf-streets,3843591f86e6,500 block of Minna St,2026-12-31,model,0.880
+2026-12-31,sf-streets,39050f49d817,Hyde St & Pacific Ave,2026-12-31,both,0.985
+2026-12-31,sf-streets,3ae124cf59fe,100 block of Church St,2026-12-31,both,0.970
+2026-12-31,sf-streets,3e9a3c4bee84,1100 block of Silver Ave,2026-12-31,both,0.951
+2026-12-31,sf-streets,3fb449924df4,1000 block of Eddy St,2026-12-31,model,0.871
+2026-12-31,sf-streets,4301c0147f40,Leavenworth St & Geary St,2026-12-31,both,0.979
+2026-12-31,sf-streets,48721e3fe74c,600 block of Geary St,2026-12-31,both,0.888
+2026-12-31,sf-streets,4e2afbdbafde,200 block of San Carlos St,2026-12-31,both,0.980
+2026-12-31,sf-streets,5ff1b2b1e915,700 block of Geary St,2026-12-31,both,0.924
+2026-12-31,sf-streets,61b8145b6699,800 block of Mendell St,2026-12-31,both,0.932
+2026-12-31,sf-streets,6ad105311135,500 block of Sawyer St,2026-12-31,both,0.917
+2026-12-31,sf-streets,730a8fb5b87c,22nd St & Shotwell St,2026-12-31,both,0.936
+2026-12-31,sf-streets,75cd432dde17,100 block of Russ St,2026-12-31,rule,0.858
+2026-12-31,sf-streets,7ac03dbf06fe,Keith St & Underwood Ave,2026-12-31,both,0.889
+2026-12-31,sf-streets,84ff07a2a22d,300 block of Franklin St,2026-12-31,both,0.966
+2026-12-31,sf-streets,881c5813130d,700 block of Leavenworth St,2026-12-31,both,0.879
+2026-12-31,sf-streets,8979e33aa761,100 block of 7th St,2026-12-31,rule,0.839
+2026-12-31,sf-streets,8be00d5528b4,Jackson St & Stockton St,2026-12-31,rule,0.865
+2026-12-31,sf-streets,8c79c5fe1c7f,1400 block of California St,2026-12-31,both,0.911
+2026-12-31,sf-streets,8f9b06711643,0 block of Masonic Ave,2026-12-31,both,0.922
+2026-12-31,sf-streets,9135d37d99ad,500 block of Castro St,2026-12-31,both,0.983
+2026-12-31,sf-streets,9c5a21fb86bb,0 block of Erie St,2026-12-31,model,0.946
+2026-12-31,sf-streets,9d8fc59e8aea,1800 block of Ocean Ave,2026-12-31,model,0.932
+2026-12-31,sf-streets,a0081c42366f,Cedar St & Larkin St,2026-12-31,both,0.895
+2026-12-31,sf-streets,a01f0d74b4f3,100 block of Lexington St,2026-12-31,both,0.980
+2026-12-31,sf-streets,a1284f2596e2,1600 block of 15th St,2026-12-31,both,0.869
+2026-12-31,sf-streets,a402d4bf56e8,0 block of Lexington St,2026-12-31,rule,0.866
+2026-12-31,sf-streets,a75fd56914c8,Bartlett St & 22nd St,2026-12-31,both,0.926
+2026-12-31,sf-streets,a9cabafd60e9,0 block of Memory Ln,2026-12-31,both,0.984
+2026-12-31,sf-streets,a9fec5516e78,800 block of Jones St,2026-12-31,both,0.941
+2026-12-31,sf-streets,b29c9d11a0a5,200 block of Franklin St,2026-12-31,both,0.962
+2026-12-31,sf-streets,bedf14176d84,400 block of Shotwell St,2026-12-31,both,0.941
+2026-12-31,sf-streets,befe02fa7a0c,0 block of Cedar St,2026-12-31,model,0.939
+2026-12-31,sf-streets,c2013a2dcc1b,1000 block of Mission St,2026-12-31,both,0.931
+2026-12-31,sf-streets,c372a72773ad,0 block of Elm St,2026-12-31,both,0.906
+2026-12-31,sf-streets,cfefe3cbd4fa,0 block of Bartlett St,2026-12-31,both,0.920
+2026-12-31,sf-streets,d002660e28bd,16th St & Mission St,2026-12-31,model,0.907
+2026-12-31,sf-streets,db7dfbaa9894,3200 block of 26th St,2026-12-31,rule,0.827
+2026-12-31,sf-streets,e84e083716a4,2800 block of Golden Gate Ave,2026-12-31,both,0.878
+2026-12-31,sf-streets,eb7f3112f360,2000 block of 15th St,2026-12-31,both,0.980
+2026-12-31,sf-streets,f5eeeff06f88,18th St & Diamond St,2026-12-31,both,0.942
+2026-12-31,sf-streets,f627dabcfe51,400 block of Castro St,2026-12-31,both,0.955
+2026-12-31,sf-streets,fb50f5f76c79,300 block of San Carlos St,2026-12-31,both,0.969
+2026-12-31,sf-streets,fccb9b2e1c55,0 block of Wiese St,2026-12-31,both,0.955
+2026-12-31,sf-streets,fed9dc81d83a,Gough St & Ivy St,2026-12-31,both,0.975
